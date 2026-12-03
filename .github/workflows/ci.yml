@@ -27,8 +27,9 @@ jobs:
           pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Run core, agent, memory, security, and brain test suite
         run: |
-          python -m pytest tests/test_brain.py tests/test_core.py tests/test_engine.py tests/test_llm.py tests/test_memory.py tests/test_reasoner.py tests/test_recovery.py tests/test_security.py tests/test_state.py tests/test_tools.py -q
+          python -m pytest tests/test_brain.py tests/test_core.py tests/test_engine.py tests/test_llm.py tests/test_memory.py tests/test_reasoner.py tests/test_recovery.py tests/test_security.py tests/test_state.py tests/test_tools.py tests/omega_g -q
       - name: Verify CLI health
         run: |
           python -m omega_nano doctor
           python -m omega_nano tools
+          python -m omega_g stats --k 6 --n 6
