@@ -1,0 +1,35 @@
+{
+  "python": "3.13.15",
+  "executable": "C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "store_python": false,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "cpu_count": 8,
+  "ram_total_gb": 15.66,
+  "ram_available_gb": 1.64,
+  "disk_free_gb": 451.7,
+  "verifier_interpreter": {
+    "ok": true,
+    "detail": "pytest 8.4.2"
+  },
+  "packages": {
+    "pytest": true,
+    "numpy": true,
+    "sympy": true,
+    "mpmath": true,
+    "numba": true,
+    "torch": true
+  },
+  "llama_cpp": {
+    "llama-server": null,
+    "llama-cli": null,
+    "llama-quantize": null,
+    "llama-imatrix": null,
+    "llama-bench": null
+  },
+  "blockers": [],
+  "hints": [
+    "llama.cpp binaries not on PATH (needed from O1 onward)"
+  ],
+  "ready_for_O0_gate": true
+}

@@ -1,0 +1,59 @@
+{
+  "runs": [
+    {
+      "wall_ms": 8246.12,
+      "prompt_n": 7.0,
+      "prompt_ms": 219.499,
+      "prompt_per_second": 31.890805880664605,
+      "predicted_n": 58.0,
+      "predicted_ms": 8024.274,
+      "predicted_per_second": 7.103446367858326,
+      "content_chars": 147
+    },
+    {
+      "wall_ms": 18840.21,
+      "prompt_n": 11.0,
+      "prompt_ms": 307.988,
+      "prompt_per_second": 35.71567723417795,
+      "predicted_n": 128.0,
+      "predicted_ms": 18497.377,
+      "predicted_per_second": 6.865838329402055,
+      "content_chars": 340
+    },
+    {
+      "wall_ms": 10026.86,
+      "prompt_n": 18.0,
+      "prompt_ms": 1044.047,
+      "prompt_per_second": 17.240603152923192,
+      "predicted_n": 64.0,
+      "predicted_ms": 8979.991,
+      "predicted_per_second": 7.015597231667604,
+      "content_chars": 100
+    }
+  ],
+  "summary": {
+    "runs": 3,
+    "prompt_per_second": {
+      "median": 31.891,
+      "min": 17.241,
+      "max": 35.716
+    },
+    "predicted_per_second": {
+      "median": 7.016,
+      "min": 6.866,
+      "max": 7.103
+    },
+    "prompt_ms": {
+      "median": 307.988,
+      "min": 219.499,
+      "max": 1044.047
+    },
+    "wall_ms": {
+      "median": 10026.86,
+      "min": 8246.12,
+      "max": 18840.21
+    }
+  },
+  "n_predict": 128,
+  "seed": 0
+}

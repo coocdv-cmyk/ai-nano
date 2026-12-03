@@ -1,0 +1,57 @@
+{
+  "experiment": "EXP-017 / O1 - stock Gemma 4 E2B-it Tier E baseline",
+  "date": "2026-12-03",
+  "status": "Tier E measured; Tier S sample and Tier P (Kaggle) NOT yet measured",
+  "machine": {
+    "id": "B",
+    "cpu": "Intel i5-1135G7, 8 logical CPUs",
+    "os": "Windows 11 (10.0.26200)",
+    "python": "3.13.15",
+    "ram_available_gb_range_across_runs": [4.7, 4.9],
+    "ready_for_O0_gate": true
+  },
+  "model": {
+    "artifact": "gemma-4-E2B-it-Q4_K_M.gguf",
+    "source_repo": "unsloth/gemma-4-E2B-it-GGUF",
+    "sha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8",
+    "bytes": 3106738272,
+    "license": "apache-2.0"
+  },
+  "llama_cpp": {
+    "release": "b12939",
+    "version": "1.1.0-dev (build 12939, commit 0df40737c), Clang 22.1.8 for Windows x86_64"
+  },
+  "condition": {
+    "tools": "off",
+    "verify_loop": "off",
+    "k": 1,
+    "quant": "Q4_K_M",
+    "n_gpu_layers": 0,
+    "seed": 0,
+    "n_predict": 128,
+    "prompts": 3
+  },
+  "commands": [
+    "python EXPERIMENTS/EXP-017-e2b-baseline/run_exp.py --threads 3 --ctx 4096 --kv q8_0 --backend cpu --port 18081 --n-predict 128",
+    "python EXPERIMENTS/EXP-017-e2b-baseline/run_exp.py --threads 4 --ctx 4096 --kv q8_0 --backend cpu --port 18080 --n-predict 128",
+    "python EXPERIMENTS/EXP-017-e2b-baseline/run_exp.py --threads 4 --ctx 4096 --kv f16 --backend cpu --port 18083 --n-predict 128",
+    "python EXPERIMENTS/EXP-017-e2b-baseline/run_exp.py --threads 4 --ctx 8192 --kv q8_0 --backend cpu --port 18082 --n-predict 128",
+    "python EXPERIMENTS/EXP-017-e2b-baseline/run_exp.py --threads 4 --ctx 4096 --kv q8_0 --backend vulkan --port 18084 --n-predict 128"
+  ],
+  "tier_e_matrix": [
+    {"config": "cpu-t3-c4096-kvq8_0", "decode_tok_s": 8.332, "prefill_tok_s": 54.979, "peak_rss_mb": 2694.25, "wall_ms": 8618.73, "raw": "runs/e2b-q4km-cpu-t3-c4096-kvq8_0/results.json"},
+    {"config": "cpu-t4-c4096-kvq8_0", "decode_tok_s": 8.49, "prefill_tok_s": 64.812, "peak_rss_mb": 2695.55, "wall_ms": 8519.47, "raw": "runs/e2b-q4km-cpu-t4-c4096-kvq8_0/results.json"},
+    {"config": "cpu-t4-c4096-kvf16", "decode_tok_s": 8.547, "prefill_tok_s": 64.451, "peak_rss_mb": 2715.14, "wall_ms": 8437.16, "raw": "runs/e2b-q4km-cpu-t4-c4096-kvf16/results.json"},
+    {"config": "cpu-t4-c8192-kvq8_0", "decode_tok_s": 8.349, "prefill_tok_s": 52.754, "peak_rss_mb": 2708.16, "wall_ms": 8515.22, "raw": "runs/e2b-q4km-cpu-t4-c8192-kvq8_0/results.json"},
+    {"config": "vulkan-t4-c4096-kvq8_0", "decode_tok_s": 7.016, "prefill_tok_s": 31.891, "peak_rss_mb": 3372.5, "wall_ms": 10026.86, "raw": "runs/e2b-q4km-vulkan-t4-c4096-kvq8_0/results.json"}
+  ],
+  "findings": [
+    "Fastest measured CPU decode: 8.547 tok/s (t4, ctx 4096, KV f16). 4 threads beat 3 on prefill (64.8 vs 55.0 tok/s) with no meaningful decode loss.",
+    "KV q8_0 saves ~20 MB RSS against f16 at 4K and is within noise on decode; keep q8_0 for the 8K path.",
+    "ctx 8K lowers prefill to 52.8 tok/s and adds ~13 MB RSS; decode is unchanged within noise.",
+    "NEGATIVE RESULT: Vulkan on Intel HD 630 is slower (7.016 vs 8.49 tok/s) and uses ~677 MB more RSS than CPU. Do not assume GPU acceleration helps on this iGPU.",
+    "No quality/accuracy number was measured here. These are server-side timing numbers only; tok/s is not task-completion speed (EXP-O-PLAN §5-I8).",
+    "Google's published E2B numbers (MMLU-Pro 60.0, AIME 37.5, LCB 44.0) are quoted from the official model card, not measured by us."
+  ],
+  "next": ["O1-4 Tier S baseline on LEDGER / PHYS / N0-v1 with tools=off and tools=on", "O1-5 Tier P on Kaggle with date-filtered public benchmarks"]
+}

@@ -31,9 +31,9 @@ Last updated: 2026-12-03 (machine A).
 
 | ID | Task | Status | Evidence / notes |
 |---|---|---|---|
-| O1-1 | Install llama.cpp (official release, AVX2 + Vulkan builds) | doing (machine B) | owner approved downloads 2026-12-03; official release to `artifacts/llama.cpp/` |
-| O1-2 | Download Gemma 4 E2B-it GGUF Q4_K_M (3,106,738,272 B) and Q8_0 (reference, 5,048,352,864 B) | doing (machine B) | owner approved; source `unsloth/gemma-4-E2B-it-GGUF` (Apache-2.0, verified against the official Google model card); SHA-256 manifests under `EXPERIMENTS/EXP-017/` |
-| O1-3 | Tier E on machine A: threads 3/4, KV f16/q8_0, ctx 4K/8K, Vulkan vs CPU | todo | `python -m omega_g bench-llamacpp`; record machine state |
+| O1-1 | Install llama.cpp (official release, AVX2 + Vulkan builds) | done (machine B) | `b12939`, SHA-256 manifests in `EXPERIMENTS/EXP-017-e2b-baseline/llama_manifest.json`; binaries in git-ignored `artifacts/llama.cpp/` |
+| O1-2 | Download Gemma 4 E2B-it GGUF Q4_K_M (3,106,738,272 B) and Q8_0 (reference, 5,048,352,864 B) | doing (machine B) | Q4_K_M done: SHA-256 `740185b2…4b8`, manifest committed; **Q8_0 reference still pending** (5.05 GB) |
+| O1-3 | Tier E on machine A: threads 3/4, KV f16/q8_0, ctx 4K/8K, Vulkan vs CPU | done (machine B) | 5 configs measured with reproducible `run_exp.py`; `EXPERIMENTS/EXP-017-e2b-baseline/results.json`; fastest CPU decode 8.547 tok/s, Vulkan slower at 7.016 tok/s (negative result) |
 | O1-4 | Tier S baseline B (LEDGER, PHYS, N0-v1) with `tools=off` and `tools=on` | todo | needs O2 suites sealed |
 | O1-5 | Tier P on Kaggle (EvalPlus, LCB date-filtered, GSM8K, GSM-Symbolic, MATH-500, BFCL, ArabicMMLU, MMLU-Pro subset incl. physics) | todo | pin versions in the EXP-017 README |
 | O1-6 | Reference "bigger model" (26B-A4B) on Kaggle under §6.3 protocol | todo | |

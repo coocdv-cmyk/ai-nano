@@ -1,0 +1,99 @@
+{
+  "experiment": "EXP-017-O1-Tier-E-baseline",
+  "date": "2026-12-03",
+  "machine": {
+    "python": "3.13.15",
+    "executable": "C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "store_python": false,
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "cpu_count": 8,
+    "ram_total_gb": 15.66,
+    "ram_available_gb": 4.9,
+    "disk_free_gb": 451.7,
+    "verifier_interpreter": {
+      "ok": true,
+      "detail": "pytest 8.4.2"
+    },
+    "packages": {
+      "pytest": true,
+      "numpy": true,
+      "sympy": true,
+      "mpmath": true,
+      "numba": true,
+      "torch": true
+    },
+    "llama_cpp": {
+      "llama-server": null,
+      "llama-cli": null,
+      "llama-quantize": null,
+      "llama-imatrix": null,
+      "llama-bench": null
+    },
+    "blockers": [],
+    "hints": [
+      "llama.cpp binaries not on PATH (needed from O1 onward)"
+    ],
+    "ready_for_O0_gate": true
+  },
+  "model": {
+    "artifact": "gemma-4-E2B-it-Q4_K_M.gguf",
+    "source_repo": "unsloth/gemma-4-E2B-it-GGUF",
+    "source_url": "https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_K_M.gguf",
+    "base_model": "google/gemma-4-E2B-it",
+    "license": "apache-2.0",
+    "local_path": "artifacts/models/gemma-4-E2B-it-Q4_K_M.gguf",
+    "size_bytes": 3106738272,
+    "sha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8",
+    "downloaded_on": "2026-12-03",
+    "downloaded_by": "machine B"
+  },
+  "llama_server_version": "version: 1.1.0-dev (build 12939, commit 0df40737c)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "condition": {
+    "tools": "off",
+    "verify_loop": "off",
+    "k": 1,
+    "quant": "Q4_K_M",
+    "backend": "vulkan",
+    "threads": 4,
+    "ctx": 4096,
+    "cache_type_k": "q8_0",
+    "cache_type_v": "q8_0",
+    "n_gpu_layers": 0,
+    "seed": 0,
+    "n_predict": 128,
+    "prompts": 3
+  },
+  "command": "python EXPERIMENTS\\EXP-017-e2b-baseline\\run_exp.py --threads 4 --ctx 4096 --kv q8_0 --backend vulkan --port 18084 --n-predict 128",
+  "summary": {
+    "runs": 3,
+    "prompt_per_second": {
+      "median": 31.891,
+      "min": 17.241,
+      "max": 35.716
+    },
+    "predicted_per_second": {
+      "median": 7.016,
+      "min": 6.866,
+      "max": 7.103
+    },
+    "prompt_ms": {
+      "median": 307.988,
+      "min": 219.499,
+      "max": 1044.047
+    },
+    "wall_ms": {
+      "median": 10026.86,
+      "min": 8246.12,
+      "max": 18840.21
+    }
+  },
+  "peak_rss_mb": 3372.5,
+  "raw": "EXPERIMENTS/EXP-017-e2b-baseline/runs/e2b-q4km-vulkan-t4-c4096-kvq8_0/bench.json",
+  "notes": [
+    "Stock Gemma 4 E2B-it, no OMEGA training, no tools, no verification loop.",
+    "tok/s is server-side decode speed; it is NOT task-completion speed (EXP-O-PLAN §5-I8).",
+    "RAM available before the run is recorded in machine.ram_available_gb; mmap was enabled by llama.cpp default.",
+    "Three prompts only: medians are descriptive, not an accuracy confidence interval."
+  ]
+}
