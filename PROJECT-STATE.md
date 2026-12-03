@@ -3,11 +3,12 @@
 > **2026-12-03 v2.0 — base-model change.** Active OMEGA-G base is **`LiquidAI/LFM3-1.7B`** (Q4_K_M, LFM1.0;
 > commercial <USD 10M/yr; **not Apache-2.0**). **OCRia-nano-1** + LiteParse is the document front-end
 > (8.1M, modified OpenRAIL-M, **not weight-merged**; license review before production). **Gemma 4 E2B artifacts
-> removed**; historical EXP-017/EXP-026 results preserved. Active plan `RESEARCH/LFM3-OMEGA-G-PLAN.md`.
+> removed**; historical EXP-017/EXP-026 results preserved. Active plan `RESEARCH/LFM3-OMEGA-G-PLAN.md`; step-by-step `RESEARCH/LFM3-EXECUTION-PLAN.md`.
 >
 > **2026-12-03 — EXP-O started.** `research/exp-n` is fully merged into `master` (PR #5, `4dfff01`). The current
-> programme is **EXP-O / OMEGA-G**: retrain Gemma 4 E2B with OMEGA's verifiers as data filter and RL reward, then
-> compress and serve it on an 8 GB CPU laptop at zero cost. Plan: `RESEARCH/EXP-O-PLAN.md`; task board:
+> programme is **EXP-O / OMEGA-G**: retrain **LFM3-1.7B** with OMEGA's verifiers as data filter and RL reward, then
+> compress and serve it on an 8 GB CPU laptop at zero cost. (Historical: Gemma 4 E2B was the earlier baseline; removed.)
+> Plan: `RESEARCH/EXP-O-PLAN.md`; task board:
 > `RESEARCH/EXP-O-BACKLOG.md`; agent entry point: `AGENTS.md`. **Tier E speed of stock E2B is measured on
 > machine B** (8.35–8.55 tok/s decode, 2695 MB peak RSS at 4K, Vulkan slower — EXP-017); **Tier S baseline B is
 > measured too**: LEDGER 21/150 = 14.0% [8.9%,20.6%], PHYS 2/150 = 1.33% [0.2%,4.7%], tools=off/k=1,
