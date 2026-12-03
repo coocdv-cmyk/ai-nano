@@ -116,6 +116,17 @@ is not exercised by any N0 task, and is exercised exactly once by `EXP-011` (`n1
 - **Kill criterion:** if acceptance stays `< 5%` after the corpus is ≥ 10× the EXP-008 replay set, speculation is
   disabled by default and the speed claim rests on the non-speculative engine only.
 
+**As-built status (2026-11-19, `EXPERIMENTS/EXP-012-n2-mtp/`).** The pre-registration above is unchanged. The
+instrument deviated in three recorded ways: the shipped EXP-008 checkpoint (40 steps / 625 B) was too degenerate to
+be a meaningful speculation target, so a real v2 base was trained before freezing it and training the MTP heads;
+native v2 speculation had two losslessness bugs (prompt-byte skipping, unwritten accepted drafts) that were fixed
+and pinned by tests; and a patch-boundary copy-gate divergence forced drafts to stay off the final token of a patch.
+Result: 108/108 verified fresh tasks, 90× the EXP-008 corpus, leak check clean, greedy output bit-identical over
+10k tokens — but acceptance 29.3%/27.5% (`mean_prefix/K`) or 38.0%/35.8% (engine) and throughput 7,512/8,481 tok/s,
+so **both quantitative gates fail** and speculation is a 0.87x-0.92x slowdown. The kill criterion did not trigger;
+the speed claim rests on the non-speculative engine. Negative results and the boundary defect are recorded in the
+EXP-012 README rather than discarded.
+
 ## 5. N3 — Learned bilingual encoder
 
 **Hypothesis N3:** a `< 500 KB int8` contrastive bi-encoder generalises across unseen AR/EN synonyms where the static
@@ -134,6 +145,15 @@ concept anchors do not.
 - **Hard constraint:** the Arabic byte-model deficit (`11.12 bpb` vs zlib `4.5447`, EXP-005) must be reported alongside
   any retrieval gain; retrieval success does not repair the language model.
 
+**As-built status (2026-11-19, `EXPERIMENTS/EXP-013-n3-bilingual/`).** The pre-registration above is unchanged. A fresh
+62-concept train / 30-concept held-out inventory was authored with exact-string disjointness; the probe has one gold
+document per query, zero shared query/target surface tokens and two near-duplicate distractors per gold. The static
+baseline was recorded before any training: recall@5 `0.0833`, false-accept `0.8125` — effectively non-functional on
+this set. A tied char-ngram → int8 encoder (393,216 bytes) then reached recall@5 `0.7333` (AR `0.7000`, EN `0.7667`),
+MRR `0.3454`, false-accept `0.0625`, beating both the static baseline and the cited N0 `0.6667`; all four gates pass.
+Caveats recorded, not hidden: the static false-accept comparator is weak, the first hyperparameter attempt diverged and
+was recorded, the N0 comparison is cross-suite, the probe is synthetic, and the Arabic byte deficit is unchanged.
+
 ## 6. N4 — Best-first / MCTS over verified candidates
 
 **Hypothesis N4:** value-guided branching beats linear `attempt 1..N` on multi-function synthesis at equal verifier cost.
@@ -142,11 +162,28 @@ concept anchors do not.
 - **Gate:** higher pass rate at equal budget, or equal pass rate at ≤ 60% of the verifier calls.
 - **Kill criterion:** if branching only wins by spending more verifier calls, the linear loop stays.
 
+**As-built status (2026-11-19, `EXPERIMENTS/EXP-014-n4-search/`).** The pre-registration above is unchanged. Six fresh
+three-function workspaces (three train / three held-out) were composed from N4-only themes; N0 was cited, not used.
+Both arms used the same generator, verifier and 12-call budget. The value arm was fitted only from the linear arm's
+train-split decisions and spent no verifier calls at ranking time. Final held-out result: both arms `1.000` pass, with
+**9.667 → 7.000** mean verifier calls (72.4% of linear, a 27.6% reduction). This misses the 60% gate, so the gate is
+**not met**, while the kill criterion is not triggered either (it wins by spending fewer calls). The linear loop stays
+the default. Instrument defects were recorded rather than hidden: unsolvable `off_by_one` variants were excluded from
+composition, and an earlier 0%/0% result came from a 3-edit cap plus N1's coarse dedup key.
+
 ## 7. N5 — `V2` release gate
 
 - Full capability + efficiency matrix (accuracy, tok/s, TTFT, peak RSS, model bytes, verifier calls) for every track.
 - A local UI/API that exercises the same code paths the matrix measures.
 - **Gate:** every number reproducible from a command recorded in the matrix; no claim without a `results.json`.
+
+**As-built status (2026-11-19, `EXPERIMENTS/EXP-015-n5-release/`).** The pre-registration above is unchanged. `matrix.py`
+extracts 19 claims from existing result files by explicit JSON paths and records the producing command for each;
+**19/19 resolve, integrity clean**. One claim (N3 recall@5 `0.7333`) was live re-run into a fresh temp directory and
+reproduced exactly; the remaining 18 are recorded but not re-executed. `serve.py` exposes a loopback UI/API calling the
+same `encode_text`, `MemoryFabric.recall` and `Engine.generate` implementations the matrix measures; 2 API/provenance
+tests pass. Numbers without a machine-readable result file were excluded; the EXP-005 v2 figure was sourced from
+`showdown_results.json`.
 
 ---
 
