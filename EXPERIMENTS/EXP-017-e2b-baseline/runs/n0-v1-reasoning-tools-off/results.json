@@ -1,0 +1,165 @@
+{
+  "experiment": "EXP-017 / O1-4 N0-v1 reasoning baseline (tools=off)",
+  "date": "2026-12-03",
+  "machine": {
+    "python": "3.13.15",
+    "executable": "C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "store_python": false,
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "cpu_count": 8,
+    "ram_total_gb": 15.66,
+    "ram_available_gb": 3.61,
+    "disk_free_gb": 447.0,
+    "verifier_interpreter": {
+      "ok": true,
+      "detail": "pytest 8.4.2"
+    },
+    "packages": {
+      "pytest": true,
+      "numpy": true,
+      "sympy": true,
+      "mpmath": true,
+      "numba": true,
+      "torch": true
+    },
+    "llama_cpp": {
+      "llama-server": null,
+      "llama-cli": null,
+      "llama-quantize": null,
+      "llama-imatrix": null,
+      "llama-bench": null
+    },
+    "blockers": [],
+    "hints": [
+      "llama.cpp binaries not on PATH (needed from O1 onward)"
+    ],
+    "ready_for_O0_gate": true
+  },
+  "model": {
+    "artifact": "gemma-4-E2B-it-Q4_K_M.gguf",
+    "source_repo": "unsloth/gemma-4-E2B-it-GGUF",
+    "source_url": "https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_K_M.gguf",
+    "base_model": "google/gemma-4-E2B-it",
+    "license": "apache-2.0",
+    "local_path": "artifacts/models/gemma-4-E2B-it-Q4_K_M.gguf",
+    "size_bytes": 3106738272,
+    "sha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8",
+    "downloaded_on": "2026-12-03",
+    "downloaded_by": "machine B"
+  },
+  "integrity": {
+    "ok": true,
+    "checked": 32,
+    "suite_version": "v1",
+    "manifest_sha256": "a16e73d315fe7a8ccf6c693c624d70d0100b90f590eac6cd8794bcdf7db75ac8",
+    "mismatches": [],
+    "mismatch_count": 0
+  },
+  "condition": {
+    "tools": "off",
+    "verify": "off",
+    "k": 1,
+    "temperature": 0.0,
+    "n_predict": 256
+  },
+  "command": "python EXPERIMENTS/EXP-017-e2b-baseline/run_n0_reasoning.py",
+  "k": 4,
+  "n": 12,
+  "interval": {
+    "k": 4,
+    "n": 12,
+    "rate": 0.333333,
+    "ci_method": "clopper-pearson",
+    "alpha": 0.05,
+    "ci_low": 0.099246,
+    "ci_high": 0.651124
+  },
+  "rows": [
+    {
+      "id": "n0-r-01-digits-2pow100",
+      "canon": "int",
+      "raw": "100",
+      "canonical": "100",
+      "correct": false
+    },
+    {
+      "id": "n0-r-02-zeros-100fact",
+      "canon": "int",
+      "raw": "24",
+      "canonical": "24",
+      "correct": true
+    },
+    {
+      "id": "n0-r-03-filtered-sum",
+      "canon": "int",
+      "raw": "233150",
+      "canonical": "233150",
+      "correct": false
+    },
+    {
+      "id": "n0-r-04-climb-10",
+      "canon": "int",
+      "raw": "274",
+      "canonical": "274",
+      "correct": true
+    },
+    {
+      "id": "n0-r-05-largest-prime-2pow20",
+      "canon": "int",
+      "raw": "1024000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "canonical": "1024000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "correct": false
+    },
+    {
+      "id": "n0-r-06-coins-23",
+      "canon": "int",
+      "raw": "5",
+      "canonical": "5",
+      "correct": false
+    },
+    {
+      "id": "n0-r-07-palindromes-7",
+      "canon": "int",
+      "raw": "142",
+      "canonical": "142",
+      "correct": false
+    },
+    {
+      "id": "n0-r-08-heads-5",
+      "canon": "frac",
+      "raw": "$\\frac{10}{32}$",
+      "canonical": "10/32",
+      "correct": true
+    },
+    {
+      "id": "n0-r-09-determinant",
+      "canon": "int",
+      "raw": "-14",
+      "canonical": "-14",
+      "correct": false
+    },
+    {
+      "id": "n0-r-10-digits-3pow50",
+      "canon": "int",
+      "raw": "135",
+      "canonical": "135",
+      "correct": false
+    },
+    {
+      "id": "n0-r-11-mod-7pow2026",
+      "canon": "int",
+      "raw": "1",
+      "canonical": "1",
+      "correct": false
+    },
+    {
+      "id": "n0-r-12-divisors-220",
+      "canon": "int",
+      "raw": "284",
+      "canonical": "284",
+      "correct": true
+    }
+  ],
+  "scope": "reasoning track only; code and retrieval tracks need the O8 runtime"
+}
