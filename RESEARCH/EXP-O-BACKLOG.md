@@ -4,8 +4,10 @@ Rules: claim an item by setting `doing (<machine>)`; close it with `done` and **
 commit). One item per commit where possible. Owner decisions are marked **OWNER**. Plan: `RESEARCH/EXP-O-PLAN.md`.
 
 Machines: **A** = i7-7820HQ laptop, 7.4 GB RAM, Windows, Microsoft Store Python 3.10 (verifier interpreter broken
-until a venv exists). **B** = the owner's second development PC (record its specs with `python -m omega_g doctor`
-in the first commit made from it).
+until a venv exists). **B** = the owner's second development PC — recorded 2026-12-03 with `python -m omega_g doctor`:
+Windows 11 (10.0.26200), Intel i5-1135G7 (8 logical CPUs), 15.66 GB total / 3.69 GB available RAM, 454.8 GB free
+disk, Python 3.13.15, `verifier_interpreter.ok=true` (pytest 8.4.2), `ready_for_O0_gate=true`, llama.cpp binaries
+not yet installed. No venv needed on B (not a Store Python).
 
 Last updated: 2026-12-03 (machine A).
 
@@ -29,8 +31,8 @@ Last updated: 2026-12-03 (machine A).
 
 | ID | Task | Status | Evidence / notes |
 |---|---|---|---|
-| O1-1 | Install llama.cpp (official release, AVX2 + Vulkan builds) | todo | **OWNER** approval for download |
-| O1-2 | Download Gemma 4 E2B-it GGUF Q4_K_M (~3.3 GB) and Q8_0 (reference) | todo | **OWNER** approval; record file SHA-256 |
+| O1-1 | Install llama.cpp (official release, AVX2 + Vulkan builds) | doing (machine B) | owner approved downloads 2026-12-03; official release to `artifacts/llama.cpp/` |
+| O1-2 | Download Gemma 4 E2B-it GGUF Q4_K_M (3,106,738,272 B) and Q8_0 (reference, 5,048,352,864 B) | doing (machine B) | owner approved; source `unsloth/gemma-4-E2B-it-GGUF` (Apache-2.0, verified against the official Google model card); SHA-256 manifests under `EXPERIMENTS/EXP-017/` |
 | O1-3 | Tier E on machine A: threads 3/4, KV f16/q8_0, ctx 4K/8K, Vulkan vs CPU | todo | `python -m omega_g bench-llamacpp`; record machine state |
 | O1-4 | Tier S baseline B (LEDGER, PHYS, N0-v1) with `tools=off` and `tools=on` | todo | needs O2 suites sealed |
 | O1-5 | Tier P on Kaggle (EvalPlus, LCB date-filtered, GSM8K, GSM-Symbolic, MATH-500, BFCL, ArabicMMLU, MMLU-Pro subset incl. physics) | todo | pin versions in the EXP-017 README |
