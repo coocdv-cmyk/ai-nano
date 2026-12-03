@@ -21,10 +21,10 @@ _NUMBER_RE = re.compile(
     r"(?P<sign>[-+])?"
     r"(?P<int>\d{1,3}(?:,\d{3})+(?!\d)|\d+)?"
     r"(?P<frac>\.\d+)?"
-    r"(?P<exp>[eE][-+]?\d+)?"
+    r"(?P<exp>[eE][-+]?\d{1,3})?"
     r"(?P<pct>\s?%)?"
 )
-_LIST_MARKER_RE = re.compile(r"^\s*\d{1,3}[.)]\s")
+_LIST_MARKER_RE = re.compile(r"^\s*(\d{1,3})[.)]\s+\S")
 
 
 def normalize_digits(text: str) -> str:
@@ -47,20 +47,35 @@ class NumberToken:
         return max(0, -exp) if isinstance(exp, int) else 0
 
 
+def _list_marker_offsets(norm: str) -> set[int]:
+    """Offsets of genuine list markers only: a run of lines numbered 1, 2, 3, ... in order, each with content.
+
+    A grader must not let a model hide a number by putting it at the start of a line ("437. EGP is the tax"), so a
+    leading number counts as layout only when it belongs to a well-formed sequence starting at 1.
+    """
+    skip: set[int] = set()
+    expected, offset = 1, 0
+    for line in norm.splitlines(keepends=True):
+        m = _LIST_MARKER_RE.match(line)
+        if m and int(m.group(1)) == expected:
+            skip.add(offset + m.start(1))
+            expected += 1
+        elif m and int(m.group(1)) == 1:
+            skip.add(offset + m.start(1))  # a new list restarts at 1
+            expected = 2
+        offset += len(line)
+    return skip
+
+
 def extract_numbers(text: str, ignore_list_markers: bool = True) -> list[NumberToken]:
     """All numbers in ``text`` in order of appearance.
 
-    List markers at the start of a line ("1. ", "2) ") are skipped by default because they are layout, not data.
+    With ``ignore_list_markers`` the markers of a well-formed numbered list ("1. ", "2) ", ... in sequence) are
+    skipped because they are layout, not data. Exponents are limited to three digits so that a grader never builds
+    a ``Decimal`` it cannot quantise.
     """
     norm = normalize_digits(text)
-    skip: set[int] = set()
-    if ignore_list_markers:
-        offset = 0
-        for line in norm.splitlines(keepends=True):
-            m = _LIST_MARKER_RE.match(line)
-            if m:
-                skip.add(offset + len(line) - len(line.lstrip()))
-            offset += len(line)
+    skip = _list_marker_offsets(norm) if ignore_list_markers else set()
     out: list[NumberToken] = []
     for m in _NUMBER_RE.finditer(norm):
         if not (m.group("int") or m.group("frac")):

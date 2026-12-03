@@ -25,6 +25,12 @@ Dims = tuple  # tuple[Fraction, ...] of length 7
 ZERO: Dims = tuple(Fraction(0) for _ in BASE)
 Number = Union[int, float, Fraction]
 
+# Graders parse model-written units and formulas. Without bounds, "m^999999999" makes Fraction exponentiation run
+# for minutes (a reward-hacking denial of service), so exponents and expression size are capped.
+MAX_EXPONENT = 12
+MAX_DENOMINATOR = 12
+MAX_EXPR_CHARS = 2000
+
 
 class DimensionError(ValueError):
     """Raised when an operation mixes incompatible dimensions or a unit cannot be parsed."""
@@ -50,7 +56,7 @@ class Unit:
         return Unit(self.factor / other.factor, tuple(a - b for a, b in zip(self.dims, other.dims)))
 
     def __pow__(self, p: Number) -> "Unit":
-        p = Fraction(p)
+        p = _bounded_exponent(p)
         if p.denominator == 1:
             factor = self.factor ** int(p)
         else:
@@ -60,6 +66,14 @@ class Unit:
     @property
     def dimensionless(self) -> bool:
         return self.dims == ZERO
+
+
+def _bounded_exponent(p: Number) -> Fraction:
+    p = Fraction(p)
+    if abs(p) > MAX_EXPONENT or p.denominator > MAX_DENOMINATOR:
+        raise DimensionError(f"exponent {p} outside the allowed range (|p| <= {MAX_EXPONENT}, "
+                             f"denominator <= {MAX_DENOMINATOR})")
+    return p
 
 
 _M, _KG, _S, _A, _K = _dims(m=1), _dims(kg=1), _dims(s=1), _dims(A=1), _dims(K=1)
@@ -114,6 +128,8 @@ def parse_unit(text: str) -> Unit:
     text = text.strip()
     if not text:
         return UNITS["1"]
+    if len(text) > 200:
+        raise DimensionError("unit expression too long")
     tokens: list[tuple[str, str]] = []
     pos = 0
     while pos < len(text):
@@ -156,9 +172,9 @@ def parse_unit(text: str) -> Unit:
         if kind == "op" and val in ("^", "**"):
             take()
             k2, v2 = take()
-            if k2 != "num":
-                raise DimensionError(f"exponent must be a number in {text!r}")
-            return u ** Fraction(v2)
+            if k2 != "num" or len(v2) > 8:
+                raise DimensionError(f"exponent must be a short number in {text!r}")
+            return u ** _bounded_exponent(Fraction(v2))
         return u
 
     def expr() -> Unit:
@@ -238,7 +254,9 @@ class Quantity:
         return _as_q(other) / self
 
     def __pow__(self, p: Number) -> "Quantity":
-        p = Fraction(p).limit_denominator(1000)
+        p = Fraction(p).limit_denominator(MAX_DENOMINATOR)
+        if self.dims != ZERO:
+            p = _bounded_exponent(p)
         return Quantity(self.si ** float(p), tuple(a * p for a in self.dims))
 
     def __neg__(self) -> "Quantity":
@@ -278,7 +296,13 @@ _DIMLESS_FUNCS = {"sin": math.sin, "cos": math.cos, "tan": math.tan, "asin": mat
 
 
 def evaluate(expr: str, env: dict[str, Quantity]) -> Quantity:
-    """Evaluate a formula over quantities; raises ``DimensionError`` on any dimensional inconsistency."""
+    """Evaluate a formula over quantities; raises ``DimensionError`` on any dimensional inconsistency.
+
+    Numeric failures (overflow, domain errors, division by zero) are also reported as ``DimensionError`` so that a
+    grader never crashes or hangs on model-written input.
+    """
+    if len(expr) > MAX_EXPR_CHARS:
+        raise DimensionError("formula too long")
     tree = ast.parse(expr.replace("^", "**"), mode="eval")
 
     def ev(node: ast.AST) -> Quantity:
@@ -301,7 +325,7 @@ def evaluate(expr: str, env: dict[str, Quantity]) -> Quantity:
                 exp = ev(node.right)
                 if exp.dims != ZERO:
                     raise DimensionError("exponent must be dimensionless")
-                return ev(node.left) ** Fraction(exp.si).limit_denominator(1000)
+                return ev(node.left) ** Fraction(exp.si).limit_denominator(MAX_DENOMINATOR)
             a, b = ev(node.left), ev(node.right)
             if isinstance(node.op, ast.Add):
                 return a + b
@@ -325,7 +349,12 @@ def evaluate(expr: str, env: dict[str, Quantity]) -> Quantity:
                 return Quantity(_DIMLESS_FUNCS[name](arg.si), ZERO)
         raise DimensionError(f"unsupported expression: {ast.dump(node)[:80]}")
 
-    return ev(tree)
+    try:
+        return ev(tree)
+    except (OverflowError, ValueError, ZeroDivisionError) as exc:
+        if isinstance(exc, DimensionError):
+            raise
+        raise DimensionError(f"numeric error: {exc}") from exc
 
 
 @dataclass(frozen=True)

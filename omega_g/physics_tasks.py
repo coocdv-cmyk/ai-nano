@@ -95,7 +95,7 @@ def verify_answer(task: PhysicsTask, value: float, unit: str, rel_tol: float = 1
     """True when ``value`` in ``unit`` equals the task answer; any dimensionally equivalent unit is accepted."""
     try:
         got = Quantity.of(float(value), unit)
-    except DimensionError:
-        return False
-    expected = Quantity.of(task.answer, task.answer_unit)
-    return got.isclose(expected, rel_tol=rel_tol)
+        expected = Quantity.of(task.answer, task.answer_unit)
+        return got.isclose(expected, rel_tol=rel_tol)
+    except (DimensionError, OverflowError, ValueError, ZeroDivisionError, TypeError):
+        return False  # malformed model output is a wrong answer, never a grader crash

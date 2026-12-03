@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import random
 from dataclasses import asdict, dataclass
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 
 from . import ledger as L
 from .numbers import extract_numbers, normalize_digits
@@ -191,4 +191,7 @@ def verify_answer(task: LedgerTask, final_answer: str) -> bool:
     nums = extract_numbers(final_answer)
     if not nums:
         return False
-    return L.money(nums[-1].value) == Decimal(task.answer)
+    try:
+        return L.money(nums[-1].value) == Decimal(task.answer)
+    except (InvalidOperation, ValueError, OverflowError):
+        return False  # malformed model output is a wrong answer, never a grader crash

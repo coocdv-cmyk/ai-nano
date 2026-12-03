@@ -13,7 +13,7 @@ task verifier (pytest, MathVerifier, the ledger invariants, the unit checker). T
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from typing import Iterable
 
 from .numbers import NumberToken, extract_numbers
@@ -69,13 +69,17 @@ class NumberProvenanceVerifier:
     def _matches(self, answer: Decimal, source: Decimal, answer_decimals: int) -> bool:
         if answer == source:
             return True
-        scale = max(abs(answer), abs(source), Decimal(1))
+        # Purely relative: an absolute floor would let any tiny value (1.6e-19, 6.6e-34) "match" the allowed 0.
+        scale = max(abs(answer), abs(source))
         if abs(answer - source) <= self.rel_tol * scale:
             return True
-        if self.accept_rounding:
+        if self.accept_rounding and answer_decimals <= 12:
             q = Decimal(1).scaleb(-answer_decimals)
-            if source.quantize(q, rounding=ROUND_HALF_UP) == answer:
-                return True
+            try:
+                if source.quantize(q, rounding=ROUND_HALF_UP) == answer:
+                    return True
+            except InvalidOperation:  # source too large for this precision: not a rounded restatement
+                return False
         return False
 
     def check(self, answer: str, sources: Iterable[str]) -> NPVResult:
