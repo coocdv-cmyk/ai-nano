@@ -98,6 +98,7 @@ def main():
     ap.add_argument("--n", type=int, default=150)
     ap.add_argument("--n-predict", type=int, default=256)
     ap.add_argument("--out", default="results.json")
+    ap.add_argument("--only", help="run only the named model, e.g. LFM3-1.7B-Q4_K_M")
     a = ap.parse_args()
     from omega_g.bench_llamacpp import bench
     from omega_g.bench_tier_s import run as tier_run
@@ -105,13 +106,14 @@ def main():
 
     out = EXP / a.out
     out.parent.mkdir(parents=True, exist_ok=True)
+    models = MODELS if not a.only else [m for m in MODELS if m["name"] == a.only]
     results = {"date": "2026-12-03", "machine": machine_report(), "models": {},
                "condition": {"quant": "Q4_K_M", "threads": 4, "ctx": 4096, "kv": "q8_0",
                              "reasoning": "off", "temperature_quality": 0.0,
                              "temperature_generation": 0.1, "top_k": 50, "repeat_penalty": 1.1,
                              "tools": "off", "verify": "off", "k": 1, "n": a.n,
                              "n_predict": a.n_predict, "seed": 1_000_001}}
-    for idx, m in enumerate(MODELS):
+    for idx, m in enumerate(models):
         port = a.port + idx
         url = f"http://127.0.0.1:{port}"
         pargs = [str(SERVER), "-m", m["path"], "--host", "127.0.0.1", "--port", str(port),

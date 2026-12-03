@@ -1,0 +1,1263 @@
+{
+  "date": "2026-12-03",
+  "machine": {
+    "python": "3.13.15",
+    "executable": "C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "store_python": false,
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "cpu_count": 8,
+    "ram_total_gb": 15.66,
+    "ram_available_gb": 5.5,
+    "disk_free_gb": 446.0,
+    "verifier_interpreter": {
+      "ok": true,
+      "detail": "pytest 8.4.2"
+    },
+    "packages": {
+      "pytest": true,
+      "numpy": true,
+      "sympy": true,
+      "mpmath": true,
+      "numba": true,
+      "torch": true
+    },
+    "llama_cpp": {
+      "llama-server": null,
+      "llama-cli": null,
+      "llama-quantize": null,
+      "llama-imatrix": null,
+      "llama-bench": null
+    },
+    "blockers": [],
+    "hints": [
+      "llama.cpp binaries not on PATH (needed from O1 onward)"
+    ],
+    "ready_for_O0_gate": true
+  },
+  "models": {
+    "LFM3-1.7B-Q4_K_M": {
+      "manifest": "EXPERIMENTS/EXP-026-model-compare/manifest_lfm.json",
+      "peak_rss_mb": 2463.96,
+      "speed": {
+        "runs": 3,
+        "prompt_per_second": {
+          "median": 51.269,
+          "min": 42.317,
+          "max": 58.029
+        },
+        "predicted_per_second": {
+          "median": 12.086,
+          "min": 11.511,
+          "max": 12.154
+        },
+        "prompt_ms": {
+          "median": 195.048,
+          "min": 94.524,
+          "max": 241.258
+        },
+        "wall_ms": {
+          "median": 21296.25,
+          "min": 21236.08,
+          "max": 22249.87
+        }
+      },
+      "quality": {
+        "ledger": {
+          "family": "ledger",
+          "n": 50,
+          "correct": 3,
+          "interval": {
+            "k": 3,
+            "n": 50,
+            "rate": 0.06,
+            "ci_method": "clopper-pearson",
+            "alpha": 0.05,
+            "ci_low": 0.012549,
+            "ci_high": 0.165482
+          },
+          "tasks_sha256": "481532531c6d6c241f74e109a92620e50c564b807fea4aee243a766879e4e20e",
+          "rows": [
+            {
+              "id": "ledger-v1-1000001-00000",
+              "family": "ledger",
+              "lang": "en",
+              "question": "An invoice has a net amount of 1320.36 SAR before tax. The tax rate is 14%. What is the gross amount including tax, rounded to 2 decimals?",
+              "expected": "1505.21",
+              "raw": "The gross amount = net amount + tax amount.\nTax amount = net amount × tax rate = 1320.36 × 0.14.\nCompute: 1320.36 * 0.14 = ?\n1320.36 * 0.1 = 132.036\n1320.36 * 0.04 = 52.8144\nSum: 132.036 + 52.8144 = 184.8504.\nSo tax amount ≈ 184.8504.\nGross amount = 1320.36 + 184.8504 = 1505.2104.\nRounded to 2 decimals: 1505.21? Wait, 1505.2104 rounds to 1505.21 (since third decimal is 0). Actually 1505.2104 → 1505.21.\n\nLet's double-check multiplication:\n1320.36 * 14 = ?\n1320.36 * 10 = 13203.6\n1320.36 * 4 = 5281.44\nSum: 13203.6 + 5281.44 = 18485.04.\nThen divide by 100 (since 14% = 14/100):",
+              "value": "100",
+              "correct": false,
+              "wall_ms": 22309.9
+            },
+            {
+              "id": "ledger-v1-1000001-00001",
+              "family": "ledger",
+              "lang": "en",
+              "question": "A receipt shows 4571.73 EGP including 14% tax. What is the net amount before tax, rounded to 2 decimals?",
+              "expected": "4010.29",
+              "raw": "We have a total amount including tax = 4571.73 EGP, which includes 14% tax. Let the pre-tax amount be x. Then total = x + 0.14x = 1.14x. So 1.14x = 4571.73. Thus x = 4571.73 / 1.14.\n\nCompute: 4571.73 ÷ 1.14.\n\nFirst, 1.14 * 4000 = 4560. Remainder 11.73. 1.14*10=11.4, remainder 0.33. So approx 4010? Let's do precise division.\n\nWe can compute: 4571.73 / 1.14.\n\nDivide using calculator-like steps:\n\n1.14 * 4000 = 4560.\nSubtract: 4571.73 - 4560 = 11.73.\nNow 11.73 / 1.14 ≈ 10.2947? Actually 1.14*10 = 11.4, remainder 0.33. So total so far 4010 gives product 1.14*4010 = 4560 + 11.4 = 4571.4",
+              "value": "4571.4",
+              "correct": false,
+              "wall_ms": 21565.61
+            },
+            {
+              "id": "ledger-v1-1000001-00002",
+              "family": "ledger",
+              "lang": "en",
+              "question": "Equipment costs 418953.23 USD, has a salvage value of 0.00 USD and a useful life of 3 years. Using straight-line depreciation, what is its book value at the end of year 3?",
+              "expected": "0.00",
+              "raw": "The equipment cost is $418,953.23, salvage value is $0.00, useful life is 3 years. Straight-line depreciation per year = (Cost - Salvage) / Useful Life = (418,953.23 - 0) / 3 = 139,651.076666... ≈ but we need exact for end of year 3.\n\nAt the end of year 3, total depreciation = 139,651.076666... * 3? Wait: Actually straight-line per year is constant: Depreciation per year = (Cost - Salvage) / Life = 418,953.23 / 3 = 139,651.076666... Let's compute precisely.\n\n418,953.23 ÷ 3 = ?\n\n3 × 139,651 = 418,953? Let's do division:\n\n3 * 139,000 = 417,000; remainder 1,953.23. 3*651 = 1,953. So total 139,651 gives exactly 418,953. Then we have .23 left: 418,953 + 0.23? Wait original cost is 418,953.23. Dividing by 3 yields:\n\n418,",
+              "value": "418",
+              "correct": false,
+              "wall_ms": 21727.32
+            },
+            {
+              "id": "ledger-v1-1000001-00003",
+              "family": "ledger",
+              "lang": "en",
+              "question": "An asset costs 100383.03 SAR with salvage value 10038.30 SAR over 6 years. Using the declining-balance method at 30% per year (final year depreciates to salvage), what is the depreciation charge in year 6?",
+              "expected": "6833.08",
+              "raw": "We need to compute the depreciation charge for year 6 using the declining-balance method at 30% per year, with final year depreciating to salvage value. The asset cost is 100383.03 SAR, salvage value is 10038.30 SAR, over 6 years.\n\nIn declining balance method, each year's depreciation = book value at beginning of year * rate (or sometimes applied to cost basis). But typically, for the final year, we depreciate down to salvage value. We need to find the depreciation charge in year 6.\n\nWe have 6 years. The rate is 30% per year. Usually, declining balance uses a fixed percentage each year on the book value at the start of the year. But sometimes it's applied to original cost? Need to interpret: \"Using the declining-balance method at 30% per year (final year depreciates to salvage)\". So we need to compute the depreciation charge for year 6, which is the last year.\n\nLet's assume standard declining balance: Depreciation each year = previous year's book value * rate? Or cost basis * rate? Usually, it's applied to the undepreciated amount. But with a fixed rate",
+              "value": "6",
+              "correct": false,
+              "wall_ms": 21873.74
+            },
+            {
+              "id": "ledger-v1-1000001-00004",
+              "family": "ledger",
+              "lang": "en",
+              "question": "A new business records these transactions: The owner invested 97009.23 SAR in cash. Rent of 15467.20 SAR was paid in cash. Goods were sold for 15932.18 SAR in cash. The owner invested 63649.70 SAR in cash. Inventory was bought on credit for 16010.16 SAR. What is the total of the debit column of the trial balance?",
+              "expected": "192601.27",
+              "raw": "We need to find the total of the debit column of the trial balance. This involves understanding the transactions and their effect on the accounts.\n\nGiven transactions:\n1. Owner invested 97009.23 SAR in cash. (Investment in cash? Usually \"invested\" means an outflow from cash, so it's a use of cash or credit to owner? In accounting, investing cash: if you invest money into something else, it reduces cash and increases asset. But here we need debit column of trial balance. Typically, the trial balance has assets, liabilities, equity. The \"debit column\" would sum debits for all accounts.\n\nWe need to interpret each transaction as affecting accounts with debit or credit entries. Usually, in a trial balance, we list accounts and their balances, but here they ask total of the debit column. Possibly meaning sum of all debit entries? Or maybe it's about the total amount debited from cash or something.\n\nLet's parse each transaction:\n\n- \"The owner invested 97009.23 SAR in cash.\" This likely means an outflow from cash to invest, so cash decreases by 97009.23 and perhaps an asset (investment) increases. In terms of journal entry: Debit",
+              "value": "97009.23",
+              "correct": false,
+              "wall_ms": 22358.21
+            },
+            {
+              "id": "ledger-v1-1000001-00005",
+              "family": "ledger",
+              "lang": "en",
+              "question": "Audit these journal entries (SAR): J1: Dr 6886.87 / Cr 6886.87; J2: Dr 7342.22 / Cr 7342.22; J3: Dr 4390.59 / Cr 4390.59; J4: Dr 388.52 / Cr 478.52. Which entry is unbalanced? Answer with its id.",
+              "expected": "J4",
+              "raw": "{\"answer\": \"J4\"}",
+              "value": "None",
+              "correct": true,
+              "wall_ms": 1567.49
+            },
+            {
+              "id": "ledger-v1-1000001-00006",
+              "family": "ledger",
+              "lang": "en",
+              "question": "Bank statement balance: 32598.29 USD. Cash book balance: 29626.59 USD. Deposits in transit: 1369.07. Outstanding checks: 4288.86. Bank charges not yet recorded: 69.84. Interest earned not yet recorded: 121.75. What is the reconciled (adjusted) cash balance?",
+              "expected": "29678.50",
+              "raw": "To find the reconciled cash balance, we need to adjust for items not yet recorded or pending:\n\n- Cash book balance: 29626.59 USD (this represents cash on hand? Usually cash book is a record of deposits/withdrawals; but in reconciliation, cash balance = cash book + deposits in transit - outstanding checks + adjustments?)\nLet's recall typical bank reconciliation steps:\nBank statement balance includes all items including deposits in transit and outstanding checks.\nCash book balance (also called cash register or cash ledger) shows actual cash on hand? Usually cash book is a list of transactions; but here given as \"cash book balance: 29626.59 USD\". This might be the cash balance from the company's books, i.e., cash in bank? Not sure.\n\nGiven data:\n- Bank statement balance: 32598.29 (this is what the bank says you have)\n- Cash book balance: 29626.59 (maybe this is your internal record of cash on hand before deposits in transit and outstanding checks?)\n- Deposits in transit: 1369.07 (money deposited but not yet cleared by bank, so it's part of bank statement? Usually bank statement includes deposits in transit as pending.)\n- Outstanding checks: ",
+              "value": "1369.07",
+              "correct": false,
+              "wall_ms": 21962.47
+            },
+            {
+              "id": "ledger-v1-1000001-00007",
+              "family": "ledger",
+              "lang": "en",
+              "question": "Revenue is 228189.94 USD and cost of goods sold is 111814.05 USD. What is the gross margin percentage, rounded to 2 decimals?",
+              "expected": "51.00",
+              "raw": "To find the gross margin percentage, use the formula:\n\n\\[\n\\text{Gross Margin \\%} = \\left( \\frac{\\text{Revenue} - \\text{Cost of Goods Sold}}{\\text{Revenue}} \\right) \\times 100\n\\]\n\nGiven:\n- Revenue = 228189.94 USD\n- Cost of Goods Sold (COGS) = 111814.05 USD\n\nFirst, compute the difference (gross profit):\n\n\\[\n228189.94 - 111814.05 = 116375.89\n\\]\n\nNow divide by revenue:\n\n\\[\n\\frac{116375.89}{228189.94} \\approx 0.5106\n\\]\n\nMultiply by 100 to get percentage:\n\n\\[\n0.5106 \\times 100 = 51.06\\%\n\\]\n\nRounded to two decimal places, it's 51.06%.\n\nAnswer: 51.06",
+              "value": "51.06",
+              "correct": false,
+              "wall_ms": 15853.45
+            },
+            {
+              "id": "ledger-v1-1000001-00008",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "فاتورة صافي قيمتها 15939.45 USD قبل الضريبة، ونسبة الضريبة 5%. ما إجمالي الفاتورة شاملاً الضريبة مقرباً لرقمين عشريين؟",
+              "expected": "16736.42",
+              "raw": "We have a net invoice value of 15939.45 USD before tax, and a tax rate of 5%. We need to find the total invoice amount including tax.\n\nFirst, calculate the tax amount:\nTax = Pre-tax amount × tax rate = 15939.45 × 0.05\n\nCompute that:\n15939.45 × 0.05 = 15939.45 / 20 = let's do multiplication: \n15939.45 * 5% = 15939.45 * 5 / 100 = (15939.45 * 5) / 100.\n\n15939.45 * 5 = 79697.25? Let's compute:\n15939.45 × 5:\n15000×5=75000\n939.45×5=4697.25\nTotal: 75000+4697.25=79697.25\n\nThen divide by 100: 79697.25 / 100 = 796.9725? Wait, that's not right because 15939.45 × 0.05 is simply moving decimal one place? Actually 0.05 = 1/20, so dividing by 20.\n\n15939.45 / 20 =",
+              "value": "20",
+              "correct": false,
+              "wall_ms": 21755.34
+            },
+            {
+              "id": "ledger-v1-1000001-00009",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "إيصال بقيمة 5672.92 USD شاملة ضريبة 5%. ما القيمة الصافية قبل الضريبة مقربة لرقمين عشريين؟",
+              "expected": "5402.78",
+              "raw": "We need to find the pre-tax value (net before tax) such that after adding a 5% tax, the total is 5672.92 USD. Let x be the pre-tax amount. Then:\n\nx + 0.05x = 1.05x = 5672.92\n\nSolve for x: x = 5672.92 / 1.05\n\nCompute that division.\n\n5672.92 ÷ 1.05\n\nFirst, note that 1.05 * 5000 = 5250\nRemaining: 5672.92 - 5250 = 422.92\n1.05 * 400 = 420\nRemaining: 422.92 - 420 = 2.92\n1.05 * 2.78 ≈? Let's do precise division.\n\nAlternatively, compute directly:\n\n5672.92 / 1.05\n\nDivide numerator and denominator by 0.05? Better to multiply numerator and denominator by 100 to avoid decimals: 567292 / 105.\n\nCompute 567292 ÷ 105.\n\n105 * 5000 = 525000\nSubtract: 567292 - 525000 = 42292\n105 * 400 = 42000",
+              "value": "42000",
+              "correct": false,
+              "wall_ms": 21638.17
+            },
+            {
+              "id": "ledger-v1-1000001-00010",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "معدات تكلفتها 127318.41 EGP وقيمتها التخريدية 6365.92 EGP وعمرها الإنتاجي 9 سنوات. باستخدام طريقة القسط الثابت، ما قيمتها الدفترية في نهاية السنة 8؟",
+              "expected": "19805.05",
+              "raw": "We need to compute the book value (القيمة الدفترية) at the end of year 8 for an asset with:\n- Cost (initial cost): 127,318.41 EGP\n- Recovery value (قيمتها التخريدية) = 6,365.92 EGP? Wait: \"قيمتها التخريدية\" likely means salvage value or residual value at end of life. Usually, recovery value is the amount recovered at the end of useful life. So net amount to be depreciated = Cost - Recovery value.\n- Useful life (عمر الإنتاجي) = 9 years.\n- Depreciation method: \"طريقة القسط الثابت\" which translates to \"fixed annuity method\"? Or maybe \"straight-line depreciation\"? In Arabic accounting, \"القسط الثابت\" might refer to the \"constant installment method\" or \"depreciation by equal annual expenses\"? Let's interpret.\n\nWe need book value at end of year 8. Under straight-line depreciation (linear), book value = Cost - (Depreciation per year * number of years). Depreciation per year = (Cost - Salvage/Recovery Value) / Useful life.\n\nGiven:\n- Cost = 127,318.41\n-",
+              "value": "127318.41",
+              "correct": false,
+              "wall_ms": 21652.81
+            },
+            {
+              "id": "ledger-v1-1000001-00011",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "أصل تكلفته 32530.98 SAR وقيمته التخريدية 3253.10 SAR على مدى 3 سنوات. باستخدام طريقة القسط المتناقص بمعدل 40% سنوياً (السنة الأخيرة تُهلك حتى القيمة التخريدية)، ما قسط الإهلاك في السنة 2؟",
+              "expected": "7807.44",
+              "raw": "We need to find the depreciation payment (amortization) in year 2 for a property with original cost 32,530.98 SAR and salvage value (redemption value) 3,253.10 SAR over 3 years, using the declining balance method at an annual rate of 40% (i.e., 40% per year). The last year's depreciation is \"worn out\" to reach the salvage value.\n\nInterpretation: Typically, for declining balance, we apply a fixed percentage each year. Over N years, the total depreciation equals cost - salvage value. Here, cost = 32,530.98, salvage = 3,253.10, so total depreciation over 3 years = 32,530.98 - 3,253.10 = 29,277.88 SAR.\n\nBut we need to find the annual payment (depreciation amount) in year 2 under declining balance at 40% per year. Usually, for declining balance, each year's depreciation is applied on the remaining book value at the rate. So:\n\nYear 1: Depreciation = initial cost * rate? Or maybe it's based on original cost? The problem says \"using method of decreasing installments",
+              "value": "1",
+              "correct": false,
+              "wall_ms": 21866.18
+            },
+            {
+              "id": "ledger-v1-1000001-00012",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "منشأة جديدة سجلت العمليات التالية: استثمر المالك 72906.94 EGP نقداً. استثمر المالك 89529.44 EGP نقداً. دُفع إيجار بمبلغ 7128.77 EGP نقداً. سُدد للمورد مبلغ 3071.51 EGP. ما مجموع الجانب المدين في ميزان المراجعة؟",
+              "expected": "162436.38",
+              "raw": "We need to find the total amount of the debit side (الجانب المدين) in the balance sheet from the given operations.\n\nOperations:\n- Invested cash by owner: 72906.94 EGP (cash inflow? Actually \"استثمر المالك 72906.94 EGP نقداً\" means the owner invested/put in cash, so it's an asset or a source of cash? In accounting, investing cash is usually an inflow to equity? But we need to identify debit side. Typically, in the balance sheet, debits are on the left side for liabilities and expenses, credits on right for assets and revenues. The question: \"ما مجموع الجانب المدين في ميزان المراجعة؟\" means sum of the debit side (liabilities and expenses) from the given transactions.\n\nGiven operations:\n1. Invested cash by owner 72906.94 EGP cash. This likely is an asset (cash) or a contribution? Usually \"استثمر المالك\" could mean the owner invested his own money, which increases equity, not a liability. But we need to interpret as a transaction that affects debit/credit.\n\n2. Invested cash by owner 89529.44 EGP cash",
+              "value": "89529.44",
+              "correct": false,
+              "wall_ms": 22118.16
+            },
+            {
+              "id": "ledger-v1-1000001-00013",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "راجع القيود التالية (EGP): J1: Dr 1680.73 / Cr 1680.73; J2: Dr 5616.79 / Cr 5616.79; J3: Dr 5295.85 / Cr 5295.85; J4: Dr 2611.08 / Cr 2711.08. أي قيد غير متوازن؟ اذكر رقمه.",
+              "expected": "J4",
+              "raw": "We need to check which constraint (J1, J2, J3, J4) is unbalanced based on given data.\n\nThe constraints are given as:\n\n- J1: Dr 1680.73 / Cr 1680.73 → Dr = Cr? They appear equal.\n- J2: Dr 5616.79 / Cr 5616.79 → equal.\n- J3: Dr 5295.85 / Cr 5295.85 → equal.\n- J4: Dr 2611.08 / Cr 2711.08 → not equal (Dr ≠ Cr).\n\nThus, the unbalanced constraint is J4.\n\nAnswer: 4\n\nBut let's double-check: For J4, Dr = 2611.08, Cr = 2711.08. They differ by 90. So it's unbalanced.\n\nHence, number is 4.\n\nWe just need to output \"4\".</think>4",
+              "value": "4",
+              "correct": false,
+              "wall_ms": 17484.5
+            },
+            {
+              "id": "ledger-v1-1000001-00014",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "رصيد كشف البنك 26006.76 EGP، ورصيد دفتر النقدية 24734.67 EGP. إيداعات في الطريق 2665.39، وشيكات معلقة 3989.27، ومصاريف بنكية غير مسجلة 191.23، وفوائد دائنة غير مسجلة 139.44. ما رصيد النقدية المعدل بعد التسوية؟",
+              "expected": "24682.88",
+              "raw": "We need to compute the \"رصيد النقدية المعدل بعد التسوية\" (adjusted cash balance after settlement). The given data:\n\n- Bank credit balance (رصيد كشف البنك): 26006.76 EGP\n- Cash book balance (رصيد دفتر النقدية): 24734.67 EGP\n- Deposits in transit (إيداعات في الطريق): 2665.39\n- Pending checks (شيكات معلقة): 3989.27\n- Unrecorded bank expenses (مصاريف بنكية غير مسجلة): 191.23\n- Unrecorded cash interest (فوائد دائنة غير مسجلة): 139.44\n\nWe need to find the adjusted cash balance after settlement. This likely involves adjusting the cash book balance with various items.\n\nInterpretation: In bank reconciliation, we often adjust entries like deposits in transit, pending checks, etc., to get the \"adjusted\" or \"settled\" balances. The phrase \"رصيد النقدية المعدل بعد التسوية\" suggests we need to compute a net amount after accounting for these items.\n\nLet's assume typical steps:\n\nWe have two main balances: Bank credit (maybe from bank) and cash book. Usually, we reconcile by matching deposits",
+              "value": "139.44",
+              "correct": false,
+              "wall_ms": 21862.26
+            },
+            {
+              "id": "ledger-v1-1000001-00015",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "الإيرادات 570395.71 SAR وتكلفة البضاعة المباعة 199638.67 SAR. ما نسبة مجمل الربح مقربة لرقمين عشريين؟",
+              "expected": "65.00",
+              "raw": "We have revenue (إيرادات) = 570,395.71 SAR and cost of goods sold (تكلفة البضاعة المباعة) = 199,638.67 SAR.\n\nProfit = Revenue - Cost of Goods Sold? Usually profit margin is calculated as (Revenue - Cost of Goods Sold) / Revenue * 100% to find net profit percentage. But sometimes \"مجمل الربح\" might be revenue minus cost? Let's compute:\n\nProfit = 570,395.71 - 199,638.67 = ?\n\nCompute: 570,395.71 - 199,638.67.\n\nFirst subtract: 570,395.71 - 200,000 = 370,395.71; then add back 361.33 (since we subtracted 361.33 more than needed? Wait let's do precisely:\n\n199,638.67 from 570,395.71:\n\n570,395.71\n-199,638.67\n= ?\n\nCompute stepwise: 570,395.71 - 100,000 = 470,395.71; minus another 99,638.67 = 470,395.71 - 99,638.67 = 370,757.04? Let",
+              "value": "370757.04",
+              "correct": false,
+              "wall_ms": 21751.94
+            },
+            {
+              "id": "ledger-v1-1000001-00016",
+              "family": "ledger",
+              "lang": "en",
+              "question": "An invoice has a net amount of 25018.10 USD before tax. The tax rate is 15%. What is the gross amount including tax, rounded to 2 decimals?",
+              "expected": "28770.82",
+              "raw": "We need to find the gross amount including tax given a net amount (before tax) of 25018.10 USD and a tax rate of 15%.\n\nThe gross amount = net amount + tax.\nTax = net amount * tax rate.\n\nSo, tax = 25018.10 * 0.15.\nCompute that: 25018.10 * 0.15 = ?\n\nLet's calculate:\n25018.10 * 0.1 = 2501.81\n25018.10 * 0.05 = 1255.905 (since half of 2501.81 is 1250.905? Wait, better do directly: 25018.10 * 0.15 = 25018.10 * (15/100) = (25018.10 * 15) / 100.\n\nCompute 25018.10 * 15:\n25018.10 * 10 = 250181.0? Wait, careful with decimals: 25018.10 is the number. Multiply by 15:\n\n25018.10 * 10 = 250180.10\n25018.10 * 5 = 125090.50 (since half of 250180.10 is 125090",
+              "value": "125090",
+              "correct": false,
+              "wall_ms": 21564.93
+            },
+            {
+              "id": "ledger-v1-1000001-00017",
+              "family": "ledger",
+              "lang": "en",
+              "question": "A receipt shows 19632.23 SAR including 10% tax. What is the net amount before tax, rounded to 2 decimals?",
+              "expected": "17847.48",
+              "raw": "We have total amount including tax = 19632.23 SAR, which includes 10% tax. Let the pre-tax amount be x. Then:\n\nx + 0.10*x = 1.10*x = 19632.23\n\nSo x = 19632.23 / 1.10\n\nCompute: 19632.23 ÷ 1.10.\n\nFirst, 1.10 * 17891 =? Let's do division.\n\n19632.23 / 1.1 = (19632.23 * 10) / 11 = 196322.3 / 11.\n\nNow divide 196322.3 by 11.\n\n11 * 17891 = 11*17000=187000; remainder 9322.3? Let's compute precisely:\n\n11 * 17890 = 197,? Wait easier: Use calculator mental.\n\nWe can do long division: 11 goes into 19 ->1 remainder 8 (since 11*1=11). Bring down 6 => 86? Actually we need to handle decimal. Let's just use approximate: 19632.23 / 1.1 = 17891.272727... because dividing by 1.1 is",
+              "value": "1.1",
+              "correct": false,
+              "wall_ms": 20892.82
+            },
+            {
+              "id": "ledger-v1-1000001-00018",
+              "family": "ledger",
+              "lang": "en",
+              "question": "Equipment costs 396199.30 SAR, has a salvage value of 79239.86 SAR and a useful life of 3 years. Using straight-line depreciation, what is its book value at the end of year 3?",
+              "expected": "79239.86",
+              "raw": "We need to compute the book value after 3 years using straight-line depreciation.\n\nGiven:\n- Equipment cost (initial cost) = 396199.30 SAR\n- Salvage value (residual value) = 79239.86 SAR\n- Useful life = 3 years\n\nStraight-line depreciation: The depreciation expense per year is (Cost - Salvage Value) / Useful Life.\n\nFirst, compute the total depreciation over the useful life:\nDepreciation per year = (396199.30 - 79239.86) / 3\n\nCalculate difference:\n396199.30 - 79239.86 = ?\n\nLet's do subtraction:\n396199.30\n- 79239.86\n-----------\n= 316359.44? Let's compute carefully.\n\n396,199.30 minus 79,239.86:\n\n396,199.30\n- 79,239.86\n= 396,199.30 - 79,000 = 317,199.30; then subtract additional 239.86: 317,199.30 - 239.86 = 316,959.44? Wait, I need to be precise.\n\nBetter compute step by step:\n\n79239.86 from 396199",
+              "value": "396199",
+              "correct": false,
+              "wall_ms": 17003.62
+            },
+            {
+              "id": "ledger-v1-1000001-00019",
+              "family": "ledger",
+              "lang": "en",
+              "question": "An asset costs 18028.32 EGP with salvage value 1802.83 EGP over 4 years. Using the declining-balance method at 25% per year (final year depreciates to salvage), what is the depreciation charge in year 2?",
+              "expected": "3380.31",
+              "raw": "We need to compute the depreciation charge for year 2 using the declining-balance method at 25% per year, with final year depreciating to salvage value. The asset cost is 18028.32 EGP, salvage value is 1802.83 EGP, over 4 years.\n\nDeclining balance method: each year depreciation = book value at beginning of year * rate (or sometimes applied to cost basis? Typically, declining balance uses the remaining book value or original cost? Usually, it's applied to the undepreciated amount. But we need to interpret \"final year depreciates to salvage\". So we have 4 years total depreciation, ending at salvage.\n\nWe assume the depreciation rate is 25% per year on the beginning balance (or maybe on the cost? Usually declining balance: depreciation each year = previous year's book value * rate. But sometimes it's applied to original cost. Need to decide based on typical accounting: Declining balance method uses a fixed percentage of the depreciable amount at the start of each period, i.e., the book value at the beginning of the year times the rate. So we need to compute year 1, year 2, etc.\n\nGiven",
+              "value": "2",
+              "correct": false,
+              "wall_ms": 16816.86
+            },
+            {
+              "id": "ledger-v1-1000001-00020",
+              "family": "ledger",
+              "lang": "en",
+              "question": "A new business records these transactions: The owner invested 67204.94 USD in cash. Rent of 6861.01 USD was paid in cash. Inventory was bought on credit for 10460.02 USD. The owner invested 72590.29 USD in cash. Rent of 16129.25 USD was paid in cash. What is the total of the debit column of the trial balance?",
+              "expected": "150255.25",
+              "raw": "To find the total of the debit column of the trial balance, we need to identify all the debits from the given transactions.\n\nIn a trial balance for a business:\n- Assets are typically on the right side (with debits as positive entries).\n- Liabilities and equity on left.\n- Revenues/costs on right.\n\nGiven transactions:\n1. Owner invested 67204.94 USD in cash → Cash is an asset, so this is a credit to assets? Wait: \"invested\" means he put money into the business, so it's a cash outflow (expense) or investment? Typically, investing cash into assets: if he invests cash into something, that reduces cash and increases asset. But here it says \"The owner invested 67204.94 USD in cash.\" That likely means he used cash to make an initial investment, so cash is a debit (outflow of cash) and the asset (investment) would be credit? Hmm.\n\nLet's parse each:\n\n- \"The owner invested 67204.94 USD in cash.\" This sounds like an outflow from cash: he gave cash to invest something. So cash decreases by 67204.94, meaning debit entry for cash (asset). But",
+              "value": "67204.94",
+              "correct": false,
+              "wall_ms": 17089.83
+            },
+            {
+              "id": "ledger-v1-1000001-00021",
+              "family": "ledger",
+              "lang": "en",
+              "question": "Audit these journal entries (SAR): J1: Dr 1854.90 / Cr 1863.90; J2: Dr 5993.61 / Cr 5993.61; J3: Dr 5958.35 / Cr 5958.35; J4: Dr 4320.33 / Cr 4320.33; J5: Dr 7408.10 / Cr 7408.10. Which entry is unbalanced? Answer with its id.",
+              "expected": "J1",
+              "raw": "{\"id\": \"J2\"}\n\nWait, let's check each:\n\n- J1: Dr 1854.90, Cr 1863.90 → difference = - (Dr) + (Cr)? Usually balance means Dr and Cr should be equal? Actually in journal entries, Debit and Credit amounts must match for a balanced entry if it's just one side? Typically a journal entry balances when debits equal credits. Here they give \"Dr X / Cr Y\". For balance, Dr = Cr? Or maybe Dr is expense, Cr revenue etc. But we need to find which entry is unbalanced: i.e., the difference between Dr and Cr not zero.\n\nCheck each:\n\nJ1: Dr 1854.90, Cr 1863.90 → diff = 1863.90 - 1854.90 = 9.00 (Cr > Dr by 9). Not equal.\n\nJ2: Dr 5993.61 / Cr 5993.61 → equal.\n\nJ3: Dr 5958.35 / Cr 5958.35 → equal.\n\nJ4: Dr 4320.33 / Cr 4320.33 → equal.\n\nJ5: Dr 7408.10 / Cr 740",
+              "value": "740",
+              "correct": false,
+              "wall_ms": 17085.82
+            },
+            {
+              "id": "ledger-v1-1000001-00022",
+              "family": "ledger",
+              "lang": "en",
+              "question": "Bank statement balance: 74170.11 SAR. Cash book balance: 76218.86 SAR. Deposits in transit: 4368.33. Outstanding checks: 2360.54. Bank charges not yet recorded: 190.67. Interest earned not yet recorded: 149.71. What is the reconciled (adjusted) cash balance?",
+              "expected": "76177.90",
+              "raw": "To reconcile, we need to adjust the cash book balance for items not yet recorded or pending.\n\nGiven:\n- Bank statement balance: 74170.11 SAR\n- Cash book balance: 76218.86 SAR\n- Deposits in transit: 4368.33 (this is a liability on bank side; when reconciling, we add it to cash book? Actually, typical reconciliation: Cash book includes deposits and withdrawals; bank statement shows actual deposits/withdrawals. Deposits in transit means deposits made but not yet recorded as cash in the bank? Usually, \"Deposits in transit\" is a balance sheet item (cash on hand vs deposits). For cash balance adjustment, we need to consider:\n  - Outstanding checks: 2360.54 (uncollected checks; reduces cash)\n  - Bank charges not yet recorded: 190.67 (bank fees charged but not deducted from bank statement? Actually \"not yet recorded\" means they haven't been subtracted from the bank balance, so we need to add them back? Let's think.)\n  - Interest earned not yet recorded: 149.71\n\nStandard reconciliation steps:\n1. Start with cash book balance (which includes all deposits and withdrawals).\n2. Adjust for",
+              "value": "149.71",
+              "correct": false,
+              "wall_ms": 16865.62
+            },
+            {
+              "id": "ledger-v1-1000001-00023",
+              "family": "ledger",
+              "lang": "en",
+              "question": "Revenue is 243518.01 EGP and cost of goods sold is 141241.25 EGP. What is the gross margin percentage, rounded to 2 decimals?",
+              "expected": "42.00",
+              "raw": "To find the gross margin percentage, use the formula:\n\n\\[\n\\text{Gross Margin \\%} = \\left( \\frac{\\text{Revenue} - \\text{Cost of Goods Sold}}{\\text{Revenue}} \\right) \\times 100\n\\]\n\nGiven:\n- Revenue = 243518.01 EGP\n- Cost of Goods Sold (COGS) = 141241.25 EGP\n\nFirst, compute the difference (gross profit):\n\n\\[\n243518.01 - 141241.25 = 102276.76\n\\]\n\nNow divide by revenue:\n\n\\[\n\\frac{102276.76}{243518.01} \\approx 0.4198\n\\]\n\nMultiply by 100 to get percentage:\n\n\\[\n0.4198 \\times 100 = 41.98\\%\n\\]\n\nRounded to two decimal places, it's 41.98%.\n\nAnswer: 41.98",
+              "value": "41.98",
+              "correct": false,
+              "wall_ms": 12272.14
+            },
+            {
+              "id": "ledger-v1-1000001-00024",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "فاتورة صافي قيمتها 41527.43 USD قبل الضريبة، ونسبة الضريبة 14%. ما إجمالي الفاتورة شاملاً الضريبة مقرباً لرقمين عشريين؟",
+              "expected": "47341.27",
+              "raw": "We have a net invoice value of 41527.43 USD before tax, and a tax rate of 14%. We need to find the total invoice including tax, rounded to two decimal places.\n\nFirst, calculate the tax amount:\nTax = 41527.43 * (14/100) = 41527.43 * 0.14\n\nCompute 41527.43 * 0.14:\n41527.43 * 0.1 = 4152.743\n41527.43 * 0.04 = 1661.0972\nSum: 4152.743 + 1661.0972 = 5813.8402\n\nAlternatively, directly: 41527.43 * 14 / 100 = (41527.43 * 14) / 100.\n\nCompute 41527.43 * 14:\n41527.43 * 10 = 415274.3\n41527.43 * 4 = 166109.72\nSum: 415274.3 + 166109.72 = 581383.02? Wait, let's recalc carefully.\n\nActually, 41527.43 * 14:\nBreakdown: 41527.43 * 7",
+              "value": "7",
+              "correct": false,
+              "wall_ms": 16654.34
+            },
+            {
+              "id": "ledger-v1-1000001-00025",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "إيصال بقيمة 34351.15 USD شاملة ضريبة 15%. ما القيمة الصافية قبل الضريبة مقربة لرقمين عشريين؟",
+              "expected": "29870.57",
+              "raw": "We need to find the pre-tax value (net before tax) such that after adding a 15% tax, the total is 34351.15 USD. Let x be the pre-tax amount. Then:\n\nx + 0.15x = 1.15x = 34351.15\n\nSolve for x: x = 34351.15 / 1.15\n\nCompute that division.\n\nFirst, compute 34351.15 ÷ 1.15.\n\nWe can do: 1.15 * 30000 = 34500, which is slightly more than 34351.15. So try 29880? Let's calculate precisely.\n\nDivide 34351.15 by 1.15:\n\nMethod: Multiply numerator and denominator by 100 to avoid decimals: 3435115 / 115.\n\nCompute 115 * 29880 = ?\n\n115 * 30000 = 3,450,000\nSubtract 115*120 = 13,800 => 3,450,000 - 13,800 = 3,436,200. That's less than 3,435,115? Wait we need 3,435,115? Actually 34351.15 *100 = 3",
+              "value": "3",
+              "correct": false,
+              "wall_ms": 16579.71
+            },
+            {
+              "id": "ledger-v1-1000001-00026",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "معدات تكلفتها 160746.81 USD وقيمتها التخريدية 8037.34 USD وعمرها الإنتاجي 10 سنوات. باستخدام طريقة القسط الثابت، ما قيمتها الدفترية في نهاية السنة 4؟",
+              "expected": "99663.01",
+              "raw": "We have equipment with:\n- Cost (initial cost) = 160,746.81 USD\n- Salvage value (value at end of life?) = 8,037.34 USD? Wait, \"قيمتها التخريدية 8037.34 USD\" means salvage value is 8,037.34 USD.\n- Useful life = 10 years.\n- Using the constant amortization method (straight-line depreciation), we need to find the book value at the end of year 4.\n\nUnder straight-line depreciation:\nAnnual depreciation expense = (Cost - Salvage Value) / Useful Life\n= (160,746.81 - 8,037.34) / 10\n\nCompute difference: 160,746.81 - 8,037.34 = 152,709.47\n\nDivide by 10: 15,270.947 per year.\n\nThen book value at end of year n = Cost - (Depreciation * n)\n\nAt end of year 4: Book Value = 160,746.81 - (15,270.947 * 4)\n\nCompute 15,270.947 * 4 = 61,083.788\n\nSubtract: 160,746.81 - 61,083",
+              "value": "61083",
+              "correct": false,
+              "wall_ms": 16611.59
+            },
+            {
+              "id": "ledger-v1-1000001-00027",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "أصل تكلفته 227960.21 USD وقيمته التخريدية 22796.02 USD على مدى 5 سنوات. باستخدام طريقة القسط المتناقص بمعدل 30% سنوياً (السنة الأخيرة تُهلك حتى القيمة التخريدية)، ما قسط الإهلاك في السنة 2؟",
+              "expected": "47871.65",
+              "raw": "We need to find the amortization (depreciation) payment for year 2 given:\n- Original cost (principal) = 227,960.21 USD.\n- Salvage value (residual value) = 22,796.02 USD.\n- Term = 5 years.\n- Depreciation method: decreasing annuity (i.e., declining balance? Actually \"method of diminishing balance\" or \"decreasing payment\"? The phrase \"طريقة القسط المتناقص بمعدل 30% سنوياً (السنة الأخيرة تُهلك حتى القيمة التخريدية)\" suggests a depreciation using an interest rate of 30% per year, i.e., the present value factor? Let's parse.\n\nWe have cost and salvage value. Usually for straight-line or declining balance we need interest rate. \"Method of diminishing balance\" (depreciation) often uses a fixed percentage of book value each period. But here they mention \"30% annually\". Could be that the depreciation expense is 30% of the remaining book value each year? Or maybe it's an amortization schedule for debt where payments decrease by interest rate? The phrase \"قسط الإهلاك\" (depreciation payment) in Arabic context: \"طريقة",
+              "value": "30",
+              "correct": false,
+              "wall_ms": 16802.2
+            },
+            {
+              "id": "ledger-v1-1000001-00028",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "منشأة جديدة سجلت العمليات التالية: استثمر المالك 93370.56 USD نقداً. بيعت بضاعة بمبلغ 3586.02 USD نقداً. دُفع إيجار بمبلغ 18020.77 USD نقداً. استثمر المالك 50505.39 USD نقداً. دُفع إيجار بمبلغ 1549.61 USD نقداً. بيعت بضاعة بمبلغ 14981.88 USD نقداً. استثمر المالك 88589.49 USD نقداً. ما مجموع الجانب المدين في ميزان المراجعة؟",
+              "expected": "251033.34",
+              "raw": "We need to find the total amount of the \"debit side\" (الجانب المدين) in the balance sheet from the given operations. The operations listed involve cash investments, sales (sale of goods), rent receipts, etc.\n\nLet's parse the sequence:\n\n1. Invested cash by owner: 93370.56 USD (this is a credit to equity? Actually \"استثمر المالك\" means the owner invested cash, so it's an inflow for the owner, likely a credit entry on the balance sheet? But we need \"مجموع الجانب المدين\" i.e., total debit side.\n\n2. Sold goods for 3586.02 USD cash (بيعت بضاعة بمبلغ 3586.02 USD نقداً). This is a sale of assets for cash, so it's a use of asset and receipt of cash: from the perspective of the company, selling goods generates revenue and reduces inventory. In terms of debits/credits? Typically, when you sell goods, you record cash inflow (credit) and reduce assets (debit). But we need total debit entries.\n\n3. Rent received 18020.77 USD cash (دُفع إيجار بمبلغ 18020.77 USD نقد",
+              "value": "18020.77",
+              "correct": false,
+              "wall_ms": 17225.87
+            },
+            {
+              "id": "ledger-v1-1000001-00029",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "راجع القيود التالية (SAR): J1: Dr 6136.93 / Cr 6136.93; J2: Dr 3443.96 / Cr 3443.96; J3: Dr 5434.53 / Cr 5434.53; J4: Dr 4737.20 / Cr 4737.20; J5: Dr 6909.13 / Cr 6910.13; J6: Dr 4667.11 / Cr 4667.11. أي قيد غير متوازن؟ اذكر رقمه.",
+              "expected": "J5",
+              "raw": "We need to check the given pairs (J1, J2, J3, J4, J5, J6) for balance in terms of Dr (Dry Grind?) and Cr (Crushed? maybe content). The SAR (Sulfate Reduction Assessment?) or something: \"J1: Dr 6136.93 / Cr 6136.93; J2: Dr 3443.96 / Cr 3443.96; J3: Dr 5434.53 / Cr 5434.53; J4: Dr 4737.20 / Cr 4737.20; J5: Dr 6909.13 / Cr 6910.13; J6: Dr 4667.11 / Cr 4667.11.\"\n\nWe need to find which constraint is unbalanced. Usually, a balance means Dr equals Cr for each row? Let's compare:\n\n- J1: Dr = 6136.93, Cr = 6136.93 → equal.\n- J2: Dr = 3443.96, Cr = 3443.96 → equal.\n- J3: Dr = 5434.53, Cr = 5434.53 → equal.\n-",
+              "value": "5434.53",
+              "correct": false,
+              "wall_ms": 17285.89
+            },
+            {
+              "id": "ledger-v1-1000001-00030",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "رصيد كشف البنك 76645.63 EGP، ورصيد دفتر النقدية 74870.02 EGP. إيداعات في الطريق 447.17، وشيكات معلقة 2194.88، ومصاريف بنكية غير مسجلة 64.86، وفوائد دائنة غير مسجلة 92.76. ما رصيد النقدية المعدل بعد التسوية؟",
+              "expected": "74897.92",
+              "raw": "We need to compute the \"رصيد النقدية المعدل بعد التسوية\" (adjusted cash balance after settlement) given several figures:\n\n- Bank credit balance: 76645.63 EGP\n- Cash book balance: 74870.02 EGP\n- Deposits in transit (in the road/pending): 447.17\n- Pending checks: 2194.88\n- Unrecorded bank expenses: 64.86\n- Unrecorded outstanding interest: 92.76\n\nWe need to interpret these numbers and find the adjusted cash balance after settlement.\n\nTypically, in banking reconciliation, \"رصيد النقدية المعدل\" (adjusted cash balance) might be computed by adjusting for pending deposits/withdrawals, unrecorded items, etc. But we need a formula or standard approach.\n\nLet's parse:\n\n- Bank credit: 76645.63\n- Cash book: 74870.02\n\nDifference = 76645.63 - 74870.02 = 1,175.61? Let's compute precisely: 76,645.63 - 74,870.02 = (76,645.63 - 74,800) = 1,845.63; minus extra ",
+              "value": "1845.63",
+              "correct": false,
+              "wall_ms": 16981.27
+            },
+            {
+              "id": "ledger-v1-1000001-00031",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "الإيرادات 462711.92 USD وتكلفة البضاعة المباعة 166577.21 USD. ما نسبة مجمل الربح مقربة لرقمين عشريين؟",
+              "expected": "64.00",
+              "raw": "We have revenue (إيرادات) = 462,711.92 USD and cost of goods sold (تكلفة البضاعة المباعة) = 166,577.21 USD.\n\nProfit = Revenue - Cost of Goods Sold = 462,711.92 - 166,577.21\n\nCompute:\n\n462,711.92\n-166,577.21\n-----------\n= ?\n\nLet's subtract:\n\n462,711.92 - 166,577.21\n\nFirst, subtract the integer parts: 462,711 - 166,577 = 296,134.\n\nNow decimals: .92 - .21 = .71.\n\nSo total = 296,134 + 0.71? Wait need to align properly:\n\nActually compute precisely:\n\n462,711.92\n-166,577.21\n\nSubtract hundredths: 92 - 21 = 71 (since 92 >= 21). So decimal part is .71.\n\nNow subtract integer parts: 462,711 - 166,577 = ?\n\n462,711 - 160,000 = 302,711.\nThen minus 6,577 = 296,134. Yes.\n\nThus result = 296,134 + 0.71? Wait we need",
+              "value": "0.71",
+              "correct": false,
+              "wall_ms": 16676.52
+            },
+            {
+              "id": "ledger-v1-1000001-00032",
+              "family": "ledger",
+              "lang": "en",
+              "question": "An invoice has a net amount of 23639.95 EGP before tax. The tax rate is 10%. What is the gross amount including tax, rounded to 2 decimals?",
+              "expected": "26003.95",
+              "raw": "The net amount is 23639.95 EGP. Tax rate is 10%, so tax = 0.10 * 23639.95 = 2363.995 EGP. Gross amount = net + tax = 23639.95 + 2363.995 = 26003.945 EGP. Rounded to 2 decimals: 26003.95? Wait, let's compute precisely.\n\n23639.95 * 1.10 = 23639.95 + (0.10*23639.95) = 23639.95 + 2363.995 = 26003.945. Rounded to two decimal places: 26003.95? Actually, 26003.945 rounds up to 26003.95 because the third decimal is 5, so round half up gives 26003.95.\n\nThus answer: 26003.95\n\nLet me double-check: 23639.95 * 0.1 = 2363.995; sum = 26003.945 → 26003.95 when rounded to 2 decimals (since .945 rounds to .95). Yes.\n\nAnswer: 26003.95</think>26003.95",
+              "value": "26003.95",
+              "correct": true,
+              "wall_ms": 16368.59
+            },
+            {
+              "id": "ledger-v1-1000001-00033",
+              "family": "ledger",
+              "lang": "en",
+              "question": "A receipt shows 16527.42 USD including 5% tax. What is the net amount before tax, rounded to 2 decimals?",
+              "expected": "15740.40",
+              "raw": "We have total amount after tax = 16527.42 USD which includes 5% tax. Let pre-tax amount be x. Then tax is 0.05x, so total = x + 0.05x = 1.05x. So 1.05x = 16527.42 => x = 16527.42 / 1.05.\n\nCompute: 16527.42 ÷ 1.05.\n\nFirst, 1.05 * 15760 =? Let's do division precisely.\n\n16527.42 / 1.05 = (16527.42 * 100) / 105 = 1652742 / 105.\n\nNow compute 105 * 15770 = 105*15000=1,575,000; 105*770=80,850; sum=1,655,850. That's slightly less than 1,652,742? Wait we need 1,652,742? Actually numerator is 1,652,742? Let's recalc: 16527.42 * 100 = 1,652,742? No, 16,527.42 * 100 = 1,652,742? That seems off by",
+              "value": "1652742",
+              "correct": false,
+              "wall_ms": 16661.45
+            },
+            {
+              "id": "ledger-v1-1000001-00034",
+              "family": "ledger",
+              "lang": "en",
+              "question": "Equipment costs 91292.88 SAR, has a salvage value of 9129.29 SAR and a useful life of 9 years. Using straight-line depreciation, what is its book value at the end of year 3?",
+              "expected": "63905.01",
+              "raw": "We need to compute the book value after 3 years using straight-line depreciation.\n\nGiven:\n- Equipment cost (initial cost) = 91,292.88 SAR\n- Salvage value = 9,129.29 SAR\n- Useful life = 9 years\n\nStraight-line depreciation: annual depreciation expense = (Cost - Salvage Value) / Useful Life\n\nFirst, compute the total depreciation over useful life:\nDepreciation per year = (91292.88 - 9129.29) / 9\n\nCalculate difference:\n91292.88 - 9129.29 = 82163.59\n\nDivide by 9:\n82163.59 / 9 = ?\n\nLet's compute: 9 * 9131 = 82179? Wait, better do exact division.\n\n82163.59 ÷ 9:\n9 * 9130 = 82170 (too high). Let's do stepwise:\n\n9 * 9000 = 81000\nRemainder: 82163.59 - 81000 = 1163.59\n9 * 100 = 900, remainder 263.59\n9 * 29 = 261, remainder 2.59? Actually let's compute precisely.\n\nBetter use calculator",
+              "value": "2.59",
+              "correct": false,
+              "wall_ms": 16711.32
+            },
+            {
+              "id": "ledger-v1-1000001-00035",
+              "family": "ledger",
+              "lang": "en",
+              "question": "An asset costs 289600.43 SAR with salvage value 28960.04 SAR over 4 years. Using the declining-balance method at 30% per year (final year depreciates to salvage), what is the depreciation charge in year 2?",
+              "expected": "60816.09",
+              "raw": "To find the depreciation charge in year 2 using the declining-balance method at 30% per year, with final year depreciating to salvage value.\n\nGiven:\n- Initial cost (C0) = 289600.43 SAR\n- Salvage value (SV) = 28960.04 SAR\n- Depreciation rate = 30% per year = 0.3\n- Life = 4 years\n\nFirst, find the total depreciation over 4 years: \nTotal depreciation = C0 - SV = 289600.43 - 28960.04 = 260640.39 SAR\n\nSince it's declining balance at 30%, each year's depreciation is applied to the remaining book value.\n\nYear 1:\nDepreciation_1 = C0 * rate = 289600.43 * 0.3 = 86880.129\nRemaining after Year 1: 289600.43 - 86880.129 = 202720.301\n\nBut we need to check if the total depreciation matches. Alternatively, use the formula for declining balance: \nDepreciation in year n = Book value at start of year * rate.\n\nLet's compute step by step:\n\nStart of Year 1 (beginning): ",
+              "value": "1",
+              "correct": false,
+              "wall_ms": 16665.83
+            },
+            {
+              "id": "ledger-v1-1000001-00036",
+              "family": "ledger",
+              "lang": "en",
+              "question": "A new business records these transactions: The owner invested 83410.26 USD in cash. 14438.60 USD was paid to a supplier. The owner invested 89845.87 USD in cash. 15302.62 USD was paid to a supplier. 2737.77 USD was paid to a supplier. The owner invested 67763.27 USD in cash. What is the total of the debit column of the trial balance?",
+              "expected": "241019.40",
+              "raw": "We need to find the \"total of the debit column of the trial balance\" based on the given transactions. Typically, in a trial balance, we have assets and liabilities/equities. The problem mentions investments (cash invested) and payments to suppliers (expenses). We need to interpret these as entries that affect the trial balance.\n\nLet's parse the data:\n\n- Owner invested 83410.26 USD in cash. This likely means cash is an asset, but \"invested\" could mean cash outflow? Usually, investing cash: if you invest cash into something, it's a reduction of cash (asset) and increase in investment (equity or liability?). But here we have payments to suppliers.\n\n- 14438.60 USD was paid to a supplier.\n- Owner invested 89845.87 USD in cash. Another cash investment? Possibly another asset?\n- 15302.62 USD was paid to a supplier.\n- 2737.77 USD was paid to a supplier.\n- The owner invested 67763.27 USD in cash.\n\nWe need total of the debit column. In a trial balance, debits are on one side (liabilities, expenses) and credits on other. For assets, credit; for liabilities",
+              "value": "67763.27",
+              "correct": false,
+              "wall_ms": 17013.35
+            },
+            {
+              "id": "ledger-v1-1000001-00037",
+              "family": "ledger",
+              "lang": "en",
+              "question": "Audit these journal entries (EGP): J1: Dr 8461.66 / Cr 8461.66; J2: Dr 4175.69 / Cr 4265.69; J3: Dr 4098.91 / Cr 4098.91; J4: Dr 1830.98 / Cr 1830.98; J5: Dr 4177.96 / Cr 4177.96; J6: Dr 676.82 / Cr 676.82. Which entry is unbalanced? Answer with its id.",
+              "expected": "J2",
+              "raw": "To find the unbalanced journal entry, we need to check if for each entry, the Debit (Dr) and Credit (Cr) amounts are equal. An entry is balanced when Dr = Cr.\n\nLet's examine each:\n\n- J1: Dr 8461.66 / Cr 8461.66 → Equal.\n- J2: Dr 4175.69 / Cr 4265.69 → Not equal (difference = -90? Actually 4265.69 - 4175.69 = 90, so Dr < Cr).\n- J3: Dr 4098.91 / Cr 4098.91 → Equal.\n- J4: Dr 1830.98 / Cr 1830.98 → Equal.\n- J5: Dr 4177.96 / Cr 4177.96 → Equal.\n- J6: Dr 676.82 / Cr 676.82 → Equal.\n\nOnly J2 has Dr ≠ Cr. So entry J2 is unbalanced.\n\nAnswer: J2</think>J2",
+              "value": "676.82",
+              "correct": false,
+              "wall_ms": 14441.74
+            },
+            {
+              "id": "ledger-v1-1000001-00038",
+              "family": "ledger",
+              "lang": "en",
+              "question": "Bank statement balance: 64747.35 USD. Cash book balance: 64458.99 USD. Deposits in transit: 3153.50. Outstanding checks: 3436.05. Bank charges not yet recorded: 139.11. Interest earned not yet recorded: 144.92. What is the reconciled (adjusted) cash balance?",
+              "expected": "64464.80",
+              "raw": "To reconcile, we need to adjust the cash book balance for items not yet recorded or pending.\n\nGiven:\n- Bank statement balance: 64747.35 USD\n- Cash book balance: 64458.99 USD\n- Deposits in transit: 3153.50 (this is a liability on bank side; when reconciling, we add it to cash? Actually, deposits in transit are recorded as assets but not yet deposited; they reduce the cash balance? Let's recall standard reconciliation steps.)\n\nTypically, for cash account:\nReconciled Cash Balance = Bank Balance + Deposits in Transit - Outstanding Checks + Interest Earned - Bank Charges Not Recorded\n\nBut let's be precise:\n\nFrom bank statement to cash book:\n- Starting cash: cash book balance (64458.99)\n- Add deposits in transit? Actually, deposits in transit are amounts deposited but not yet recorded as cash; they increase the bank balance but haven't been credited to cash book. So when reconciling, we add them to cash book? Wait.\n\nStandard reconciliation:\nBank Balance = Cash Book + Deposits in Transit - Outstanding Checks + Bank Charges (if any) - Interest Earned?\n\nLet's derive:\n\nThe cash book shows cash on hand. The bank",
+              "value": "64458.99",
+              "correct": false,
+              "wall_ms": 16914.51
+            },
+            {
+              "id": "ledger-v1-1000001-00039",
+              "family": "ledger",
+              "lang": "en",
+              "question": "Revenue is 218003.94 EGP and cost of goods sold is 113362.59 EGP. What is the gross margin percentage, rounded to 2 decimals?",
+              "expected": "48.00",
+              "raw": "To find the gross margin percentage, use the formula:\n\n\\[\n\\text{Gross Margin \\%} = \\left( \\frac{\\text{Revenue} - \\text{Cost of Goods Sold}}{\\text{Revenue}} \\right) \\times 100\n\\]\n\nGiven:\n- Revenue = 218003.94 EGP\n- Cost of Goods Sold (COGS) = 113362.59 EGP\n\nFirst, compute the difference (gross profit):\n\n\\[\n218003.94 - 113362.59 = 104641.35\n\\]\n\nNow divide by revenue:\n\n\\[\n\\frac{104641.35}{218003.94} \\approx 0.4804\n\\]\n\nMultiply by 100 to get percentage:\n\n\\[\n0.4804 \\times 100 = 48.04\\%\n\\]\n\nRounded to two decimal places, it's 48.04%.\n\nAnswer: 48.04",
+              "value": "48.04",
+              "correct": false,
+              "wall_ms": 12226.44
+            },
+            {
+              "id": "ledger-v1-1000001-00040",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "فاتورة صافي قيمتها 48660.79 SAR قبل الضريبة، ونسبة الضريبة 10%. ما إجمالي الفاتورة شاملاً الضريبة مقرباً لرقمين عشريين؟",
+              "expected": "53526.87",
+              "raw": "We have a net invoice value of 48660.79 SAR before tax, and the tax rate is 10%. We need to find the total invoice including tax, rounded to two decimal places.\n\nFirst, calculate the tax amount:\nTax = 48660.79 * (10/100) = 48660.79 * 0.1 = 4866.079\n\nThen, total invoice = net value + tax = 48660.79 + 4866.079 = 53526.869\n\nRounded to two decimal places: 53526.87 (since the third decimal is 9, we round up? Let's check: 53526.869 -> two decimals means look at thousandths place which is 9, so round up hundredths from 6 to 7? Wait: 53526.869, the digits after decimal: .869. The second decimal place is 6 (tenths? Actually first decimal is tenths: 8? Let's write properly:\n\n48660.79 + 4866.079 = ?\n\nCompute precisely:\n48660.79\n+ 4866.079\n= 53526.869\n\nNow rounding to two decimal places: Look at third decimal digit (th",
+              "value": "53526.869",
+              "correct": true,
+              "wall_ms": 16771.3
+            },
+            {
+              "id": "ledger-v1-1000001-00041",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "إيصال بقيمة 10372.67 EGP شاملة ضريبة 15%. ما القيمة الصافية قبل الضريبة مقربة لرقمين عشريين؟",
+              "expected": "9019.71",
+              "raw": "We need to find the net value before tax (i.e., the pre-tax amount) such that after adding a 15% tax, the total is 10372.67 EGP. Let the pre-tax amount be \\( x \\). The total including tax is \\( x + 0.15x = 1.15x \\). So we set:\n\n\\( 1.15x = 10372.67 \\)\n\nSolve for \\( x \\):\n\n\\( x = \\frac{10372.67}{1.15} \\)\n\nCompute the division.\n\nFirst, note that 1.15 * 9045 = ? Let's do precise calculation.\n\nWe can compute: 10372.67 / 1.15.\n\nDivide:\n\n1.15 * 9000 = 10350\n\nRemainder: 10372.67 - 10350 = 22.67\n\nNow 1.15 * 19.7 ≈? Actually, let's do more precisely.\n\nBetter to compute using long division or calculator-like steps.\n\nWe can also note that dividing by 1.15 is same as multiplying numerator and denominator by 100: 1037267 / 115.\n\nCompute 1037267 ÷ 115.\n\n115 * 9000 =",
+              "value": "9000",
+              "correct": false,
+              "wall_ms": 16632.95
+            },
+            {
+              "id": "ledger-v1-1000001-00042",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "معدات تكلفتها 118666.17 USD وقيمتها التخريدية 23733.23 USD وعمرها الإنتاجي 6 سنوات. باستخدام طريقة القسط الثابت، ما قيمتها الدفترية في نهاية السنة 5؟",
+              "expected": "39555.37",
+              "raw": "We have equipment with:\n- Cost (initial cost) = 118,666.17 USD\n- Recoverable value (value in use / scrap value?) = 23,733.23 USD? Wait, \"قيمتها التخريدية\" likely means salvage value or residual value at end of life. Usually, \"recoverable amount\" is the amount recoverable from asset after deducting costs to complete disposal. So here, \"value in use\" maybe? Let's parse: \"معدات تكلفتها 118666.17 USD وقيمتها التخريدية 23733.23 USD وعمرها الإنتاجي 6 سنوات.\" Means cost = 118,666.17 USD, salvage value (recoverable) = 23,733.23 USD, useful life = 6 years. Using the fixed-amount annuity (fixed payment method?) \"طريقة القسط الثابت\" which is \"the constant annuity method\"? In depreciation methods, there are different techniques: straight-line, declining balance, etc. Fixed-amount annuity maybe means equal annual payments? Or \"method of fixed charges\"? Let's think.\n\nWe need to find the book value at end of year 5 for equipment using the \"fixed payment",
+              "value": "5",
+              "correct": false,
+              "wall_ms": 16757.6
+            },
+            {
+              "id": "ledger-v1-1000001-00043",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "أصل تكلفته 256366.70 SAR وقيمته التخريدية 25636.67 SAR على مدى 3 سنوات. باستخدام طريقة القسط المتناقص بمعدل 25% سنوياً (السنة الأخيرة تُهلك حتى القيمة التخريدية)، ما قسط الإهلاك في السنة 3؟",
+              "expected": "118569.59",
+              "raw": "We need to find the depreciation charge (amortization) in year 3 for a property with original cost 256,366.70 SAR and salvage value (value at redemption) 25,636.67 SAR over 3 years, using the declining balance method at an annual rate of 25% (i.e., 0.25). The last year's depreciation is \"exhausted\" to reach the salvage value.\n\nInterpretation: We have a straight-line? No, declining balance (معدل تناقص) with rate 25% per year on the remaining book value? Usually, declining balance method uses a fixed percentage of the undepreciated amount each year. Over 3 years, we need to compute depreciation charges for each year such that after 3 years, the total depreciated amount equals original cost minus salvage value.\n\nGiven: Original cost (C0) = 256,366.70 SAR.\nSalvage value (FV) = 25,636.67 SAR.\nDepreciation rate r = 25% per year = 0.25.\nNumber of years n = 3.\n\nWe need the depreciation charge in year 3 (the last year). Under declining balance method",
+              "value": "3",
+              "correct": false,
+              "wall_ms": 16797.28
+            },
+            {
+              "id": "ledger-v1-1000001-00044",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "منشأة جديدة سجلت العمليات التالية: استثمر المالك 72204.89 USD نقداً. استثمر المالك 69918.44 USD نقداً. دُفع إيجار بمبلغ 15881.35 USD نقداً. بيعت بضاعة بمبلغ 19940.20 USD نقداً. دُفع إيجار بمبلغ 9839.75 USD نقداً. دُفع إيجار بمبلغ 14020.75 USD نقداً. بيعت بضاعة بمبلغ 17073.52 USD نقداً. ما مجموع الجانب المدين في ميزان المراجعة؟",
+              "expected": "179137.05",
+              "raw": "We need to find the total of the \"debt\" (الداخل) side in the balance sheet from the given operations. The operations listed include investments, rent payments (which are cash outflows, i.e., liabilities?), sale of goods (which is revenue?), etc. But we need to interpret which items are \"مدين\" (liabilities) on the balance sheet.\n\nGiven operations:\n- Invested cash: 72204.89 USD (owner invested cash? This might be a credit to equity or asset? Not sure)\n- Invested cash: 69918.44 USD\n- Rent paid: 15881.35 USD\n- Sold goods: 19940.20 USD\n- Rent paid: 9839.75 USD\n- Rent paid: 14020.75 USD\n- Sold goods: 17073.52 USD\n\nWe need \"مجموع الجانب المدين في ميزان المراجعة\" which means sum of the debit side (liabilities and debt) in the balance sheet.\n\nTypically, in accounting, transactions that result in cash outflows are recorded as liabilities if they represent obligations. Rent paid is an expense/obligation? Usually rent paid is a liability (accounts payable). But we",
+              "value": "17073.52",
+              "correct": false,
+              "wall_ms": 17258.61
+            },
+            {
+              "id": "ledger-v1-1000001-00045",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "راجع القيود التالية (EGP): J1: Dr 6278.84 / Cr 6287.84; J2: Dr 4892.23 / Cr 4892.23; J3: Dr 1874.99 / Cr 1874.99; J4: Dr 553.77 / Cr 553.77; J5: Dr 4598.61 / Cr 4598.61. أي قيد غير متوازن؟ اذكر رقمه.",
+              "expected": "J1",
+              "raw": "We need to determine which of the given pairs (J1, J2, J3, J4, J5) is unbalanced based on the provided data.\n\nEach entry has Dr (Dehydrated Residue?) and Cr (Crude Residue? or something similar). The notation \"Dr 6278.84 / Cr 6287.84\" suggests a comparison between two values: Dr and Cr for each sample/item J1 to J5.\n\nWe need to check which one is unbalanced, meaning perhaps the difference between Dr and Cr is not zero or they should be equal? Typically in such contexts (like chemical analysis), if we have \"Dr / Cr\" maybe it's a ratio or something. But likely it's about matching values: For each J, Dr and Cr are given; if they are equal then balanced, else unbalanced.\n\nLet's examine:\n\nJ1: Dr 6278.84 / Cr 6287.84 → difference = 6278.84 - 6287.84 = -8.99? Actually 6278.84 vs 6287.84, difference is -8.999... (or 0.00?). Let's compute precisely: 6287.84 - ",
+              "value": "6287.84",
+              "correct": false,
+              "wall_ms": 17119.39
+            },
+            {
+              "id": "ledger-v1-1000001-00046",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "رصيد كشف البنك 33206.45 EGP، ورصيد دفتر النقدية 32238.47 EGP. إيداعات في الطريق 1850.67، وشيكات معلقة 2861.98، ومصاريف بنكية غير مسجلة 172.08، وفوائد دائنة غير مسجلة 128.75. ما رصيد النقدية المعدل بعد التسوية؟",
+              "expected": "32195.14",
+              "raw": "{\n    \"question\": \"رصيد كشف البنك 33206.45 EGP، ورصيد دفتر النقدية 32238.47 EGP. إيداعات في الطريق 1850.67، وشيكات معلقة 2861.98، ومصاريف بنكية غير مسجلة 172.08، وفوائد دائنة غير مسجلة 128.75. ما رصيد النقدية المعدل بعد التسوية؟\",\n    \"terms\": \"We need to compute the adjusted cash balance (رصيد النقدية المعدل) after settlement, given several figures: bank debit/credit? Let's parse.\n\nGiven:\n- Bank debit/capital? \"رصيد كشف البنك 33206.45 EGP\" likely the bank's total balance or something.\n- \"ورصيد دفتر النقدية 32238.47 EGP\" = cash register (cash book) balance?\n- \"إيداعات في الطريق 1850.67\" = deposits in transit? \"إيداعات\" means deposits, \"في الطريق\" maybe pending? \n- \"شيكات معلقة 2861.98\" = outstanding checks.\n- \"مصاريف بنكية غير مسجلة 172.08\" = bank fees unrecord",
+              "value": "172.08",
+              "correct": false,
+              "wall_ms": 16946.72
+            },
+            {
+              "id": "ledger-v1-1000001-00047",
+              "family": "ledger",
+              "lang": "ar",
+              "question": "الإيرادات 293444.95 EGP وتكلفة البضاعة المباعة 240625.63 EGP. ما نسبة مجمل الربح مقربة لرقمين عشريين؟",
+              "expected": "18.00",
+              "raw": "To find the profit percentage, we use the formula:\n\n\\[\n\\text{Profit Percentage} = \\left( \\frac{\\text{Revenue} - \\text{Cost Price}}{\\text{Cost Price}} \\right) \\times 100\\%\n\\]\n\nGiven:\n- Revenue (الإيرادات) = 293444.95 EGP\n- Cost Price of Goods Sold (تكلفة البضاعة المباعة) = 240625.63 EGP\n\nFirst, calculate the profit:\n\n\\[\n\\text{Profit} = 293444.95 - 240625.63 = 52819.32 \\text{ EGP}\n\\]\n\nNow, divide the profit by the cost price and multiply by 100%:\n\n\\[\n\\frac{52819.32}{240625.63} \\times 100\\% \\approx ?\n\\]\n\nLet's compute step-by-step:\n\n1. Divide 52819.32 by 240625.63:\n   - \\( 240625.63 \\times 0.2 = 48125.126 \\)\n   - Subtract: \\( 52819.32 - 48125.126 = 4694.194 \\)\n   - Now, \\( 240625.63 \\times 0.02 = 4812.",
+              "value": "4812",
+              "correct": false,
+              "wall_ms": 16682.47
+            },
+            {
+              "id": "ledger-v1-1000001-00048",
+              "family": "ledger",
+              "lang": "en",
+              "question": "An invoice has a net amount of 4668.23 USD before tax. The tax rate is 14%. What is the gross amount including tax, rounded to 2 decimals?",
+              "expected": "5321.78",
+              "raw": "The net amount is $4668.23. Tax is 14% of this amount.\n\nCalculate tax:\n0.14 * 4668.23 = ?\n\nFirst compute 4668.23 * 0.14:\n\n4668.23 * 0.1 = 466.823\n4668.23 * 0.04 = 186.7292\n4668.23 * 0.004 = 18.67292\n\nSum: 466.823 + 186.7292 = 653.5522; plus 18.67292 = 672.22512? Wait, let's do precisely:\n\nBetter compute directly:\n4668.23 * 14 / 100 = (4668.23 * 14) / 100\n\n4668.23 * 10 = 46682.3\n4668.23 * 4 = 18672.92\nSum: 46682.3 + 18672.92 = 65355.22? Wait, that's off by factor of 10.\n\nActually:\n4668.23 * 14 = 4668.23 * (10 + 4) = 46682.3 + 18732.92? No",
+              "value": "18732.92",
+              "correct": false,
+              "wall_ms": 16543.28
+            },
+            {
+              "id": "ledger-v1-1000001-00049",
+              "family": "ledger",
+              "lang": "en",
+              "question": "A receipt shows 32545.56 EGP including 10% tax. What is the net amount before tax, rounded to 2 decimals?",
+              "expected": "29586.87",
+              "raw": "The total amount includes a 10% tax. Let \\( x \\) be the pre-tax amount. Then \\( x + 0.10x = 1.10x = 32545.56 \\). So \\( x = \\frac{32545.56}{1.10} \\).\n\nCompute:  \n\\( 32545.56 ÷ 1.10 = ? \\)\n\nDivide:  \n\\( 32545.56 / 1.1 = 29602.6363636... \\) Let's do exact division.\n\nAlternatively, \\( 1.10x = 32545.56 \\Rightarrow x = 32545.56 / 1.1 \\).\n\nCalculate:  \n\\( 32545.56 ÷ 11 = ? \\) then divide by 0.1? Actually, dividing by 1.1 is same as multiplying by 10/11.\n\nBetter: \\( 32545.56 / 1.1 = (32545.56 * 10) / 11 = 325455.6 / 11 \\).\n\nNow compute 325455.6 ÷ 11:\n\n11 × 29600 = 325600? Let's do stepwise.\n\n11 × 29500 = 324500. Remainder: 325455",
+              "value": "325455",
+              "correct": false,
+              "wall_ms": 16534.15
+            }
+          ]
+        },
+        "physics": {
+          "family": "physics",
+          "n": 50,
+          "correct": 17,
+          "interval": {
+            "k": 17,
+            "n": 50,
+            "rate": 0.34,
+            "ci_method": "clopper-pearson",
+            "alpha": 0.05,
+            "ci_low": 0.212055,
+            "ci_high": 0.487652
+          },
+          "tasks_sha256": "dd2c856718439b143d628dc4f009c1f41fb4dea79c6839d8cd66cb7b4d825a31",
+          "rows": [
+            {
+              "id": "phys-v1-1000001-00000",
+              "family": "physics",
+              "lang": "en",
+              "question": "A car moving at 100 km/h accelerates uniformly at 3 m/s^2 for 19 s. What is its final speed in m/s?",
+              "expected": "84.77777777777777 m/s",
+              "raw": "We have initial velocity \\( u = 100 \\text{ km/h} \\). Convert to m/s: \n\\( 100 \\text{ km/h} = 100 \\times \\frac{1000}{3600} = \\frac{100000}{3600} = \\frac{250}{9} \\approx 27.777... \\) but let's keep exact fraction.\n\nAcceleration \\( a = 3 \\text{ m/s}^2 \\), time \\( t = 19 \\text{ s} \\).\n\nFinal velocity \\( v = u + a t \\).\n\nCompute \\( u \\) in m/s: \n\\( 100 \\times \\frac{5}{18} = \\frac{500}{18} = \\frac{250}{9} \\). Wait, check conversion: 1 km/h = (1000/3600) = 5/18 m/s. So 100 km/h = 100 * 5/18 = 500/18 = 250/9 ≈ 27.7778 m/s.\n\nThus \\( v = \\frac{250}{9} + 3 \\times 19 \\).\n\nCompute \\( 3 \\times 19 = 57 \\).\n\nSo \\( v = \\frac{250}{9} + 57",
+              "value": "57",
+              "correct": false,
+              "wall_ms": 16580.11
+            },
+            {
+              "id": "phys-v1-1000001-00001",
+              "family": "physics",
+              "lang": "en",
+              "question": "A body starts at 19 m/s and accelerates at 3 m/s^2 for 10 s. How far does it travel, in m?",
+              "expected": "340.0 m",
+              "raw": "We have initial velocity u = 19 m/s, acceleration a = 3 m/s², time t = 10 s. The distance traveled under constant acceleration is given by s = ut + (1/2) a t².\n\nCompute:\nut = 19 * 10 = 190 m.\n(1/2) a t² = 0.5 * 3 * (10)² = 0.5 * 3 * 100 = 150 m.\n\nTotal s = 190 + 150 = 340 m.\n\nThus the distance traveled is 340 meters.\n\nAnswer: 340</think>340",
+              "value": "340",
+              "correct": true,
+              "wall_ms": 8856.17
+            },
+            {
+              "id": "phys-v1-1000001-00002",
+              "family": "physics",
+              "lang": "en",
+              "question": "What net force in N accelerates a 3732 g mass at 11 m/s^2?",
+              "expected": "41.052 N",
+              "raw": "We need to find the net force in Newtons (N) that accelerates a mass of 3732 g with an acceleration of 11 m/s².\n\nFirst, convert mass from grams to kilograms because Newton's second law uses SI units:\n3732 g = 3732 / 1000 kg = 3.732 kg.\n\nThen, use the formula: F = m * a\n\nSo,\nF = 3.732 kg * 11 m/s² = ?\n\nCalculate:\n3.732 * 11 = 3.732 * 10 + 3.732 * 1 = 37.32 + 3.732 = 41.052 N.\n\nThus, the net force is 41.052 N.\n\nAnswer: 41.052\n\nLet me double-check multiplication: 3.732 * 11.\n3.732 * 11:\n3.732 * 10 = 37.32\n3.732 * 1 = 3.732\nSum = 41.052. Correct.\n\nSo final answer is 41.052 N.\n\nAnswer in N: 41.052</think>41.052",
+              "value": "41.052",
+              "correct": true,
+              "wall_ms": 15228.81
+            },
+            {
+              "id": "phys-v1-1000001-00003",
+              "family": "physics",
+              "lang": "en",
+              "question": "What is the kinetic energy in kJ of a 1347 kg object moving at 117 km/h?",
+              "expected": "711.384375 kJ",
+              "raw": "We need to compute kinetic energy = (1/2) * m * v^2, with m = 1347 kg, and v = 117 km/h. Convert velocity to m/s: 117 km/h = 117 * 1000 / 3600 ≈ 32.5 m/s? Let's calculate precisely.\n\n117 km/h = 117 * (1000 m / 1 h) / (3600 s / 1 h) = 117000 / 3600 = 32.5 exactly? 3600*32 = 115200, remainder 1800; 1800/3600=0.5, so yes 32.5 m/s.\n\nSo v = 32.5 m/s.\n\nNow KE = 0.5 * 1347 * (32.5)^2.\n\nCompute step by step:\n\nFirst, 32.5^2 = (32 + 0.5)^2 = 1024 + 2*32*0.5 + 0.25? Let's do precisely: 32.5 * 32.5. 32*32=1024; cross terms: 2*32*0.5=32; plus 0",
+              "value": "0",
+              "correct": false,
+              "wall_ms": 16502.07
+            },
+            {
+              "id": "phys-v1-1000001-00004",
+              "family": "physics",
+              "lang": "en",
+              "question": "A motor does 545 kJ of work in 1 min. What is its average power in W?",
+              "expected": "9083.333333333334 W",
+              "raw": "We need to find average power given work done and time.\n\nWork = 545 kJ = 545,000 J (since 1 kJ = 1000 J). Time = 1 minute = 60 seconds.\n\nPower = Work / time = 545,000 J / 60 s ≈ ?\n\nCompute: 545,000 ÷ 60 = ?\n\n545,000 / 10 = 54,500; /6? Let's do directly: 60 * 9000 = 540,000. Remainder 5,000. 60*83 = 4980. So total 9033 gives 540,000+4,980=544,980. Remainder 20. So about 9033.33... Actually 545,000/60 = 9,083.333? Wait recalc: 60 * 9,000 = 540,000. Subtract from 545,000 leaves 5,000. 5,000/60 ≈ 83.333. So total 9,083.33 J/s? That seems off because earlier I got 9033. Let's compute precisely:\n\n545,000 / 60.\n\nDivide: 60 * 9,000 = 540,000. Remainder",
+              "value": "540000",
+              "correct": false,
+              "wall_ms": 16523.99
+            },
+            {
+              "id": "phys-v1-1000001-00005",
+              "family": "physics",
+              "lang": "en",
+              "question": "A current of 864 mA flows through a 351 ohm resistor. What is the voltage across it in V?",
+              "expected": "303.264 V",
+              "raw": "We have a current I = 864 mA = 0.864 A flowing through a resistor R = 351 Ω. The voltage V across the resistor is given by Ohm's law: V = I * R.\n\nCompute: V = 0.864 A * 351 Ω.\n\nLet's calculate:\n\n0.864 * 351 = ?\n\nFirst, compute 0.864 * 350 = 302.4 (since 0.864*35=30.24, times 10 gives 302.4). Then add 0.864 * 1 = 0.864. So total = 302.4 + 0.864 = 303.264.\n\nAlternatively, do exact: 351 * 0.864.\n\n351 * 0.8 = 280.8\n351 * 0.06 = 21.06\n351 * 0.004 = 1.404\n\nSum: 280.8 + 21.06 = 301.86; plus 1.404 = 303.264. Yes.\n\nThus V ≈ 303.264 V.\n\nSo answer is 303.264 V.\n\nWe should give numeric answer with appropriate precision? Input values have three significant figures (",
+              "value": "303.264",
+              "correct": true,
+              "wall_ms": 16468.51
+            },
+            {
+              "id": "phys-v1-1000001-00006",
+              "family": "physics",
+              "lang": "en",
+              "question": "A force of 46 kN acts on an area of 42 cm^2. What pressure does it exert, in kPa?",
+              "expected": "10952.380952380954 kPa",
+              "raw": "We need to find pressure = force / area.\n\nGiven:\nForce F = 46 kN\nArea A = 42 cm²\n\nFirst, convert area from cm² to m² because pressure is typically in Pascals (kPa). \n1 m² = 10,000 cm² (since 1 m = 100 cm, so 1 m² = 100 cm × 100 cm = 10,000 cm²).\n\nSo A = 42 cm² = 42 / 10,000 m² = 0.0042 m²? Let's compute: 42/10000 = 0.0042 m².\n\nForce F = 46 kN = 46,000 N (since 1 kN = 1000 N). But we can keep in kN and convert area to m² then pressure will be in kPa? Actually pressure unit is Pa or kPa. Since force in kN and area in m² gives Pa if consistent: 1 kN/m² = 1 kPa. So if we compute F (kN) / A (m²), we get kPa directly.\n\nThus, P = 46 kN / (42 cm² converted to m²",
+              "value": "42",
+              "correct": false,
+              "wall_ms": 16585.25
+            },
+            {
+              "id": "phys-v1-1000001-00007",
+              "family": "physics",
+              "lang": "en",
+              "question": "A sample of mass 644 g occupies 718 mL. What is its density in kg/m^3?",
+              "expected": "896.9359331476323 kg/m^3",
+              "raw": "We need to find density in kg/m³ given mass = 644 g and volume = 718 mL.\n\nFirst, convert mass to kg: 644 g = 0.644 kg (since 1 kg = 1000 g).\n\nConvert volume to m³: 718 mL. Since 1 L = 1000 mL, and 1 m³ = 1000 L. So 1 mL = 10⁻⁶ m³? Let's check: 1 L = 0.001 m³ (since 1 m³ = 1000 L). Then 1 mL = 10⁻³ L = 10⁻³ * 0.001 m³ = 10⁻⁶ m³. Yes, because 1 L = 10⁻³ m³, so 1 mL = 10⁻³ L = 10⁻³ * 10⁻³ m³ = 10⁻⁶ m³.\n\nThus 718 mL = 718 × 10⁻⁶ m³ = 7.18 × 10⁻⁴ m³? Let's compute: 718 * 10⁻⁶ = 0.000718 m³ = 7.18e-4 m³.\n\nDensity = mass / volume =",
+              "value": "0.000718",
+              "correct": false,
+              "wall_ms": 16515.13
+            },
+            {
+              "id": "phys-v1-1000001-00008",
+              "family": "physics",
+              "lang": "ar",
+              "question": "سيارة تتحرك بسرعة 52 km/h وتتسارع بانتظام بمعدل 1 m/s^2 لمدة 14 s. ما سرعتها النهائية بوحدة m/s؟",
+              "expected": "28.444444444444443 m/s",
+              "raw": "We have initial speed v0 = 52 km/h. Convert to m/s: 52 * (1000/3600) = 52 * (5/18) ≈ 26/?? Let's compute exactly: 52 * 1000 / 3600 = 52000/3600 = simplify divide by 100? Actually 52*1000=52000; /3600 = 14.444... Wait let's do precisely: 1 km/h = (1000 m)/(3600 s) = 5/18 m/s ≈ 0.27778 m/s per km/h. So 52 km/h * (5/18) = (52*5)/18 = 260/18 = 13.888... Actually 260/18 = 14.444? Let's compute: 18*14=252, remainder 8 => 14 + 8/18 = 14.444... Wait I'm mixing. Let's recalc: 52 * (5/18) = (52*5)/18 = 260/18 ≈ 14.4444 m/s? That seems off because earlier we thought 1 km/h is about 0.2778 m/s,",
+              "value": "0.2778",
+              "correct": false,
+              "wall_ms": 16681.84
+            },
+            {
+              "id": "phys-v1-1000001-00009",
+              "family": "physics",
+              "lang": "ar",
+              "question": "جسم يبدأ بسرعة 9 m/s ويتسارع بمعدل 3 m/s^2 لمدة 2 s. ما المسافة التي يقطعها بوحدة m؟",
+              "expected": "24.0 m",
+              "raw": "We have initial velocity \\( u = 9 \\, \\text{m/s} \\), acceleration \\( a = 3 \\, \\text{m/s}^2 \\), and time \\( t = 2 \\, \\text{s} \\). The distance traveled under constant acceleration is given by:\n\n\\[\ns = ut + \\frac{1}{2} a t^2\n\\]\n\nPlug in the values:\n\n\\[\ns = (9)(2) + \\frac{1}{2}(3)(2)^2 = 18 + \\frac{1}{2} \\times 3 \\times 4 = 18 + \\frac{1}{2} \\times 12 = 18 + 6 = 24\n\\]\n\nThus, the distance is \\( 24 \\, \\text{m} \\).\n\n**Answer:** 24",
+              "value": "24",
+              "correct": true,
+              "wall_ms": 10627.49
+            },
+            {
+              "id": "phys-v1-1000001-00010",
+              "family": "physics",
+              "lang": "ar",
+              "question": "ما القوة المحصلة بوحدة N اللازمة لإكساب كتلة مقدارها 4359 g تسارعاً قدره 4 m/s^2؟",
+              "expected": "17.436 N",
+              "raw": "We need to compute the force required to accelerate a mass of 4359 g with an acceleration of 4 m/s². Use Newton's second law: F = m * a.\n\nFirst, convert mass from grams to kilograms because standard SI units for force (N) require kg for mass and m/s² for acceleration.\n\nMass m = 4359 g = 4359 / 1000 kg = 4.359 kg.\n\nAcceleration a = 4 m/s².\n\nForce F = m * a = 4.359 kg * 4 m/s² = 17.436 N.\n\nThus, the force is 17.436 N.\n\nAnswer: 17.436\n\nLet me double-check: 4359/1000 = 4.359 exactly? 4359 ÷ 1000 = 4.359 yes. Multiply by 4 gives 17.436.\n\nSo final answer: 17.436 N.</think>17.436",
+              "value": "17.436",
+              "correct": true,
+              "wall_ms": 13098.67
+            },
+            {
+              "id": "phys-v1-1000001-00011",
+              "family": "physics",
+              "lang": "ar",
+              "question": "ما طاقة الحركة بوحدة kJ لجسم كتلته 363 kg يتحرك بسرعة 28 km/h؟",
+              "expected": "10.97962962962963 kJ",
+              "raw": "We need to find kinetic energy (KE) = (1/2) * m * v^2, with mass m = 363 kg and speed v = 28 km/h. First convert velocity to m/s.\n\n28 km/h = 28 * (1000 m / 3600 s) = 28 * (5/18) ≈ 7.777... m/s. Let's compute exactly: 28/3.6 = 7.777... Actually 28 ÷ 3.6 = 7.777... but better as fraction: 28 km/h = 28000 m / 3600 s = 28*1000/3600 = 28000/3600 = simplify divide by 400? 28000/3600 = 70/9 ≈ 7.7778 m/s. Yes, because 1 km/h = (1000/3600) = 5/18 m/s. So 28 * 5/18 = 140/18 = 70/9 m/s.\n\nSo v = 70/9 m/s.\n\nNow KE = 0.5 * m * v^2 = 0.5 * 363 * (70/9)^2.\n\n",
+              "value": "2",
+              "correct": false,
+              "wall_ms": 16512.54
+            },
+            {
+              "id": "phys-v1-1000001-00012",
+              "family": "physics",
+              "lang": "ar",
+              "question": "محرك يبذل شغلاً مقداره 161 kJ خلال 29 min. ما متوسط قدرته بوحدة W؟",
+              "expected": "92.52873563218391 W",
+              "raw": "To find the average power \\( P \\) given work done \\( W = 161 \\text{ kJ} \\) over time \\( t = 29 \\text{ min} \\), use the formula:\n\n\\[\nP = \\frac{W}{t}\n\\]\n\nFirst, convert work to joules:\n\\[\n161 \\text{ kJ} = 161 \\times 10^3 \\text{ J} = 161000 \\text{ J}\n\\]\n\nConvert time to seconds:\n\\[\n29 \\text{ min} = 29 \\times 60 \\text{ s} = 1740 \\text{ s}\n\\]\n\nNow compute power:\n\\[\nP = \\frac{161000 \\text{ J}}{1740 \\text{ s}} \\approx 92.3011 \\text{ W}\n\\]\n\nRounded to three significant figures (since work has three and time has two? Actually, 29 min is exact? Typically we keep reasonable precision). Let's compute precisely:\n\n\\[\n\\frac{161000}{1740} = \\frac{16100}{174} \\approx 92.30136986...\n\\]\n\nSo about \\( 92.3 \\text{ W} \\). But maybe they expect integer or something.\n\nLet me do exact division: 161000 / 1740",
+              "value": "1740",
+              "correct": false,
+              "wall_ms": 16510.39
+            },
+            {
+              "id": "phys-v1-1000001-00013",
+              "family": "physics",
+              "lang": "ar",
+              "question": "يمر تيار شدته 761 mA في مقاومة قيمتها 1575 ohm. ما فرق الجهد عليها بوحدة V؟",
+              "expected": "1198.575 V",
+              "raw": "To find the voltage drop across a resistor given current and resistance, use Ohm's law: \\( V = I \\times R \\).\n\nGiven:\n- Current \\( I = 761 \\) mA = 0.761 A (since 1 mA = 0.001 A)\n- Resistance \\( R = 1575 \\) Ω\n\nCalculate voltage:\n\n\\( V = 0.761 \\, \\text{A} \\times 1575 \\, \\Omega \\)\n\nFirst, compute \\( 0.761 \\times 1575 \\).\n\nLet's do the multiplication:\n\\( 1575 \\times 0.761 \\)\n\nBreak it down:\n- \\( 1575 \\times 0.7 = 1102.5 \\)\n- \\( 1575 \\times 0.06 = 94.5 \\)\n- \\( 1575 \\times 0.001 = 1.575 \\)\n\nBut better to compute directly:\n\n\\( 1575 \\times 0.761 = 1575 \\times (0.7 + 0.06 + 0.001) \\) as above, but let's do precise multiplication.\n\nAlternatively:\n\\( 1575 \\times 0.761 = 1575 \\times \\frac{761}{1000} = \\frac",
+              "value": "1000",
+              "correct": false,
+              "wall_ms": 16563.08
+            },
+            {
+              "id": "phys-v1-1000001-00014",
+              "family": "physics",
+              "lang": "ar",
+              "question": "قوة مقدارها 29 kN تؤثر على مساحة 400 cm^2. ما الضغط الناتج بوحدة kPa؟",
+              "expected": "725.0 kPa",
+              "raw": "We have a force of 29 kN acting on an area of 400 cm². We need to find the pressure in kPa.\n\nPressure = Force / Area\n\nFirst, convert area from cm² to m² because standard SI units for pressure (kPa) use meters and newtons.\n\n1 cm² = 0.0001 m² (since 1 cm = 0.01 m, so 1 cm² = (0.01 m)² = 0.0001 m²).\n\nThus, 400 cm² = 400 * 0.0001 m² = 0.04 m².\n\nForce = 29 kN = 29,000 N? Wait careful: The problem gives force in kN and asks for pressure in kPa. We can keep units consistent.\n\nWe want pressure in kPa (kilopascals). 1 kPa = 1000 Pa = 1000 N/m².\n\nSo we can compute using:\n\nPressure (kPa) = Force (kN) / Area (m²) * 1000? Let's derive.\n\nForce F = 29 kN = 29,000 N. But if we use area in m² and force",
+              "value": "29000",
+              "correct": false,
+              "wall_ms": 16592.79
+            },
+            {
+              "id": "phys-v1-1000001-00015",
+              "family": "physics",
+              "lang": "ar",
+              "question": "عينة كتلتها 164 g تشغل حجماً قدره 869 mL. ما كثافتها بوحدة kg/m^3؟",
+              "expected": "188.72266973532797 kg/m^3",
+              "raw": "We need to find the density (mass/volume) of a sample with mass = 164 g and volume = 869 mL.\n\nFirst, convert mass from grams to kilograms:\n164 g = 0.164 kg (since 1 kg = 1000 g).\n\nConvert volume from milliliters to cubic meters:\n1 mL = 10^-6 m^3? Wait: 1 L = 1000 mL = 1 dm^3 = 0.001 m^3. So 1 mL = 0.001 L = 0.000001 m^3? Let's compute properly.\n\n1 m^3 = 1000 L = 1,000,000 mL (since 1 L = 1000 mL). Therefore:\n1 mL = 1/1,000,000 m^3 = 10^-6 m^3.\n\nThus, 869 mL = 869 × 10^-6 m^3 = 8.69 × 10^-4 m^3? Let's calculate: 869 * 1e-6 = 0.000869 m^3.\n\nSo volume V = 0.000869 m^3.\n\nDensity ρ = mass / volume = 0.",
+              "value": "0",
+              "correct": false,
+              "wall_ms": 16626.12
+            },
+            {
+              "id": "phys-v1-1000001-00016",
+              "family": "physics",
+              "lang": "en",
+              "question": "A car moving at 91 km/h accelerates uniformly at 5 m/s^2 for 6 s. What is its final speed in m/s?",
+              "expected": "55.27777777777778 m/s",
+              "raw": "We have initial velocity $v_0 = 91 \\text{ km/h}$. Convert to m/s: $91 \\times \\frac{1000}{3600} = 91 / 3.6 \\approx 25.2778$? Let's compute exactly: 90/36=2.5, 1/36≈0.027777..., so 91/3.6 = (90+1)/3.6 = 25 + 1/3.6 ≈ 25 + 0.277777... = 25.277777... Actually 3.6*25=90, remainder 1, so 1/3.6≈0.27778. So v0 = 91/3.6 m/s.\n\nAcceleration a = 5 m/s², time t = 6 s. Final velocity v = v0 + a*t.\n\nCompute: v0 = 91/3.6 = let's keep fraction: 91/3.6 = 910/36 = simplify? 910/36 = divide by 2: 455/18 ≈ 25.2778. So v0 = 455/18 m/s.\n\nThen a*t = 5",
+              "value": "5",
+              "correct": false,
+              "wall_ms": 16947.72
+            },
+            {
+              "id": "phys-v1-1000001-00017",
+              "family": "physics",
+              "lang": "en",
+              "question": "A body starts at 13 m/s and accelerates at 4 m/s^2 for 7 s. How far does it travel, in m?",
+              "expected": "189.0 m",
+              "raw": "We have initial velocity u = 13 m/s, acceleration a = 4 m/s², time t = 7 s. The distance traveled under constant acceleration is given by s = ut + (1/2) a t².\n\nCompute:\nut = 13 * 7 = 91.\n(1/2) a t² = 0.5 * 4 * (7^2) = 2 * 49 = 98? Wait: 0.5*4=2, times 49 = 98. Yes.\n\nSo s = 91 + 98 = 189 m.\n\nThus answer is 189.\n\nCheck: s = ut + 1/2 a t^2 = 13*7 + 0.5*4*49 = 91 + 2*49? Actually 0.5*4=2, times 49 = 98. So total 189 m.\n\nAnswer in m: 189.</think>189",
+              "value": "189",
+              "correct": true,
+              "wall_ms": 15710.33
+            },
+            {
+              "id": "phys-v1-1000001-00018",
+              "family": "physics",
+              "lang": "en",
+              "question": "What net force in N accelerates a 3820 g mass at 7 m/s^2?",
+              "expected": "26.74 N",
+              "raw": "We need to find the net force in Newtons (N) that accelerates a mass of 3820 g at an acceleration of 7 m/s².\n\nFirst, convert mass from grams to kilograms because Newton's second law uses SI units:\n3820 g = 3820 / 1000 kg = 3.82 kg.\n\nThen, use the formula: F = m * a\n\nSo, F = 3.82 kg * 7 m/s² = ?\n\nCalculate: 3.82 * 7 = 26.74 N.\n\nThus, the net force is 26.74 N.\n\nAnswer: 26.74</think>26.74",
+              "value": "26.74",
+              "correct": true,
+              "wall_ms": 12006.78
+            },
+            {
+              "id": "phys-v1-1000001-00019",
+              "family": "physics",
+              "lang": "en",
+              "question": "What is the kinetic energy in kJ of a 1424 kg object moving at 82 km/h?",
+              "expected": "369.404938271605 kJ",
+              "raw": "We need to compute kinetic energy = (1/2) * m * v^2, with m = 1424 kg, and v = 82 km/h. Convert velocity to m/s: 82 km/h = 82 * 1000 / 3600 ≈ 22.777... m/s. Let's calculate precisely.\n\nv = 82 km/h = 82 * (1000 m / 1 h) / (3600 s/h) = 82000/3600 = 82/3.6? Actually 82/3.6 = 22.888... Wait compute: 3600/1000 = 3.6, so 82/3.6 = 22.777... Let's do exact fraction: 82 km/h = (82 * 1000)/3600 m/s = 82000/3600 = simplify divide by 100? 820/36 = 205/9 ≈ 22.7778. Yes 82*1000=82000, /3600 = 82000÷3600 = 22.777... Let's compute: 3600*22 = 79200; remainder 2800; 2800/3600≈",
+              "value": "3600",
+              "correct": false,
+              "wall_ms": 22221.35
+            },
+            {
+              "id": "phys-v1-1000001-00020",
+              "family": "physics",
+              "lang": "en",
+              "question": "A motor does 10 kJ of work in 30 min. What is its average power in W?",
+              "expected": "5.555555555555555 W",
+              "raw": "{10e3 J / (30 * 60 s)} = 10/1800 ≈ 0.005555... W? Wait compute exactly: 10000 J / 1800 s = 5.555... × 10^{-3} W. Let's do division: 10,000 ÷ 1800 = 5.555... Actually 10 kJ = 10,000 J. So P = 10,000 / (30*60) = 10,000 / 1800 = simplify divide by 100: 100/18 = 50/9 ≈ 5.5556 W? Wait that's wrong because 10 kJ is 10,000 J; dividing by 1800 seconds gives about 5.56 W. But earlier I thought 0.00555 W which was off by factor 1000. Let me recalc: 30 min = 1800 s. 10,000 / 1800 = 5.555... So average power is ~5.56 W.\n\nThus answer: 5.56? But maybe they want exact fraction: 50/9 ≈ 5.5556 W. Let's compute precisely: 10000/1800 =",
+              "value": "1800",
+              "correct": false,
+              "wall_ms": 22227.47
+            },
+            {
+              "id": "phys-v1-1000001-00021",
+              "family": "physics",
+              "lang": "en",
+              "question": "A current of 808 mA flows through a 1710 ohm resistor. What is the voltage across it in V?",
+              "expected": "1381.68 V",
+              "raw": "We have a current I = 808 mA = 0.808 A flowing through a resistor R = 1710 Ω. The voltage V across the resistor is given by Ohm's law: V = I * R.\n\nCompute: V = 0.808 A * 1710 Ω.\n\nLet's calculate:\n\n0.808 * 1710 = ?\n\nFirst, 0.8 * 1710 = 1368.\n0.008 * 1710 = 13.68? Wait, 0.008 * 1710 = 13.68? Actually 0.008*1000=8, 0.008*700=5.6, 0.008*10=0.08, sum = 8+5.6+0.08 = 13.68. But we have 0.808 = 0.8 + 0.008? Actually 0.808 - 0.8 = 0.008. So yes.\n\nSo total: 1368 + 13.68 = 1381.68 V? Wait, that seems off because 0.808*1710 should be around 1380ish. Let's compute precisely:\n\n1710 *",
+              "value": "1710",
+              "correct": false,
+              "wall_ms": 22048.88
+            },
+            {
+              "id": "phys-v1-1000001-00022",
+              "family": "physics",
+              "lang": "en",
+              "question": "A force of 15 kN acts on an area of 324 cm^2. What pressure does it exert, in kPa?",
+              "expected": "462.962962962963 kPa",
+              "raw": "We need to find pressure = force / area.\n\nGiven:\nForce F = 15 kN = 15,000 N (but we can keep units consistent; since answer requested in kPa, and 1 kPa = 1 kN/m²? Let's check.)\n\nArea A = 324 cm². Convert to m²: 1 cm² = 0.0001 m² (since 1 cm = 0.01 m, so 1 cm² = 10⁻⁴ m²). So 324 cm² = 324 × 10⁻⁴ m² = 0.0324 m².\n\nForce in kN: 15 kN. Pressure in kPa: Since 1 kPa = 1 kN/m² (because 1 Pa = 1 N/m², so 1 kPa = 1000 N/m² = 1 kN/m²). So we can compute pressure as force (kN) / area (m²) gives kN/m² which is kPa.\n\nThus P = F / A = 15 kN / 0.0324 m².\n\nCompute: 15 / 0.0324 = ?\n\nFirst, 0.0324",
+              "value": "0.0324",
+              "correct": false,
+              "wall_ms": 22824.95
+            },
+            {
+              "id": "phys-v1-1000001-00023",
+              "family": "physics",
+              "lang": "en",
+              "question": "A sample of mass 1959 g occupies 228 mL. What is its density in kg/m^3?",
+              "expected": "8592.105263157895 kg/m^3",
+              "raw": "We need to find density in kg/m³ given mass = 1959 g and volume = 228 mL.\n\nFirst, convert mass to kg: 1959 g = 1.959 kg (since 1 kg = 1000 g).\n\nConvert volume to m³: 228 mL. Since 1 L = 1000 mL, and 1 m³ = 1000 L, so 1 mL = 10⁻⁶ m³? Let's check: 1 L = 0.001 m³ (since 1 m³ = 1000 L). So 1 mL = 10⁻³ L? Actually 1 L = 1000 mL, so 1 mL = 0.001 L. Then 1 m³ = 1000 L = 1,000,000 mL. Therefore 228 mL = 228 / 1,000,000 m³ = 2.28 × 10⁻⁴ m³? Let's compute: 228 mL = 228 × 10⁻⁶ m³ because 1 mL = 10⁻⁶ m³ (since 1 m³ = 1000 L = 1,000,000 mL). Yes: 1 m³ = ",
+              "value": "1",
+              "correct": false,
+              "wall_ms": 22347.11
+            },
+            {
+              "id": "phys-v1-1000001-00024",
+              "family": "physics",
+              "lang": "ar",
+              "question": "سيارة تتحرك بسرعة 102 km/h وتتسارع بانتظام بمعدل 5 m/s^2 لمدة 8 s. ما سرعتها النهائية بوحدة m/s؟",
+              "expected": "68.33333333333333 m/s",
+              "raw": "We have initial speed \\(v_0 = 102 \\text{ km/h}\\). Convert to m/s:\n\\(102 \\text{ km/h} = 102 \\times \\frac{1000}{3600} = 102 \\times \\frac{5}{18} = \\frac{510}{18} = 28.333...\\) Let's compute exactly: \\(102/3.6 = 28.5\\). Wait, check: 1 km/h = 0.277777... m/s. So 102 * (1000/3600) = 102 * (5/18) = (102*5)/18 = 510/18 = 28.333... Actually 510/18 = 28.3333? Let's compute: 18*28 = 504, remainder 6, so 28 + 6/18 = 28.3333. But earlier I thought 28.5; that was wrong. So v0 = 102 * (1000/3600) = 102 / 3.6 = 28.333... m/s exactly? Let's compute precisely: 1000/3600 = 1/3.6 ≈ 0.277777",
+              "value": "0.277777",
+              "correct": false,
+              "wall_ms": 22873.92
+            },
+            {
+              "id": "phys-v1-1000001-00025",
+              "family": "physics",
+              "lang": "ar",
+              "question": "جسم يبدأ بسرعة 2 m/s ويتسارع بمعدل 1 m/s^2 لمدة 3 s. ما المسافة التي يقطعها بوحدة m؟",
+              "expected": "10.5 m",
+              "raw": "We have initial velocity \\( u = 2 \\, \\text{m/s} \\), acceleration \\( a = 1 \\, \\text{m/s}^2 \\), and time \\( t = 3 \\, \\text{s} \\). The distance traveled under constant acceleration is given by:\n\n\\[\ns = ut + \\frac{1}{2} a t^2\n\\]\n\nPlug in the values:\n\n\\[\ns = (2)(3) + \\frac{1}{2}(1)(3)^2 = 6 + \\frac{1}{2} \\times 1 \\times 9 = 6 + 4.5 = 10.5\n\\]\n\nThus, the distance is \\( 10.5 \\, \\text{m} \\).\n\nAnswer: 10.5\n\n\\boxed{10.5}",
+              "value": "10.5",
+              "correct": true,
+              "wall_ms": 14214.32
+            },
+            {
+              "id": "phys-v1-1000001-00026",
+              "family": "physics",
+              "lang": "ar",
+              "question": "ما القوة المحصلة بوحدة N اللازمة لإكساب كتلة مقدارها 396 g تسارعاً قدره 6 m/s^2؟",
+              "expected": "2.3760000000000003 N",
+              "raw": "We need to compute the force required to accelerate a mass of 396 g with an acceleration of 6 m/s². First, convert mass from grams to kilograms because standard SI units for force (Newton) require kg.\n\nMass m = 396 g = 396 / 1000 kg = 0.396 kg.\n\nForce F = m * a = 0.396 kg * 6 m/s² = ?\n\nCalculate: 0.396 * 6 = 2.376 N.\n\nThus, the force is 2.376 N.\n\nAnswer in N: 2.376\n\nLet's double-check: 396 g = 0.396 kg indeed. Multiply by 6 gives 2.376 N.\n\nSo final answer: 2.376 N.</think>2.376",
+              "value": "2.376",
+              "correct": true,
+              "wall_ms": 14430.44
+            },
+            {
+              "id": "phys-v1-1000001-00027",
+              "family": "physics",
+              "lang": "ar",
+              "question": "ما طاقة الحركة بوحدة kJ لجسم كتلته 275 kg يتحرك بسرعة 124 km/h؟",
+              "expected": "163.1327160493827 kJ",
+              "raw": "We need to compute kinetic energy \\( KE = \\frac{1}{2} m v^2 \\) and convert to kJ. Given mass \\( m = 275 \\, \\text{kg} \\), speed \\( v = 124 \\, \\text{km/h} \\). First, convert speed to m/s: \\( 124 \\, \\text{km/h} = 124 \\times \\frac{1000}{3600} = 124 \\times \\frac{5}{18} \\approx 34.444... \\) Let's compute exactly: \\( 124 / 3.6 = ? \\). Actually, \\( 1 \\, \\text{km/h} = \\frac{1000}{3600} = \\frac{5}{18} \\, \\text{m/s} \\). So \\( v = 124 \\times \\frac{5}{18} = \\frac{620}{18} = \\frac{310}{9} \\approx 34.444... \\) m/s.\n\nNow compute \\( KE = \\frac{1}{2} \\times 275 \\times (v^2) \\). First, \\( v^2 = (\\frac{310}{9})^2 = \\frac{96100}{81} \\)? Let's calculate: \\( ",
+              "value": "81",
+              "correct": false,
+              "wall_ms": 23039.26
+            },
+            {
+              "id": "phys-v1-1000001-00028",
+              "family": "physics",
+              "lang": "ar",
+              "question": "محرك يبذل شغلاً مقداره 57 kJ خلال 4 min. ما متوسط قدرته بوحدة W؟",
+              "expected": "237.5 W",
+              "raw": "The work done is 57 kJ = 57,000 J over time t = 4 min = 240 s.\n\nAverage power P = Work / time = 57,000 J / 240 s = 237.5 W.\n\nThus the average power is 237.5 W.\n\nAnswer: 237.5\n\nWe need to output only final numeric answer. So \"237.5\" or maybe with unit? The question says \"ما متوسط قدرته بوحدة W؟\" and \"Answer in W:\" so just number.\n\nCompute precisely: 57 kJ = 57000 J. Divide by 4 min = 240 s => 57000/240 = 237.5 exactly.\n\nThus answer is 237.5.\n\nLet's output \"237.5\".</think>237.5",
+              "value": "237.5",
+              "correct": true,
+              "wall_ms": 14392.92
+            },
+            {
+              "id": "phys-v1-1000001-00029",
+              "family": "physics",
+              "lang": "ar",
+              "question": "يمر تيار شدته 23 mA في مقاومة قيمتها 350 ohm. ما فرق الجهد عليها بوحدة V؟",
+              "expected": "8.05 V",
+              "raw": "The current I = 23 mA = 0.023 A. The resistance R = 350 Ω. Using Ohm's law, V = I * R = 0.023 A * 350 Ω = 8.05 V.\n\nAnswer: 8.05\n\nLet me compute precisely: 0.023 * 350 = 0.023 * 300 + 0.023 * 50 = 6.9 + 1.15 = 8.05. Yes, 8.05 V.\n\nThus the voltage drop is 8.05 V.\n\nAnswer in V: 8.05",
+              "value": "8.05",
+              "correct": true,
+              "wall_ms": 11336.52
+            },
+            {
+              "id": "phys-v1-1000001-00030",
+              "family": "physics",
+              "lang": "ar",
+              "question": "قوة مقدارها 32 kN تؤثر على مساحة 63 cm^2. ما الضغط الناتج بوحدة kPa؟",
+              "expected": "5079.3650793650795 kPa",
+              "raw": "We have a force of 32 kN acting on an area of 63 cm². We need to find the pressure (force per unit area) in kPa.\n\nFirst, convert the area from cm² to m² because standard SI units for pressure are Pascals (N/m²). \n\n1 cm² = 10⁻⁴ m² (since 1 cm = 0.01 m, so 1 cm² = (0.01 m)² = 10⁻⁴ m²).\n\nThus, 63 cm² = 63 × 10⁻⁴ m² = 6.3 × 10⁻³ m²? Let's compute: 63 * 10^-4 = 0.0063 m².\n\nNow pressure P = Force / Area.\n\nForce F = 32 kN = 32,000 N (since 1 kN = 1000 N).\n\nArea A = 63 cm² = 63 × 10⁻⁴ m² = 6.3 × 10⁻³ m²? Wait: 63 * 10^-4 = 0.0063 m² indeed.\n\nSo P = 32,000 N / 0.0063 m² ≈ ?\n\nCompute:",
+              "value": "0.0063",
+              "correct": false,
+              "wall_ms": 22558.71
+            },
+            {
+              "id": "phys-v1-1000001-00031",
+              "family": "physics",
+              "lang": "ar",
+              "question": "عينة كتلتها 409 g تشغل حجماً قدره 200 mL. ما كثافتها بوحدة kg/m^3؟",
+              "expected": "2044.9999999999998 kg/m^3",
+              "raw": "We need to find the density (mass/volume) of a sample with mass = 409 g and volume = 200 mL.\n\nFirst, convert mass from grams to kilograms:\n409 g = 0.409 kg (since 1 kg = 1000 g).\n\nConvert volume from milliliters to cubic meters:\n1 mL = 10^-6 m^3? Wait: Actually, 1 L = 1000 mL = 0.001 m^3. So 1 mL = 0.001 L? Let's recall: 1 m^3 = 1000 L = 1,000,000 mL (since 1 L = 1000 mL). Therefore, 1 mL = 10^-6 m^3? Check: 1 m^3 = 1000 L, and 1 L = 1000 mL, so 1 m^3 = 1,000,000 mL. Thus 1 mL = 1/1,000,000 m^3 = 10^-6 m^3.\n\nSo volume = 200 mL = 200 * 10^-6 m^3 = 2.00 * 10^-4 m^3? Let's compute: 200",
+              "value": "200",
+              "correct": false,
+              "wall_ms": 21930.49
+            },
+            {
+              "id": "phys-v1-1000001-00032",
+              "family": "physics",
+              "lang": "en",
+              "question": "A car moving at 60 km/h accelerates uniformly at 5 m/s^2 for 2 s. What is its final speed in m/s?",
+              "expected": "26.666666666666668 m/s",
+              "raw": "We have initial velocity v0 = 60 km/h. Convert to m/s: 60 km/h = (60 * 1000 / 3600) m/s = 16.666... m/s, exactly 50/3 ≈ 16.6667 m/s.\n\nAcceleration a = 5 m/s², time t = 2 s.\n\nFinal velocity v = v0 + a*t = 50/3 + 5*2 = 50/3 + 10 = (50/3) + (30/3) = 80/3 ≈ 26.6667 m/s? Wait that seems off: 16.667 + 10 = 26.667 m/s.\n\nBut let's double-check: 60 km/h to m/s: 60 * 1000 / 3600 = 60000/3600 = 16.6667 indeed. Add a*t = 5*2=10, so total = 26.6667 m/s.\n\nThus final speed is 80/3 m/s ≈ 26.67 m/s.\n\nAnswer: 80/3 or about 26.667? The problem asks \"What is its final speed in m/s?\" So we",
+              "value": "26.667",
+              "correct": true,
+              "wall_ms": 22011.46
+            },
+            {
+              "id": "phys-v1-1000001-00033",
+              "family": "physics",
+              "lang": "en",
+              "question": "A body starts at 13 m/s and accelerates at 1 m/s^2 for 4 s. How far does it travel, in m?",
+              "expected": "60.0 m",
+              "raw": "The initial velocity \\( u = 13 \\, \\text{m/s} \\), acceleration \\( a = 1 \\, \\text{m/s}^2 \\), time \\( t = 4 \\, \\text{s} \\).\n\nDistance traveled \\( d = ut + \\frac{1}{2} a t^2 \\).\n\nCompute:\n\\( ut = 13 \\times 4 = 52 \\).\n\\( \\frac{1}{2} a t^2 = 0.5 \\times 1 \\times (4)^2 = 0.5 \\times 16 = 8 \\).\n\nSum: \\( 52 + 8 = 60 \\, \\text{m} \\).\n\nThus, the distance traveled is 60 m.\n\nAnswer: 60</think>60",
+              "value": "60",
+              "correct": true,
+              "wall_ms": 12676.0
+            },
+            {
+              "id": "phys-v1-1000001-00034",
+              "family": "physics",
+              "lang": "en",
+              "question": "What net force in N accelerates a 363 g mass at 12 m/s^2?",
+              "expected": "4.356 N",
+              "raw": "We need to find the net force in Newtons (N) that accelerates a mass of 363 g with an acceleration of 12 m/s².\n\nFirst, convert mass from grams to kilograms because Newton's second law uses SI units. \n1 kg = 1000 g, so 363 g = 363 / 1000 = 0.363 kg.\n\nThen, use the formula: F = m * a, where m is mass in kg and a is acceleration in m/s².\n\nSo, F = 0.363 kg * 12 m/s² = ?\n\nCalculate:\n0.363 * 12 = 0.363 * 10 + 0.363 * 2 = 3.63 + 0.726 = 4.356 N.\n\nThus, the net force is 4.356 N.\n\nAnswer: 4.356\n\nLet me double-check: 363/1000 = 0.363 exactly? Yes. 0.363 * 12 = 4.356. So final answer is 4.356 N.\n\nWe just need to output only the numeric answer, no units unless asked (the question says \"Answer in N:\", so we can give number). I'll provide ",
+              "value": "4.356",
+              "correct": true,
+              "wall_ms": 21466.04
+            },
+            {
+              "id": "phys-v1-1000001-00035",
+              "family": "physics",
+              "lang": "en",
+              "question": "What is the kinetic energy in kJ of a 758 kg object moving at 50 km/h?",
+              "expected": "73.10956790123457 kJ",
+              "raw": "We need to compute kinetic energy = (1/2) * m * v^2. Given mass m = 758 kg, speed v = 50 km/h. Convert speed to m/s: 50 km/h = (50 * 1000 / 3600) m/s ≈ 13.888... m/s. Let's compute precisely.\n\nv = 50 km/h = 50 * (1000 m / 1 h) / (3600 s / 1 h) = 50000/3600 = 125/9 ≈ 13.8889 m/s.\n\nNow KE = 0.5 * 758 * v^2.\n\nCompute v^2: (125/9)^2 = 15625 / 81 ≈ 193.049... Let's do exact fraction: 125^2=15625, 9^2=81. So v^2 = 15625/81 m^2/s^2.\n\nThen KE = 0.5 * 758 * (15625/81) = (758/2) * (15625/81) = 379 * (15625/81).\n\nCompute 379 * 15625 = let's do: 15625 *",
+              "value": "15625",
+              "correct": false,
+              "wall_ms": 21620.45
+            },
+            {
+              "id": "phys-v1-1000001-00036",
+              "family": "physics",
+              "lang": "en",
+              "question": "A motor does 263 kJ of work in 11 min. What is its average power in W?",
+              "expected": "398.4848484848485 W",
+              "raw": "We need to find average power given work done and time.\n\nWork = 263 kJ = 263,000 J (since 1 kJ = 1000 J). Time = 11 min = 11 * 60 s = 660 s.\n\nAverage power P = Work / time = 263,000 J / 660 s.\n\nCompute: 263,000 ÷ 660.\n\nFirst, simplify: divide numerator and denominator by 10: 26,300 / 66. Or compute directly.\n\n263,000 / 660 = ?\n\nLet's do division:\n\n660 * 400 = 264,000 (too high). So slightly less than 400.\n\n660 * 398 = 660*400 - 660*2 = 264,000 - 1,320 = 262,680. Remainder: 263,000 - 262,680 = 320.\n\nSo 398 + remainder/660 = 398 + 320/660 ≈ 398 + 0.4848... = 398.4848...\n\nBut let's compute exactly: 263,000 / 660.\n\nDivide both by 10: 26,300 / 66.\n\nNow 66 * 399 = 66*400 - 66 =",
+              "value": "66",
+              "correct": false,
+              "wall_ms": 21506.57
+            },
+            {
+              "id": "phys-v1-1000001-00037",
+              "family": "physics",
+              "lang": "en",
+              "question": "A current of 886 mA flows through a 835 ohm resistor. What is the voltage across it in V?",
+              "expected": "739.8100000000001 V",
+              "raw": "We have a current I = 886 mA = 0.886 A flowing through a resistor R = 835 Ω. The voltage V across the resistor is given by Ohm's law: V = I * R.\n\nCompute: V = 0.886 A * 835 Ω.\n\nLet's do multiplication:\n\n0.886 * 835.\n\nFirst, 0.886 * 800 = 708.8.\n0.886 * 35 = 0.886 * 30 + 0.886 * 5 = 26.58 + 4.43 = 31.01 (approx). Let's compute precisely:\n\n0.886 * 30 = 26.58\n0.886 * 5 = 4.43\nSum = 31.01.\n\nNow add to 708.8: 708.8 + 31.01 = 739.81.\n\nBut let's do more exact: Actually, 835 = 800 + 35. So we did that. But maybe better compute directly:\n\n886 mA * 835 V? Wait no.\n\nLet me recalc using high precision:\n\n0.886 * 835 = ?\n\nCompute 886 * 835 then divide by 1000 (since",
+              "value": "1000",
+              "correct": false,
+              "wall_ms": 21515.71
+            },
+            {
+              "id": "phys-v1-1000001-00038",
+              "family": "physics",
+              "lang": "en",
+              "question": "A force of 23 kN acts on an area of 36 cm^2. What pressure does it exert, in kPa?",
+              "expected": "6388.888888888889 kPa",
+              "raw": "We need to find pressure = force / area. Force is 23 kN. Area is 36 cm². But we need consistent units for pressure in kPa (kilopascals). \n\n1 kPa = 1 kN/m². So we need area in m².\n\nConvert area: 36 cm² to m². Since 1 cm = 0.01 m, so 1 cm² = (0.01 m)² = 0.0001 m². Thus 36 cm² = 36 * 0.0001 m² = 0.0036 m².\n\nNow pressure P = force / area = 23 kN / 0.0036 m².\n\nCompute: 23 / 0.0036 = ?\n\nFirst, 0.0036 = 36/10000? Actually 0.0036 = 3.6e-3. So 23 / 0.0036 = 23 * (1/0.0036) = 23 * (10000/36) because 1/0.0036 = 10000/36 ≈ 277.777... Let's compute exactly: 23 / 0.0036",
+              "value": "0.0036",
+              "correct": false,
+              "wall_ms": 21528.21
+            },
+            {
+              "id": "phys-v1-1000001-00039",
+              "family": "physics",
+              "lang": "en",
+              "question": "A sample of mass 789 g occupies 234 mL. What is its density in kg/m^3?",
+              "expected": "3371.794871794872 kg/m^3",
+              "raw": "We need to find density in kg/m³ given mass = 789 g and volume = 234 mL.\n\nFirst, convert mass to kg: 789 g = 0.789 kg (since 1 kg = 1000 g).\n\nConvert volume to m³: 234 mL. Since 1 L = 1000 mL, and 1 m³ = 1000 L, so 1 mL = 10⁻⁶ m³? Let's check: 1 L = 0.001 m³ (since 1 m³ = 1000 L). So 1 mL = 10⁻³ L = 10⁻³ * 0.001 m³ = 10⁻⁶ m³. Yes, because 1 L = 10⁻³ m³, so 1 mL = 10⁻³ L = 10⁻³ * 10⁻³ m³ = 10⁻⁶ m³.\n\nThus 234 mL = 234 × 10⁻⁶ m³ = 2.34 × 10⁻⁴ m³? Let's compute: 234 × 10⁻⁶ = 0.000234 m³. Actually 234 * 1e-6 = 2.34e-4",
+              "value": "0.000234",
+              "correct": false,
+              "wall_ms": 21537.8
+            },
+            {
+              "id": "phys-v1-1000001-00040",
+              "family": "physics",
+              "lang": "ar",
+              "question": "سيارة تتحرك بسرعة 50 km/h وتتسارع بانتظام بمعدل 3 m/s^2 لمدة 12 s. ما سرعتها النهائية بوحدة m/s؟",
+              "expected": "49.888888888888886 m/s",
+              "raw": "We have initial speed v0 = 50 km/h. Convert to m/s: 50 * (1000/3600) = 50 * (5/18) ≈ 27.777... m/s. Let's compute exactly: 50 * 1000 / 3600 = 50000/3600 = 125/9 ≈ 13.888? Wait, recalc: 1 km/h = 1000 m / 3600 s = 5/18 m/s. So 50 km/h = 50 * (5/18) = 250/18 = 125/9 ≈ 13.8889? That seems off because 50 km/h is about 13.89 m/s, not 27.78. I mistakenly multiplied by 1000/3600 incorrectly earlier: Actually 1 km/h = 1000 m / 3600 s = 5/18 m/s ≈ 0.2778 m/s per km/h? Wait, 1 m/s = 3.6 km/h. So to convert km/h to m/s divide by 3.6. So 50 / 3.6 = 13.8889 m/s. Yes correct:",
+              "value": "13.8889",
+              "correct": false,
+              "wall_ms": 21510.59
+            },
+            {
+              "id": "phys-v1-1000001-00041",
+              "family": "physics",
+              "lang": "ar",
+              "question": "جسم يبدأ بسرعة 10 m/s ويتسارع بمعدل 5 m/s^2 لمدة 10 s. ما المسافة التي يقطعها بوحدة m؟",
+              "expected": "350.0 m",
+              "raw": "We have initial velocity \\( u = 10 \\, \\text{m/s} \\), acceleration \\( a = 5 \\, \\text{m/s}^2 \\), and time \\( t = 10 \\, \\text{s} \\). The distance traveled under constant acceleration is given by:\n\n\\[\ns = ut + \\frac{1}{2} a t^2\n\\]\n\nPlug in the values:\n\n\\[\ns = (10)(10) + \\frac{1}{2}(5)(10)^2 = 100 + \\frac{1}{2} \\times 5 \\times 100 = 100 + \\frac{1}{2} \\times 500 = 100 + 250 = 350\n\\]\n\nThus, the distance is \\( 350 \\, \\text{m} \\).\n\nAnswer: 350",
+              "value": "350",
+              "correct": true,
+              "wall_ms": 14038.97
+            },
+            {
+              "id": "phys-v1-1000001-00042",
+              "family": "physics",
+              "lang": "ar",
+              "question": "ما القوة المحصلة بوحدة N اللازمة لإكساب كتلة مقدارها 3584 g تسارعاً قدره 9 m/s^2؟",
+              "expected": "32.256 N",
+              "raw": "We need to compute the force required to accelerate a mass of 3584 g with an acceleration of 9 m/s². First, convert mass from grams to kilograms because Newton's second law uses SI units (kg for mass). \n\n1 kg = 1000 g, so 3584 g = 3.584 kg.\n\nThe force F = m * a, where m is in kg and a is acceleration in m/s².\n\nThus, F = 3.584 kg * 9 m/s² = ?\n\nCalculate: 3.584 * 9 = 32.256 N.\n\nSo the force is 32.256 N.\n\nAnswer: 32.256\n\nLet me double-check: 3584 / 1000 = 3.584 exactly? 3584/1000 = 3.584, yes. Multiply by 9: 3.584 * 9 = (3*9=27) + (0.584*9). 0.584*9 = 5.256? Actually 0.5*9=4.5, 0.084*9=0.756, sum 4.5+0.756=5.256. So total 27+",
+              "value": "27",
+              "correct": false,
+              "wall_ms": 21783.94
+            },
+            {
+              "id": "phys-v1-1000001-00043",
+              "family": "physics",
+              "lang": "ar",
+              "question": "ما طاقة الحركة بوحدة kJ لجسم كتلته 82 kg يتحرك بسرعة 134 km/h؟",
+              "expected": "56.80524691358025 kJ",
+              "raw": "We need to find kinetic energy (KE) = (1/2) * m * v^2, with mass m = 82 kg and speed v = 134 km/h. First convert velocity to m/s.\n\n134 km/h = 134 * (1000 m / 3600 s) = 134 * (5/18) ≈ 134 * 0.277777... = let's compute: 134/18*5? Actually 1 km/h = 1000/3600 = 5/18 m/s. So v = 134 * (5/18) = (134*5)/18 = 670/18 ≈ 37.2222... m/s.\n\nCompute exactly: 670/18 = simplify divide by 2: 335/9 ≈ 37.2222...\n\nNow KE = 0.5 * 82 * v^2 = 41 * v^2.\n\nv^2 = (335/9)^2 = 112225 / 81? Let's compute: 335^2 = 112,225; 9^2=81. So v^2 = 112225/81 ≈ 1384.5679...\n\nNow KE = 41 *",
+              "value": "41",
+              "correct": false,
+              "wall_ms": 21530.25
+            },
+            {
+              "id": "phys-v1-1000001-00044",
+              "family": "physics",
+              "lang": "ar",
+              "question": "محرك يبذل شغلاً مقداره 166 kJ خلال 16 min. ما متوسط قدرته بوحدة W؟",
+              "expected": "172.91666666666666 W",
+              "raw": "To find the average power \\( P \\) given work done \\( W = 166 \\text{ kJ} \\) over time \\( t = 16 \\text{ min} \\), use the formula:\n\n\\[\nP = \\frac{W}{t}\n\\]\n\nFirst, convert work from kilojoules to joules:\n\\[\n166 \\text{ kJ} = 166 \\times 1000 = 166000 \\text{ J}\n\\]\n\nConvert time from minutes to seconds:\n\\[\n16 \\text{ min} = 16 \\times 60 = 960 \\text{ s}\n\\]\n\nNow compute power:\n\\[\nP = \\frac{166000 \\text{ J}}{960 \\text{ s}} \\approx 173.0833... \\text{ W}\n\\]\n\nRounded to a reasonable precision (e.g., nearest whole number or one decimal place). The problem likely expects an integer or simple value.\n\nLet's calculate precisely:\n\\[\n166000 / 960 = ?\n\\]\nDivide: \\( 960 \\times 173 = 960 \\times 100 = 96000; 960 \\times 70 = 67200 → total 163200; plus 960 \\times 3 = 2880 → 166080\\). Remainder \\( 166000 - ",
+              "value": "166000",
+              "correct": false,
+              "wall_ms": 22125.28
+            },
+            {
+              "id": "phys-v1-1000001-00045",
+              "family": "physics",
+              "lang": "ar",
+              "question": "يمر تيار شدته 504 mA في مقاومة قيمتها 1166 ohm. ما فرق الجهد عليها بوحدة V؟",
+              "expected": "587.664 V",
+              "raw": "We have a current I = 504 mA = 0.504 A, and resistance R = 1166 Ω. The voltage difference (potential drop) across the resistor is given by Ohm's law: V = I * R.\n\nCompute: 0.504 * 1166.\n\nLet's do multiplication:\n\n1166 * 0.5 = 583\n1166 * 0.004 = 4.664? Wait, 0.504 = 0.5 + 0.004. Actually 0.504 = 0.5 + 0.004. So 1166*0.5 = 583; 1166*0.004 = 4.664 (since 1166/250 = 4.664). Sum = 587.664.\n\nBut check: 0.504 * 1166 exactly? Let's compute precisely:\n\n1166 * 504 / 1000 = (1166 * 504) / 1000.\n\nCompute 1166*504:\n\n1166*500 = 583,000\n1166*4 = 4,664\nSum = 587,664\n\nDivide by 1000 gives 587.664 V.\n\nThus V",
+              "value": "587.664",
+              "correct": true,
+              "wall_ms": 22114.2
+            },
+            {
+              "id": "phys-v1-1000001-00046",
+              "family": "physics",
+              "lang": "ar",
+              "question": "قوة مقدارها 12 kN تؤثر على مساحة 98 cm^2. ما الضغط الناتج بوحدة kPa؟",
+              "expected": "1224.4897959183672 kPa",
+              "raw": "We have a force of 12 kN acting on an area of 98 cm². We need to find the pressure (force per unit area) in kPa.\n\nFirst, convert the area from cm² to m² because standard SI units for pressure are Pascals (N/m²), and we want answer in kPa (kN/m²). \n\n1 cm = 0.01 m, so 1 cm² = (0.01 m)² = 0.0001 m².\n\nThus, 98 cm² = 98 × 0.0001 m² = 0.0098 m²? Let's compute: 98 * 10^-4 = 9.8 * 10^-3 = 0.0098 m². Yes.\n\nForce F = 12 kN = 12,000 N (since 1 kN = 1000 N). But we can keep in kN and convert area to cm²? Pressure in kPa: 1 kPa = 1 kN/m². So if we compute pressure as force (kN) divided by area (m²), we get kN/m² which is kPa. So better to use consistent units.\n\n",
+              "value": "1",
+              "correct": false,
+              "wall_ms": 21513.26
+            },
+            {
+              "id": "phys-v1-1000001-00047",
+              "family": "physics",
+              "lang": "ar",
+              "question": "عينة كتلتها 103 g تشغل حجماً قدره 392 mL. ما كثافتها بوحدة kg/m^3؟",
+              "expected": "262.7551020408163 kg/m^3",
+              "raw": "We need to find the density (mass/volume) of a sample with mass = 103 g and volume = 392 mL.\n\nFirst, convert mass to kg: 103 g = 0.103 kg (since 1 kg = 1000 g).\n\nConvert volume to m^3: 392 mL. Since 1 L = 1000 mL and 1 m^3 = 1000 L, so 1 mL = 10^-6 m^3? Let's check: 1 L = 0.001 m^3 (since 1 m^3 = 1000 L). So 1 mL = 10^-3 L? Actually 1 L = 1000 mL, so 1 mL = 0.001 L. And 1 m^3 = 1000 L, thus 1 L = 0.001 m^3. Therefore 1 mL = 0.001 L * 0.001 m^3/L? Let's do directly: 1 mL = 1/1000 cm^3? But easier: 1 m^3 = 1,000,000 mL (since 1 m = 100 cm, so 1 m^3 = (",
+              "value": "3",
+              "correct": false,
+              "wall_ms": 21732.16
+            },
+            {
+              "id": "phys-v1-1000001-00048",
+              "family": "physics",
+              "lang": "en",
+              "question": "A car moving at 61 km/h accelerates uniformly at 4 m/s^2 for 3 s. What is its final speed in m/s?",
+              "expected": "28.944444444444443 m/s",
+              "raw": "We have initial velocity $u = 61 \\text{ km/h}$. Convert to m/s: $61 \\times \\frac{1000}{3600} = \\frac{61}{3.6} \\approx 16.9444...$ but let's keep exact fraction: $61/3.6 = 610/36 = 305/18$ m/s.\n\nAcceleration $a = 4 \\text{ m/s}^2$, time $t = 3 \\text{ s}$.\n\nFinal velocity $v = u + a t$.\n\nCompute $u$: $61 \\text{ km/h} = 61 * (1000/3600) = 61000/3600 = 61/3.6 = 305/18$ m/s.\n\nLet's compute exactly: $61 / 3.6 = 61 / (36/10) = 61 * (10/36) = 610/36 = 305/18$. Yes, $305/18 \\approx 16.9444$.\n\nNow $v = u + a t = 305/18 + 4*3 = 305/18 + 12$.\n\n$12 = 216/18$.\n\nSo $v =",
+              "value": "18",
+              "correct": false,
+              "wall_ms": 21642.55
+            },
+            {
+              "id": "phys-v1-1000001-00049",
+              "family": "physics",
+              "lang": "en",
+              "question": "A body starts at 13 m/s and accelerates at 1 m/s^2 for 5 s. How far does it travel, in m?",
+              "expected": "77.5 m",
+              "raw": "We have initial velocity u = 13 m/s, acceleration a = 1 m/s², time t = 5 s.\nDistance traveled s = ut + (1/2) a t².\nCompute:\nut = 13 * 5 = 65 m.\n(1/2) a t² = 0.5 * 1 * (5)² = 0.5 * 1 * 25 = 12.5 m.\nTotal s = 65 + 12.5 = 77.5 m.\n\nThus answer is 77.5.\n\nAnswer: 77.5</think>77.5",
+              "value": "77.5",
+              "correct": true,
+              "wall_ms": 11241.27
+            }
+          ]
+        }
+      },
+      "generation": {
+        "ar_report": {
+          "prompt": "اكتب تقرير مدقق حسابات قصير بثلاثة أقسام: المقدمة، النتائج، والتوصيات. اذكر أرقاماً توضيحية.",
+          "content": "# تقرير المدقق الحسابي\n\n## المقدمة\n\nيهدف هذا التقرير إلى تقديم تحليل شامل للبيانات المالية للمؤسسة خلال الفترة المذكورة. تم إجراء عملية التدقيق على الحسابات المالية بما في ذلك الحسابات اليومية، الحسابات البنكية، وحسابات الخصومات والمصروفات. يُظهر التقرير وجود بعض الثغرات في دقة السجلات المالية التي تتطلب تدخلاً فورياً لضمان سلامة البيانات المالية.\n\n## النتائج\n\nأظهرت الفحوصات التالية:\n\n1. **الخطأ في حساب الرواتب**: تم تسجيل راتب 15% أقل من المبلغ المستحق في 3 حالات خلال الفترة.\n2. **عدم الدقة في الحسابات البنكية**: توجد اختلافات تصل إلى 5000 ريال في بعض المعاملات البنكية غير المبررة.\n3. **أخطاء في تصنيف المصروفات**: تم تصنيف بعض النفقات الشخصية كعمليات تجارية.\n4. **مبالغة في تسجيل الإيرادات**: زيادة في إيرادات المبيعات بنسبة 20% مقارنة بالبيانات السابقة.\n\n## التوصيات\n\n1. **إعادة حساب الرواتب** بشكل دقيق وفقًا للأنظمة القانونية.\n2. **مراجعة الحسابات البنكية** وتحديد أسباب الاختلافات.\n3. **تعديل تصنيف المصروفات** لضمان الدقة في التقارير المالية.\n4. **تحسين أنظمة التسجيل** لمنع تكرار الأخطاء المستقبلية.\n\nيُوصى بإجراء تدقيق دقيق إضافي بعد تنفيذ هذه التوصيات.",
+          "completion_tokens": 314,
+          "chars": 1069,
+          "words": 164,
+          "lines": 23,
+          "decode_tok_s": 12.129310070892524,
+          "wall_s": 26.32
+        },
+        "ar_poem": {
+          "prompt": "اكتب قصيدة قصيرة بالعربية الفصحى عن الأمانة في المهنة، من خمسة أبيات.",
+          "content": "**قصيدة عن الأمانة في المهنة**\n\nأمانةُ الشريفِ في كلِّ عملٍ  \nتُصلي على القصد والصدقِ  \n\nلا تُغفلَ الكذبِ الذي يُخفي  \nوالمحسوبُ الذي يُظلمُ الحقِّ  \n\nفالأمانةُ هي الضامنُ للثقة  \nوتُبنى على صدقِ القلبِ  \n\nهيا نثقْ في من يُؤمنُ بهُ  \nوالحقيقةَ تُشريقَ الدجى؟  \n(يُصحح: \"وتُشريقَ الدُّجى\" → \"وتُشريقَ الحقّ\")  \n\n**القصيدة كاملة (خمسة أبيات):**\n\nأمانةُ الشريفِ في كلِّ عملٍ  \nتُصلي على القصد والصدقِ  \n\nلا تُغفلَ الكذبِ الذي يُخفي  \nوالمحسوبُ الذي يُظلمُ الحقِّ  \n\nفالأمانةُ هي الضامنُ للثقة  \nوتُبنى على صدقِ القلبِ  \n\nهيا نثقْ في من يُؤمنُ بهُ  \nوالحقُّ يُشريقَ الدِّينِ؟  \n(يُصحح: \"الدِّين\" → \"الحقّ\" أو \"الطريق\")  \n\n**تصحيح نهائي للبيت الأخير:**\nهيا نثقْ في من يُؤمنُ بهُ  \nوالحقيقةُ تُشريقَ الدَّرِيقِ  \n\n---\n\n**القصيدة النهائية (خمسة أبيات):**\n\nأمانةُ الشريفِ في كلِّ عملٍ  \nتُصلي على القصد والصدقِ  \n\nلا تُغفلَ الكذبِ الذي يُخفي  \nوالمحسوبُ الذي يُظلمُ الحقِّ  \n\nفالأمانةُ هي الضامنُ للثقة  \nوتُبنى على صدقِ القلبِ  \n\nهيا نثقْ في من يُؤمنُ بهُ  \nوالحقيقةُ تُشريقَ الدَّرِيقِ",
+          "completion_tokens": 467,
+          "chars": 979,
+          "words": 144,
+          "lines": 49,
+          "decode_tok_s": 11.940609968379931,
+          "wall_s": 39.4
+        },
+        "en_report": {
+          "prompt": "Write a short audit report with three sections: Introduction, Findings, Recommendations. Include example figures.",
+          "content": "# **Audit Report**\n\n## **1. Introduction**  \nThis audit report presents the findings of an independent review conducted on [Company Name] for the fiscal year 2023. The purpose of this engagement was to evaluate internal controls, financial reporting accuracy, and compliance with relevant regulations. The scope covered all major business units, including sales, operations, finance, and human resources. The auditor’s objective was to identify any material weaknesses in control processes that could affect the reliability of financial statements.\n\n## **2. Findings**  \n\n### **A. Financial Statement Accuracy – Revenue Recognition (Material Weakness)**  \n- **Finding:** The revenue recognition policy for software subscription services is not consistently applied across departments, leading to potential overstatement of revenues in Q3 2023.  \n- **Example Figure:**  \n  - Reported revenue from subscriptions: **$2.1 million** (actual recognized: $1.8 million).  \n  - Discrepancy rate: **16.7%**.  \n\n### **B. Inventory Valuation – End-of-Period Physical Counts (Material Weakness)**  \n- **Finding:** Inventory counts were not reconciled with the general ledger, resulting in unrecorded inventory discrepancies of **$450,000** at year-end.  \n- **Example Figure:**  \n  - Book value: $1,200,000;  \n  - Physical count: $750,000;  \n  - Unadjusted variance: **$450,000**.  \n\n### **C. Internal Control – Segregation of Duties (Material Deficiency)**  \n- **Finding:** The approval process for large payroll expenses lacks segregation between authorization and execution roles, increasing the risk of fraudulent transactions.  \n- **Example Figure:**  \n  - Number of approvals required: **1**;  \n  - Actual number of sign-offs observed: **0**.  \n\n## **3. Recommendations**  \n\n### **A. Strengthen Revenue Recognition Controls**  \n- Implement a standardized approval workflow for subscription revenue entries.  \n- Conduct quarterly reconciliations between sales and finance systems.  \n\n### **B. Reconcile Inventory Counts Regularly**  \n- Establish monthly inventory reconciliation procedures with the general ledger.  \n- Use automated cycle counts to reduce manual errors.  \n\n### **C. Enhance Segregation of Duties in Payroll Management**  \n- Assign distinct roles for authorization, approval, and execution of payroll transactions.  \n- Introduce dual signatures for",
+          "completion_tokens": 512,
+          "chars": 2355,
+          "words": 305,
+          "lines": 39,
+          "decode_tok_s": 11.959652485733024,
+          "wall_s": 43.08
+        },
+        "en_poem": {
+          "prompt": "Write a short five-line English poem about honesty in the audit profession.",
+          "content": "In audits where truth must shine,  \nHonesty guides every line we find,  \nNo shadows hide behind the numbers' gleam,  \nTransparency's the only dream.  \nTruth is the standard, clear and true—  \nThe foundation of a professional view.  \n\n*(Five lines)*",
+          "completion_tokens": 61,
+          "chars": 248,
+          "words": 38,
+          "lines": 8,
+          "decode_tok_s": 11.811456088746557,
+          "wall_s": 5.35
+        }
+      },
+      "command": "python EXPERIMENTS/EXP-026-model-compare/run_compare.py --port 18100 --n 50 --n-predict 256"
+    }
+  },
+  "condition": {
+    "quant": "Q4_K_M",
+    "threads": 4,
+    "ctx": 4096,
+    "kv": "q8_0",
+    "reasoning": "off",
+    "temperature_quality": 0.0,
+    "temperature_generation": 0.1,
+    "top_k": 50,
+    "repeat_penalty": 1.1,
+    "tools": "off",
+    "verify": "off",
+    "k": 1,
+    "n": 50,
+    "n_predict": 256,
+    "seed": 1000001
+  }
+}
