@@ -7,6 +7,7 @@ Every module here is CPU-only, deterministic and testable without a GPU or a mod
 - ``npv``          Number Provenance Verifier: every number in an answer must have a source
 - ``units``        dimensional analysis, unit conversion and formula checking (physics verifier)
 - ``physics_tasks`` sealed-seed physics problem generator with unit-checked answers
+- ``hallu``      HALLU-TRAP generator: answerable controls and unanswerable traps (abstention + NPV)
 - ``ledger``       double-entry accounting engine with invariants (OMEGA-LEDGER)
 - ``ledger_tasks`` sealed-seed accounting/audit problem generator (EN/AR)
 - ``rewards``      pre-registered GRPO reward functions (exec, NPV, abstention, format, length)

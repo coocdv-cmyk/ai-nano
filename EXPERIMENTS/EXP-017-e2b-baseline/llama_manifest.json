@@ -1,0 +1,27 @@
+{
+  "artifact": "llama.cpp official Windows binaries",
+  "release_tag": "b12939",
+  "version_string": "1.1.0-dev (build 12939, commit 0df40737c), Clang 22.1.8 for Windows x86_64",
+  "downloaded_on": "2026-12-03",
+  "downloaded_by": "machine B",
+  "archives": [
+    {
+      "file": "llama-cpu.zip",
+      "source_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12939/llama-b12939-bin-win-cpu-x64.zip",
+      "bytes": 25586205,
+      "sha256": "68A6B1FA1C3ED2EE6E0944FB2B377B6F751C6F6942D45D12BA186773332978BE",
+      "local_dir": "artifacts/llama.cpp/cpu",
+      "note": "AVX2 is auto-dispatched in the modern cpu build; contains llama-server.exe, llama-cli.exe, llama-bench.exe, llama-imatrix.exe, llama-quantize.exe"
+    },
+    {
+      "file": "llama-vulkan.zip",
+      "source_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12939/llama-b12939-bin-win-vulkan-x64.zip",
+      "bytes": 38115951,
+      "sha256": "C12B1DEB323C3EC7158D6C16184FCD701B7DA2EC5AD1C7D929C50931D3C14EDF",
+      "local_dir": "artifacts/llama.cpp/vulkan",
+      "note": "Vulkan backend on Intel HD 630; must be compared against CPU, never assumed faster"
+    }
+  ],
+  "license": "MIT (llama.cpp)",
+  "not_committed": "binaries and archives live under artifacts/ and are git-ignored; only this manifest is tracked"
+}

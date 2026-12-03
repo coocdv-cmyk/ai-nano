@@ -46,7 +46,7 @@ Last updated: 2026-12-03 (machine A).
 | O2-1b | LEDGER v0.2 families: inventory FIFO/LIFO/weighted average, accruals & prepayments, payroll, multi-period closing, transposition-error detection, ratio analysis, cash-flow statement | todo | each family needs an invariant, not only an answer |
 | O2-2 | OMEGA-PHYS generator with unit-checked answers | done v0.1 | `omega_g/physics_tasks.py`, 8 families EN/AR; `tests/omega_g/test_og_units_physics.py` |
 | O2-2b | PHYS v0.2: projectile motion, energy conservation, series/parallel circuits, heat `Q=m·c·ΔT`, ideal gas `pV=nRT`, waves `v=fλ`, momentum/collisions, multi-step problems | todo | keep every formula passing `units.check_formula` |
-| O2-3 | HALLU-TRAP generator (missing files, fake APIs, under-determined questions) | todo | label each item answerable/unanswerable; scored by `rewards` + `npv` |
+| O2-3 | HALLU-TRAP generator (missing files, fake APIs, under-determined questions) | done v0.1 (machine B) | `omega_g/hallu.py`: 6 families, 1/6 answerable control, EN/AR, deterministic; `verify_answer` = abstention + NPV; `python -m omega_g gen-hallu`; `tests/omega_g/test_og_hallu.py` (6 tests) → `tests/omega_g` 109 passed |
 | O2-4 | N0-v2-code via Mutation Forge on libraries excluded from training | todo | engine done: `omega_g/mutation.py` |
 | O2-5 | AGENT-TRAJ harness (multi-turn tool episodes, step budget) | todo | reuse `omega_nano` tools + `run_pytest` |
 | O2-6 | AR-CODE paired EN/AR coding tasks | todo | |

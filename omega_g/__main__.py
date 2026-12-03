@@ -4,6 +4,7 @@ Commands:
   doctor                       machine readiness report (JSON)
   gen-ledger  --n --seed --out OMEGA-LEDGER tasks as JSONL
   gen-physics --n --seed --out OMEGA-PHYS tasks as JSONL
+  gen-hallu   --n --seed --out HALLU-TRAP tasks as JSONL
   npv --answer TEXT --source TEXT [--source TEXT ...]
   stats --k --n                exact interval for k successes out of n
   leakcheck --sealed DIR --file JSONL   leak hits of a JSONL file against a sealed suite
@@ -32,7 +33,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m omega_g", description="EXP-O forge tools")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("doctor")
-    for name in ("gen-ledger", "gen-physics"):
+    for name in ("gen-ledger", "gen-physics", "gen-hallu"):
         p = sub.add_parser(name)
         p.add_argument("--n", type=int, default=16)
         p.add_argument("--seed", type=int, default=0)
@@ -65,6 +66,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.cmd == "gen-physics":
         from .physics_tasks import generate
+        _write_jsonl([t.to_dict() for t in generate(args.n, args.seed)], args.out)
+        return 0
+    if args.cmd == "gen-hallu":
+        from .hallu import generate
         _write_jsonl([t.to_dict() for t in generate(args.n, args.seed)], args.out)
         return 0
     if args.cmd == "npv":
