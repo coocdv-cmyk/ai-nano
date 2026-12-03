@@ -48,6 +48,10 @@ desktop.ini
 logs/
 *.log
 
+# Lean dependency/build cache for the RIEMANN-2026 dossier (local only, ~7 GB, contains a nested .git).
+# Never let `git add -A` turn this into a broken submodule or add 140k build files.
+RESEARCH/RIEMANN-2026/.lake/
+
 # NOTE: research assets are deliberately NOT ignored:
 # constructive/exp_{h,i,j}/**, results/latest.json, experiment snapshots,
 # historical manifests/SHA-256 records, reports, tests and benchmarks.
