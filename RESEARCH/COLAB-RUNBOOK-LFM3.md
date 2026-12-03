@@ -41,7 +41,7 @@ python -m omega_g leakcheck \
 
 ارفع `artifacts/forge/lfm3-omega-g/o3-v1/*` إلى `HF_DATA_REPO` private. `accepted_without_execution=0`, `leak_check=clean`, `source_license` allowlist. **sealed benchmarks لا تدخل التدريب.** `artifacts/` مش committed.
 
-**ملاحظة:** `n=2000` اتنفّذ فعليًا. **≥20,000 هدف O3.** لا يوجد bulk internet download بلا license check.
+**ملاحظة:** `n=2000` اتنفّذ فعليًا، و`n=20000` اتنفّذ فعليًا في `o3-v1-20k` (leak 0, accepted_without_execution=0, sha256 `0b5aff77…92ecda`). **الباقي المطلوب قبل تدريب قوي: 50/50 public clean + 30% عربي حقيقي + داتا تدقيق مجهّلة، مش synthetic فقط.** لا يوجد bulk internet download بلا license check.
 
 ## 3. خطوات Colab بالضبط
 

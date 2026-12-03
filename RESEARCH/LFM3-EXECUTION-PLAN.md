@@ -119,6 +119,7 @@ Table includes stock LFM3 tools off/on, OMEGA-G tools/verify/k, larger reference
 - LFM3 downloaded; Gemma artifacts removed; OCRia pulled.
 - `omega_g.documents`, `ocr` extra, licenses, runbooks, active plan.
 - forge 2000 verified synthetic: 2000 accepted, leak0, accepted_without_execution=0, sha256 `ffd3254c…a8bd451a`.
+- forge 20000 verified synthetic (o3-v1-20k): 20000 accepted, leak0, accepted_without_execution=0, sha256 `0b5aff77…92ecda`. **Synthetic only; not yet 50/50 public clean.**
 - LFM3 n=50 pilot recorded; **n=150 same-harness re-run started**.
 - `python -m pytest -q` → **309 passed, 1 skipped** before this step.
 - **No OMEGA-G checkpoint yet. No Kaggle training run yet. No claim of superiority.**

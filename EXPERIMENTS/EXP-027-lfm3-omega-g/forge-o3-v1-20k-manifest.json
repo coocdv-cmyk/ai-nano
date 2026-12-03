@@ -1,0 +1,37 @@
+{
+  "accepted_without_execution": 0,
+  "family_counts": {
+    "abstention": 6666,
+    "ledger": 6667,
+    "physics": 6667
+  },
+  "generator": "forge@0.1.0",
+  "lang_counts": {
+    "ar": 9999,
+    "en": 10001
+  },
+  "schema": "omega_g.TrainingExample@1",
+  "seed": 42,
+  "shard": {
+    "bytes": 21581042,
+    "examples": 20000,
+    "file": "forge-42.jsonl",
+    "sha256": "0b5aff77a45890513e8566178ad1549a9399d9a4a9064b27da987918ef92ecda"
+  },
+  "shards": [
+    {
+      "bytes": 21581042,
+      "examples": 20000,
+      "file": "forge-42.jsonl",
+      "sha256": "0b5aff77a45890513e8566178ad1549a9399d9a4a9064b27da987918ef92ecda"
+    }
+  ],
+  "stats": {
+    "accepted": 20000,
+    "generated": 20000,
+    "invalid_schema": 0,
+    "leak_rejected": 0
+  },
+  "teacher": "synthetic",
+  "total_examples": 20000
+}
