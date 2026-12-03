@@ -83,11 +83,11 @@ class ToolRegistry:
     def call(self, c: ToolCall) -> tuple[str, bool]:
         if c.tool == "ledger":
             v = self.ledger.get(c.question)
-            return (v, v is not None)
+            return (v or "", v is not None)
         if c.tool == "physics":
             v = self.physics.get(c.question)
-            return (v, v is not None)
-        return (c.answer, bool(c.answer))
+            return (v or "", v is not None)
+        return (c.answer or "", bool(c.answer))
 
 
 def run_task(base_url: str, task, family: str, registry: ToolRegistry, verify: bool,
@@ -95,7 +95,7 @@ def run_task(base_url: str, task, family: str, registry: ToolRegistry, verify: b
     c = parse_call(chat_tool(base_url, task.question, n_predict))
     tool_call_ok = c is not None and c.tool == family
     tool_out, tool_ok = registry.call(c) if c else ("", False)
-    answer = tool_out
+    answer = tool_out or ""
     correction_used = False
     npv = npv_check(answer, [task.question, tool_out]) if verify else {"ok": True, "unsupported": []}
     if verify and not npv["ok"]:
@@ -105,7 +105,7 @@ def run_task(base_url: str, task, family: str, registry: ToolRegistry, verify: b
         correction_used = True
         tool_call_ok = c2 is not None and c2.tool == family
         tool_out, tool_ok = registry.call(c2) if c2 else ("", False)
-        answer = tool_out
+        answer = tool_out or ""
         npv = npv_check(answer, [task.question, tool_out])
     if family == "ledger":
         correct = bool(ledger_tasks.verify_answer(task, answer))
