@@ -9,10 +9,14 @@ OMEGA-NANO is a CPU-first research project with a strict honesty rule: **no capa
 measured on a named machine, at a stated quality floor, with a reproducible command** (`PROJECT-STATE.md` §10).
 Programmes EXP-H…EXP-N built a tested agent control plane (`omega_nano/`), execution-checked verifiers, an AST repair
 engine, a sealed benchmark (EXP-009) and a frozen research module (`constructive/`). The **current programme is
-EXP-O**: build **OMEGA-G** — Google's **Gemma 4 E2B** (2.3B effective params, Apache-2.0) retrained *inside its
-weights* with OMEGA's verifiers as the data filter and the RL reward, then compressed and served on a CPU laptop with
-8 GB RAM. Target: far fewer errors than stock E2B on checkable work (code with tests, math, physics, accounting,
-auditing), never guessing a number, honest abstention, fast task completion. Zero cost: laptop + free Kaggle/Colab.
+EXP-O**: build **OMEGA-G** — Liquid AI **LFM3-1.7B** (1.73B params; LFM Open License v1.0, **not** Apache-2.0;
+commercial use needs annual revenue < USD 10M) retrained *inside its weights* with OMEGA's verifiers as the data
+filter and the RL reward, then compressed and served on a CPU laptop with 8 GB RAM. **OCRia-nano-1** (8.1M-param
+LiteParse document pipeline; modified OpenRAIL-M; **not** weight-merged) handles OCR/layout → structured text +
+bounding boxes + provenance before the model. Target: far fewer errors than stock LFM3 on checkable work (code with
+tests, math, physics, accounting, auditing), never guessing a number, honest abstention, fast task completion. Zero
+cost first; license review before production. Full plan v1.1 remains `RESEARCH/OMEGA-G-MASTER-INSTRUCTIONS.md`; active
+base-model change recorded in `RESEARCH/LFM3-OMEGA-G-PLAN.md`.
 
 ## 2. Read order
 
@@ -39,7 +43,7 @@ auditing), never guessing a number, honest abstention, fast task completion. Zer
 7. No novelty claims ("first", "nobody did this") without a written literature check in `RESEARCH/`.
 8. No "stronger/smarter than <model>" without the full comparison table of EXP-O-PLAN §6.3.
 9. Downloads of models/binaries, pushes, PRs and publishing need the owner's explicit approval.
-10. Never commit secrets, tokens, model weights or GGUF files (`*.gguf`, `*.safetensors` are git-ignored).
+10. Never commit secrets, tokens, model weights or GGUF files (`*.gguf`, `*.safetensors`, `*.onnx` are git-ignored).
 11. Client audit data never leaves the machine: every outgoing search goes through `omega_g.research.privacy`, and
     no client data is committed (anonymised samples only, with the owner's approval).
 12. A `to_verify` jurisdiction fact is never stated as settled; research it live and record source + date.

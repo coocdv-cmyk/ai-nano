@@ -1,5 +1,10 @@
 # Project State — resume here
 
+> **2026-12-03 v2.0 — base-model change.** Active OMEGA-G base is **`LiquidAI/LFM3-1.7B`** (Q4_K_M, LFM1.0;
+> commercial <USD 10M/yr; **not Apache-2.0**). **OCRia-nano-1** + LiteParse is the document front-end
+> (8.1M, modified OpenRAIL-M, **not weight-merged**; license review before production). **Gemma 4 E2B artifacts
+> removed**; historical EXP-017/EXP-026 results preserved. Active plan `RESEARCH/LFM3-OMEGA-G-PLAN.md`.
+>
 > **2026-12-03 — EXP-O started.** `research/exp-n` is fully merged into `master` (PR #5, `4dfff01`). The current
 > programme is **EXP-O / OMEGA-G**: retrain Gemma 4 E2B with OMEGA's verifiers as data filter and RL reward, then
 > compress and serve it on an 8 GB CPU laptop at zero cost. Plan: `RESEARCH/EXP-O-PLAN.md`; task board:

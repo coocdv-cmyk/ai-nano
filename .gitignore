@@ -59,4 +59,5 @@ RESEARCH/RIEMANN-2026/.lake/
 # --- EXP-O: model weights and large local outputs (manifests only are committed) ---
 *.gguf
 *.safetensors
+*.onnx
 /artifacts/

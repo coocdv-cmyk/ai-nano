@@ -22,6 +22,7 @@ Every module here is CPU-only, deterministic and testable without a GPU or a mod
 - ``report``     skeleton reports: outline -> per-claim grounding gate -> assembly
 - ``research_qa_bench`` A2-2 triangulation verdict mini benchmark (confirmed/conflict/insufficient)
 - ``runtime``       fast tool layer: GBNF JSON tool calls -> LEDGER/PHYS/NPV engines, optional correction
+- ``documents``    OCRia-nano-1 + LiteParse document ingestion (optional `ocr` extra); blocks + bounding boxes
 
 See ``RESEARCH/EXP-O-PLAN.md`` for the programme and ``RESEARCH/EXP-O-BACKLOG.md`` for task status.
 """
