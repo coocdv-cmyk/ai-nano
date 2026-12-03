@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 
 from ..numbers import normalize_digits
+
+_INVISIBLE = re.compile("[­​-‏‪-‮⁠-⁤⁦-⁩﻿]")
 
 _AR_LETTERS = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ة": "ه", "ى": "ي", "ؤ": "و", "ئ": "ي"})
 _TASHKEEL = re.compile("[ً-ْٰـ]")
@@ -23,6 +26,10 @@ don't didn't won't لا ليس ليست غير لم لن بدون باستثنا
 
 
 def normalize(text: str) -> str:
+    # NFKC folds full-width and presentation forms; invisible/bidi controls are removed so they cannot split a word
+    # for one component while another reads it whole.
+    text = unicodedata.normalize("NFKC", text)
+    text = _INVISIBLE.sub("", text)
     text = normalize_digits(text).lower()
     text = _TASHKEEL.sub("", text)
     return text.translate(_AR_LETTERS)

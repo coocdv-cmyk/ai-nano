@@ -5,14 +5,14 @@
 > compress and serve it on an 8 GB CPU laptop at zero cost. Plan: `RESEARCH/EXP-O-PLAN.md`; task board:
 > `RESEARCH/EXP-O-BACKLOG.md`; agent entry point: `AGENTS.md`. **No Gemma number has been measured yet.** What exists
 > is the CPU-side forge `omega_g/` (NPV, units/physics, ledger, rewards, leak check, schema, mutation forge, merging,
-> doctor, llama.cpp bench client) with 91 passing tests on machine A (incl. adversarial grader tests). See §0 below.
+> doctor, llama.cpp bench client) with 103 passing tests on machine A (incl. adversarial grader tests). See §0 below.
 >
 > ## 0. EXP-O status (2026-12-03, machine A = i7-7820HQ, Windows, Microsoft Store Python 3.10.11)
 >
 > | Item | State | Evidence |
 > |---|---|---|
-> | `omega_g/` forge modules | **built, unit-tested** (no model involved) | `python -m pytest tests/omega_g -q` → 91 passed |
-> | Bare `python -m pytest -q` | now runs the **active suite only** (`pyproject.toml` `testpaths`) | 278 collected; 272 passed, 5 failed, 1 skipped on machine A |
+> | `omega_g/` forge modules | **built, unit-tested** (no model involved) | `python -m pytest tests/omega_g -q` → 103 passed |
+> | Bare `python -m pytest -q` | now runs the **active suite only** (`pyproject.toml` `testpaths`) | 290 collected; 284 passed, 5 failed, 1 skipped on machine A |
 > | The 5 failures | **environment**, not code: verifier subprocess cannot import pytest (P1, 4 tests) and git-ignored N2 checkpoint (P2, 1 test) | `python -m omega_g doctor`; `RESEARCH/EXP-O-PLAN.md` §3.2 |
 > | GitHub CI | red on `ubuntu-latest / 3.10` on **every run since 2026-11-18**; cause unknown (logs need sign-in) | backlog O0-7 |
 > | Gemma 4 E2B baseline | **not measured** — needs llama.cpp + GGUF download (owner approval) | backlog O1-1…O1-6 |

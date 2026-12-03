@@ -13,6 +13,7 @@ Providers:
 from __future__ import annotations
 
 import json
+import secrets
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
@@ -82,13 +83,24 @@ class ResearchBundle:
     sent_queries: list[str] = field(default_factory=list)
     fetch_errors: list[tuple[str, str]] = field(default_factory=list)
 
-    def sources_block(self) -> str:
-        """Numbered evidence for the model's context, clearly marked as untrusted quoted data."""
+    def sources_block(self, nonce: str | None = None) -> str:
+        """Numbered evidence for the model's context, clearly marked as untrusted quoted data.
+
+        Page-controlled text (passage, title, URL) can never close the wrapper early: angle brackets are neutralised
+        and the wrapper tags carry a per-call random nonce that the page cannot know.
+        """
+        nonce = nonce or secrets.token_hex(8)
         lines = []
         for ev in self.evidence.values():
             flag = f" [WARNING: page contains instruction-like text {ev.injection}]" if ev.injection else ""
-            lines.append(f"{ev.cite()}{flag}\n<untrusted_source_text>\n{ev.passage}\n</untrusted_source_text>")
+            lines.append(f"{_neutralise(ev.cite())}{_neutralise(flag)}\n"
+                         f"<untrusted_source_text nonce=\"{nonce}\">\n{_neutralise(ev.passage)}\n"
+                         f"</untrusted_source_text nonce=\"{nonce}\">")
         return "\n\n".join(lines)
+
+
+def _neutralise(text: str) -> str:
+    return text.replace("<", "‹").replace(">", "›")
 
 
 class ResearchPipeline:
