@@ -9,6 +9,7 @@ Commands:
   stats --k --n                exact interval for k successes out of n
   leakcheck --sealed DIR --file JSONL   leak hits of a JSONL file against a sealed suite
   bench-llamacpp --url URL [--n-predict N] [--prompts FILE]
+  forge --n N --seed S --out DIR [--sealed DIR]   verified training shards + SHA-256 manifest
 """
 
 from __future__ import annotations
@@ -51,6 +52,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--url", default="http://127.0.0.1:8080")
     p.add_argument("--n-predict", type=int, default=128)
     p.add_argument("--prompts")
+    p = sub.add_parser("forge")
+    p.add_argument("--n", type=int, default=18)
+    p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--out", required=True)
+    p.add_argument("--sealed")
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")  # Arabic task text on a cp1252 Windows console
@@ -96,6 +102,10 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps({"line": i + 1, "ngram_hits": rep.ngram_hits, "examples": rep.examples}))
         print(json.dumps({"sealed_files": idx.files, "dirty_rows": dirty}))
         return 0 if dirty == 0 else 1
+    if args.cmd == "forge":
+        from .forge import write
+        print(json.dumps(write(args.n, args.seed, args.out, args.sealed), indent=2, ensure_ascii=False))
+        return 0
     if args.cmd == "bench-llamacpp":
         from .bench_llamacpp import bench
         prompts = (Path(args.prompts).read_text(encoding="utf-8").split("\n---\n") if args.prompts

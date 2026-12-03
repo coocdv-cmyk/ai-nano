@@ -57,7 +57,7 @@ Last updated: 2026-12-03 (machine A).
 | ID | Task | Status | Evidence / notes |
 |---|---|---|---|
 | O3-1 | Verifier components: NPV, units, ledger invariants, rewards, leak check, schema, mutation | done v0.1 | `omega_g/*`, 103 tests in `tests/omega_g` (all forge, research and audit modules) (incl. `test_og_adversarial.py`: graders survive hostile model output) |
-| O3-2 | Forge orchestrator: generators → teacher samples → verifiers → schema → leak check → shards + manifest | todo | CPU-testable with a fake teacher; real teacher on Kaggle |
+| O3-2 | Forge orchestrator: generators → teacher samples → verifiers → schema → leak check → shards + manifest | done v0.1 (machine B) | `omega_g/forge.py` + CLI `python -m omega_g forge`: ledger/physics/hallu generators → verifier log SHA-256 → `TrainingExample` → N0-v1 leak check → JSONL + manifest; 3 tests in `tests/omega_g/test_og_forge.py` (99 in `tests/omega_g`). Synthetic teacher only; real Kaggle teacher still todo |
 | O3-3 | Kaggle teacher notebook (llama.cpp CUDA, Gemma 4 26B-A4B Q4, k samples/problem) | todo | measure throughput; never assume it |
 | O3-4 | Trajectory format: chat template with tool calls + thinking block for Gemma 4 | todo | verify the official Gemma 4 chat/tool template before writing data |
 | O3-5 | Clean-code corpus for the Mutation Forge (allow-listed licences, SHA-256 manifest) | todo | |

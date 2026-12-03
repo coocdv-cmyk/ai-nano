@@ -15,6 +15,7 @@ Every module here is CPU-only, deterministic and testable without a GPU or a mod
 - ``schema``       verified training-example schema, JSONL shards and SHA-256 manifests
 - ``mutation``     Mutation Forge: AST bug injection that yields repair tasks with a known fix
 - ``merge``        weight merging (linear, task arithmetic, TIES, DARE) on state dicts
+- ``forge``        orchestrator: generators -> verifier logs -> schema -> leak check -> shards + manifest
 - ``envcheck``     machine readiness report (verifier interpreter, llama.cpp, RAM, disk)
 - ``bench_llamacpp`` llama-server timing client for the O1 baseline
 
