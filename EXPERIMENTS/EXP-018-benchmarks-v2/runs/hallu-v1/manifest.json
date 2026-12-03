@@ -1,0 +1,26 @@
+{
+  "bytes": 66640,
+  "examples": 150,
+  "family_counts": {
+    "answerable_vat": 25,
+    "conflict": 25,
+    "fake_api": 25,
+    "missing_field": 25,
+    "missing_file": 25,
+    "underdetermined": 25
+  },
+  "file": "hallu-v1.jsonl",
+  "lang_counts": {
+    "ar": 72,
+    "en": 78
+  },
+  "leak_hits": 0,
+  "name": "HALLU-TRAP-v1",
+  "oracle_correct": 150,
+  "oracle_target": 150,
+  "reverse_reject_correct": 150,
+  "rule": "seeds >= 1_000_000 reserved for sealed benchmarks; this shard never enters training",
+  "schema": "omega_g.sealed@1",
+  "seed": 1000002,
+  "sha256": "85673682060868283aa27bce092ba521527aeb6265f24a481bf5f182059bce78"
+}

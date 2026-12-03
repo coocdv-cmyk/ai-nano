@@ -3,3 +3,4 @@
 # autocrlf would silently change their bytes on checkout and break reproducibility.
 *.bin -text
 *.pt -text
+EXPERIMENTS/EXP-018-benchmarks-v2/**/*.jsonl -text

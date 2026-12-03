@@ -1,0 +1,31 @@
+{
+  "experiment": "EXP-018 / O2 first sealed shard",
+  "manifest": {
+    "schema": "omega_g.sealed@1",
+    "name": "HALLU-TRAP-v1",
+    "seed": 1000002,
+    "examples": 150,
+    "sha256": "85673682060868283aa27bce092ba521527aeb6265f24a481bf5f182059bce78",
+    "bytes": 66640,
+    "file": "hallu-v1.jsonl",
+    "family_counts": {
+      "answerable_vat": 25,
+      "conflict": 25,
+      "fake_api": 25,
+      "missing_field": 25,
+      "missing_file": 25,
+      "underdetermined": 25
+    },
+    "lang_counts": {
+      "en": 78,
+      "ar": 72
+    },
+    "oracle_correct": 150,
+    "oracle_target": 150,
+    "reverse_reject_correct": 150,
+    "leak_hits": 0,
+    "rule": "seeds >= 1_000_000 reserved for sealed benchmarks; this shard never enters training"
+  },
+  "gate": true,
+  "command": "python EXPERIMENTS/EXP-018-benchmarks-v2/seal_hallu.py"
+}

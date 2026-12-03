@@ -11,6 +11,7 @@ Commands:
   bench-llamacpp --url URL [--n-predict N] [--prompts FILE]
   forge --n N --seed S --out DIR [--sealed DIR]   verified training shards + SHA-256 manifest
   tier-s --url URL [--n N] [--seed S] [--n-predict N] [--out FILE]   stock-model Tier S baseline
+  research-qa --n N [--seed S] [--out FILE]   A2-2 triangulation verdict mini benchmark
 """
 
 from __future__ import annotations
@@ -58,6 +59,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--out", required=True)
     p.add_argument("--sealed")
+    p = sub.add_parser("research-qa")
+    p.add_argument("--n", type=int, default=30)
+    p.add_argument("--seed", type=int, default=1_000_003)
+    p.add_argument("--out")
     p = sub.add_parser("tier-s")
     p.add_argument("--url", default="http://127.0.0.1:18080")
     p.add_argument("--n", type=int, default=12)
@@ -109,6 +114,18 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps({"line": i + 1, "ngram_hits": rep.ngram_hits, "examples": rep.examples}))
         print(json.dumps({"sealed_files": idx.files, "dirty_rows": dirty}))
         return 0 if dirty == 0 else 1
+    if args.cmd == "research-qa":
+        from .research_qa_bench import generate, verify
+        items = generate(args.n, args.seed)
+        rows = [verify(i) for i in items]
+        payload = {"n": len(rows), "ok": sum(r["ok"] for r in rows),
+                   "items": [i.to_dict() for i in items], "checks": rows}
+        text = json.dumps(payload, indent=2, ensure_ascii=False)
+        if args.out:
+            Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.out).write_text(text + "\n", encoding="utf-8")
+        print(text)
+        return 0 if all(r["ok"] for r in rows) else 1
     if args.cmd == "tier-s":
         from .bench_tier_s import run
         rep = run(args.url, args.n, args.seed, args.n_predict)

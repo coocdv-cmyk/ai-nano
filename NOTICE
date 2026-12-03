@@ -1,0 +1,15 @@
+OMEGA-NANO / OMEGA-G
+Copyright 2026 OMEGA-NANO authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This project incorporates and fine-tunes Gemma 4 E2B-it models
+(https://huggingface.co/google/gemma-4-E2B-it), Copyright 2026 Google DeepMind,
+licensed under the Apache License, Version 2.0. GGUF conversions used in this
+repository come from unsloth/gemma-4-E2B-it-GGUF and are likewise Apache-2.0.
+
+llama.cpp is used as the CPU inference runtime under its MIT license.
+
+Generated research artifacts, sealed benchmark manifests and result files are
+described in RESEARCH/ and EXPERIMENTS/. Trained weights and GGUF files are not
+committed to this repository (see .gitignore).
