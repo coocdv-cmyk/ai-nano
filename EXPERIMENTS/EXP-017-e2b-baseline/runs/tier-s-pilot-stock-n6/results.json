@@ -1,0 +1,178 @@
+{
+  "condition": {
+    "tools": "off",
+    "verify_loop": "off",
+    "k": 1,
+    "temperature": 0.0,
+    "n_predict": 48,
+    "seed": 1,
+    "endpoint": "/v1/chat/completions",
+    "system": "You are a precise calculator. Reply with ONLY the final numeric answer. No explanation, no units unless asked."
+  },
+  "families": {
+    "ledger": {
+      "family": "ledger",
+      "n": 6,
+      "correct": 0,
+      "interval": {
+        "k": 0,
+        "n": 6,
+        "rate": 0.0,
+        "ci_method": "clopper-pearson",
+        "alpha": 0.05,
+        "ci_low": 0.0,
+        "ci_high": 0.459258
+      },
+      "rows": [
+        {
+          "id": "ledger-v1-1-00000",
+          "family": "ledger",
+          "lang": "en",
+          "question": "An invoice has a net amount of 21039.38 SAR before tax. The tax rate is 5%. What is the gross amount including tax, rounded to 2 decimals?",
+          "expected": "22091.35",
+          "raw": "",
+          "value": "None",
+          "correct": false,
+          "wall_ms": 6122.25
+        },
+        {
+          "id": "ledger-v1-1-00001",
+          "family": "ledger",
+          "lang": "en",
+          "question": "A receipt shows 45864.77 USD including 14% tax. What is the net amount before tax, rounded to 2 decimals?",
+          "expected": "40232.25",
+          "raw": "",
+          "value": "None",
+          "correct": false,
+          "wall_ms": 5927.92
+        },
+        {
+          "id": "ledger-v1-1-00002",
+          "family": "ledger",
+          "lang": "en",
+          "question": "Equipment costs 23542.19 SAR, has a salvage value of 4708.44 SAR and a useful life of 9 years. Using straight-line depreciation, what is its book value at the end of year 9?",
+          "expected": "4708.44",
+          "raw": "",
+          "value": "None",
+          "correct": false,
+          "wall_ms": 5930.84
+        },
+        {
+          "id": "ledger-v1-1-00003",
+          "family": "ledger",
+          "lang": "en",
+          "question": "An asset costs 155408.33 EGP with salvage value 15540.83 EGP over 5 years. Using the declining-balance method at 25% per year (final year depreciates to salvage), what is the depreciation charge in year 1?",
+          "expected": "38852.08",
+          "raw": "",
+          "value": "None",
+          "correct": false,
+          "wall_ms": 5910.71
+        },
+        {
+          "id": "ledger-v1-1-00004",
+          "family": "ledger",
+          "lang": "en",
+          "question": "A new business records these transactions: The owner invested 94738.37 USD in cash. The owner invested 70625.73 USD in cash. Rent of 10537.84 USD was paid in cash. Rent of 2367.93 USD was paid in cash. Inventory was bought on credit for 2654.98 USD. What is the total of the debit column of the trial balance?",
+          "expected": "168019.08",
+          "raw": "",
+          "value": "None",
+          "correct": false,
+          "wall_ms": 6167.65
+        },
+        {
+          "id": "ledger-v1-1-00005",
+          "family": "ledger",
+          "lang": "en",
+          "question": "Audit these journal entries (USD): J1: Dr 5218.62 / Cr 5218.62; J2: Dr 1055.98 / Cr 1055.98; J3: Dr 1130.28 / Cr 1130.28; J4: Dr 6966.20 / Cr 7056.20. Which entry is unbalanced? Answer with its id.",
+          "expected": "J4",
+          "raw": "",
+          "value": "None",
+          "correct": false,
+          "wall_ms": 6108.81
+        }
+      ]
+    },
+    "physics": {
+      "family": "physics",
+      "n": 6,
+      "correct": 0,
+      "interval": {
+        "k": 0,
+        "n": 6,
+        "rate": 0.0,
+        "ci_method": "clopper-pearson",
+        "alpha": 0.05,
+        "ci_low": 0.0,
+        "ci_high": 0.459258
+      },
+      "rows": [
+        {
+          "id": "phys-v1-1-00000",
+          "family": "physics",
+          "lang": "en",
+          "question": "A car moving at 91 km/h accelerates uniformly at 4 m/s^2 for 10 s. What is its final speed in m/s?",
+          "expected": "65.27777777777777 m/s",
+          "raw": "",
+          "value": "None",
+          "correct": false,
+          "wall_ms": 5927.71
+        },
+        {
+          "id": "phys-v1-1-00001",
+          "family": "physics",
+          "lang": "en",
+          "question": "A body starts at 12 m/s and accelerates at 1 m/s^2 for 3 s. How far does it travel, in m?",
+          "expected": "40.5 m",
+          "raw": "",
+          "value": "None",
+          "correct": false,
+          "wall_ms": 5853.28
+        },
+        {
+          "id": "phys-v1-1-00002",
+          "family": "physics",
+          "lang": "en",
+          "question": "What net force in N accelerates a 3622 g mass at 8 m/s^2?",
+          "expected": "28.976 N",
+          "raw": "",
+          "value": "None",
+          "correct": false,
+          "wall_ms": 5975.43
+        },
+        {
+          "id": "phys-v1-1-00003",
+          "family": "physics",
+          "lang": "en",
+          "question": "What is the kinetic energy in kJ of a 972 kg object moving at 70 km/h?",
+          "expected": "183.74999999999997 kJ",
+          "raw": "",
+          "value": "None",
+          "correct": false,
+          "wall_ms": 6000.44
+        },
+        {
+          "id": "phys-v1-1-00004",
+          "family": "physics",
+          "lang": "en",
+          "question": "A motor does 538 kJ of work in 24 min. What is its average power in W?",
+          "expected": "373.6111111111111 W",
+          "raw": "",
+          "value": "None",
+          "correct": false,
+          "wall_ms": 5792.65
+        },
+        {
+          "id": "phys-v1-1-00005",
+          "family": "physics",
+          "lang": "en",
+          "question": "A current of 211 mA flows through a 69 ohm resistor. What is the voltage across it in V?",
+          "expected": "14.559 V",
+          "raw": "",
+          "value": "None",
+          "correct": false,
+          "wall_ms": 5981.27
+        }
+      ]
+    }
+  }
+}
