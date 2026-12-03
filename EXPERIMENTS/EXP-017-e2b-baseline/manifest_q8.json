@@ -1,0 +1,12 @@
+{
+  "artifact": "gemma-4-E2B-it-Q8_0.gguf",
+  "source_repo": "unsloth/gemma-4-E2B-it-GGUF",
+  "base_model": "google/gemma-4-E2B-it",
+  "license": "apache-2.0",
+  "local_path": "artifacts/models/gemma-4-E2B-it-Q8_0.gguf",
+  "size_bytes": 5048352864,
+  "sha256": "605d3c2647d7c58c1e4b5375ccb5702acf94c2611b4c8d4877812f8fdd32d053",
+  "downloaded_on": "2026-12-03",
+  "downloaded_by": "machine B",
+  "role": "Q8_0 reference for TVQ loss comparisons (O7), not a deployment target"
+}
