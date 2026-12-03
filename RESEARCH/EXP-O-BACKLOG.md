@@ -54,7 +54,7 @@ Last updated: 2026-12-03 (machine A).
 
 | ID | Task | Status | Evidence / notes |
 |---|---|---|---|
-| O3-1 | Verifier components: NPV, units, ledger invariants, rewards, leak check, schema, mutation | done v0.1 | `omega_g/*`, 53 tests in `tests/omega_g` (incl. `test_og_adversarial.py`: graders survive hostile model output) |
+| O3-1 | Verifier components: NPV, units, ledger invariants, rewards, leak check, schema, mutation | done v0.1 | `omega_g/*`, 91 tests in `tests/omega_g` (all forge, research and audit modules) (incl. `test_og_adversarial.py`: graders survive hostile model output) |
 | O3-2 | Forge orchestrator: generators → teacher samples → verifiers → schema → leak check → shards + manifest | todo | CPU-testable with a fake teacher; real teacher on Kaggle |
 | O3-3 | Kaggle teacher notebook (llama.cpp CUDA, Gemma 4 26B-A4B Q4, k samples/problem) | todo | measure throughput; never assume it |
 | O3-4 | Trajectory format: chat template with tool calls + thinking block for Gemma 4 | todo | verify the official Gemma 4 chat/tool template before writing data |
@@ -69,6 +69,26 @@ Last updated: 2026-12-03 (machine A).
 | O5-2 | **Random-reward control run** (same budget, shuffled rewards) | todo | proves gains come from the verifier signal (EXP-O-PLAN §5-I16) |
 | O5-3 | DPO on verified pairs (correct vs failed attempt on the same task) | todo | EXP-O-PLAN §5-I17 |
 | O6-1 | Wake-Sleep rounds with forgetting guard | todo | |
+
+## A — OMEGA-AUDIT track (`RESEARCH/EXP-O-AUDIT-PLAN.md`; rollout UAE → KSA → Egypt)
+
+| ID | Task | Status | Evidence / notes |
+|---|---|---|---|
+| A0-1 | Grounded Research Engine: privacy gate, source tiers, SSRF-safe fetch, injection flags, evidence support, cross-source consensus, grounding gate, pipeline | done v0.1 | `omega_g/research/*`; `tests/omega_g/test_og_research.py` |
+| A0-2 | Audit engines: account classification (EN/AR, memory, abstention), TB → statements with invariants, ratios/variances/materiality, Benford + journal-entry tests | done v0.1 | `omega_g/audit/*`; `tests/omega_g/test_og_audit.py` |
+| A0-3 | Jurisdiction packs AE/SA/EG with per-fact status and sources | done v0.1 | `omega_g/jurisdictions.py`; UAE VAT rate deliberately `to_verify` |
+| A1-1 | Tool contracts for the audit program's own engines (JSON in/out, errors, permissions) | todo | needs the engine list from the owner; design the adapter interface meanwhile |
+| A2-1 | Synthetic trial-balance generator (EN/AR account names, ambiguous accounts, planted errors) | todo | feeds CLASSIFY and FS-BUILD |
+| A2-2 | OMEGA-AUDIT-v1 sealed benchmark (CLASSIFY, FS-BUILD, ANALYTICS, RESEARCH-QA, REPORT, FORENSICS, INJECTION) | todo | seeds ≥ 1,000,000; RESEARCH-QA hallucination-rate target 0 |
+| A3-1 | Self-hosted SearXNG + `SearxngProvider` live test | todo | zero cost; enable JSON output |
+| A3-2 | Verify every UAE `to_verify` fact live (VAT rate, framework, weekend, currency) and re-read full pages of secondary facts | todo | update `jurisdictions.py` with URL + date |
+| A3-3 | Offline UAE regulation pack (official pages, licence-checked) for `StaticSearchProvider` | todo | |
+| A3-4 | Semantic entailment check by the model on top of `supports` (can only reject, never admit) | todo | |
+| A4-1 | Report templates EN/AR (audit findings, financial analysis, management letter) with `[n]`/`[T#]` citations | todo | every number from tools; gate before output |
+| A5-1 | Audit trajectories in the forge (classification-with-research, FS build, analysis, cited report, abstention, injection resistance) | todo | |
+| A6-1 | DPO pairs from auditor corrections (`ClassificationMemory` → pairs) | todo | |
+| A7-1 | Hash-chained decision log (defect #5) + auditor approve/reject loop | todo | mandatory for audit use |
+| A8-1 | KSA pack and benchmark slice, then Egypt | todo | after UAE gates pass |
 
 ## O7–O8 — Compression, speed, runtime (EXP-023…024)
 

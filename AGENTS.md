@@ -20,6 +20,8 @@ auditing), never guessing a number, honest abstention, fast task completion. Zer
 2. `PROJECT-STATE.md` — what is true now, numbers you may quote, open defects.
 3. `RESEARCH/EXP-O-PLAN.md` — the full EXP-O design (Arabic, technical terms in English): phases O0–O9, ideas I1–I20,
    Benchmarks v2, pre-registered hypotheses H1–H8, claim rules.
+   `RESEARCH/EXP-O-AUDIT-PLAN.md` — **the product target**: an on-device financial-audit assistant for the owner's
+   external-audit software (Middle East; UAE first, then KSA, then Egypt) built on the Grounded Research Engine.
 4. `RESEARCH/EXP-O-BACKLOG.md` — the task board. **Pick work from here and update it in the same commit.**
 5. `omega_g/__init__.py` — map of the EXP-O forge modules.
 
@@ -38,6 +40,9 @@ auditing), never guessing a number, honest abstention, fast task completion. Zer
 8. No "stronger/smarter than <model>" without the full comparison table of EXP-O-PLAN §6.3.
 9. Downloads of models/binaries, pushes, PRs and publishing need the owner's explicit approval.
 10. Never commit secrets, tokens, model weights or GGUF files (`*.gguf`, `*.safetensors` are git-ignored).
+11. Client audit data never leaves the machine: every outgoing search goes through `omega_g.research.privacy`, and
+    no client data is committed (anonymised samples only, with the owner's approval).
+12. A `to_verify` jurisdiction fact is never stated as settled; research it live and record source + date.
 
 ## 4. Machine setup (do this on every machine before measuring anything)
 
@@ -80,6 +85,9 @@ unless the task is about them: they rewrite recorded results under `constructive
 |---|---|
 | `omega_nano/` | product control plane, verifiers (`brain/verifiers.py`), repair engine (`brain/repair.py`), memory |
 | `omega_g/` | EXP-O forge: `npv`, `units`, `physics_tasks`, `ledger`, `ledger_tasks`, `rewards`, `leakcheck`, `schema`, `mutation`, `merge`, `envcheck`, `bench_llamacpp`; CLI `python -m omega_g` |
+| `omega_g/research/` | Grounded Research Engine: privacy gate, source tiers, SSRF-safe fetch, evidence, consensus, grounding gate, pipeline |
+| `omega_g/audit/` | audit engines: account classification, statements from TB, analytics, forensics |
+| `omega_g/jurisdictions.py` | AE/SA/EG fact packs with verification status and sources |
 | `tests/omega_g/` | tests for every forge module |
 | `EXPERIMENTS/EXP-0NN-*/` | one directory per pre-registered experiment (`README.md`, `run_exp.py`, `results.json`) |
 | `RESEARCH/` | plans (`EXP-N-PLAN.md`, `EXP-O-PLAN.md`), backlog, handoffs, research notes |

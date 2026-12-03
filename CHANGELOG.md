@@ -1,5 +1,19 @@
 # Changelog
 
+## omega_g 0.2.0 — 2026-12-03 (`research/exp-o`, OMEGA-AUDIT A0)
+
+### Added
+- `omega_g/research/` — Grounded Research Engine: bilingual normalisation, privacy gate for outgoing queries
+  (client names blocked; amounts, IBANs, TRNs, emails, phones redacted), source tiers for AE/SA/EG, SSRF-safe
+  fetching with redirect re-checks and prompt-injection flags, evidence support test (numbers + coverage +
+  negation), cross-source consensus with independence and effective dates, final-answer grounding gate for `[n]`
+  and `[T#]` citations, pipeline with offline and SearXNG providers.
+- `omega_g/audit/` — account classification EN/AR with auditor memory and abstention; trial balance → statements
+  with invariants; 15 ratios, variance analysis, materiality; Benford and journal-entry tests.
+- `omega_g/jurisdictions.py` — UAE, KSA, Egypt fact packs with verification status and sources.
+- `RESEARCH/EXP-O-AUDIT-PLAN.md` — product plan (roles R1–R10, GRE, eight anti-hallucination layers, rollout,
+  OMEGA-AUDIT-v1 benchmark, phases A0–A8); backlog A-track; agent rules 11–12.
+
 ## omega_g 0.1.0 — 2026-12-03 (`research/exp-o`, EXP-O O0 + forge components)
 
 ### Added
