@@ -87,11 +87,12 @@ class NumberProvenanceVerifier:
         pool: set[Decimal] = set(self.allowed)
         for text in sources:
             for tok in extract_numbers(text, ignore_list_markers=False):
-                pool |= _source_variants(tok)
+                if tok.valid:
+                    pool |= _source_variants(tok)
         result = NPVResult(total=0)
         for tok in extract_numbers(answer):
             result.total += 1
-            if any(self._matches(v, s, tok.decimals) for v in _variants(tok) for s in pool):
+            if tok.valid and any(self._matches(v, s, tok.decimals) for v in _variants(tok) for s in pool):
                 result.supported.append(tok)
             else:
                 result.unsupported.append(tok)

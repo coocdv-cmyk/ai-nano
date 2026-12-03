@@ -10,7 +10,7 @@
   `leakcheck` (13-gram + renaming-proof AST fingerprints), `schema` (verified example schema, JSONL shards, SHA-256
   manifests), `mutation` (Mutation Forge), `merge` (linear, task arithmetic, TIES, DARE), `envcheck` + CLI
   `python -m omega_g doctor`, `bench_llamacpp` (llama-server timing client).
-- `tests/omega_g/` — 47 tests, including adversarial grader tests (hostile units/exponents cannot hang the
+- `tests/omega_g/` — 53 tests, including adversarial grader tests (hostile units/exponents cannot hang the
   graders; fake list markers and tiny values cannot bypass NPV).
 - `AGENTS.md`, `CLAUDE.md` — entry point for coding agents on any machine; `RESEARCH/EXP-O-BACKLOG.md` task board.
 - `RESEARCH/EXP-O-PLAN.md` v1.1 — ideas I14–I20 (physics/units, merging, elicitation controls, DPO, process-level

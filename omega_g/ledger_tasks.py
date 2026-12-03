@@ -189,7 +189,7 @@ def verify_answer(task: LedgerTask, final_answer: str) -> bool:
         norm = normalize_digits(final_answer).upper().replace(" ", "")
         return task.answer.upper() in norm and sum(f"J{k}" in norm for k in range(1, 10)) == 1
     nums = extract_numbers(final_answer)
-    if not nums:
+    if not nums or not nums[-1].valid:
         return False
     try:
         return L.money(nums[-1].value) == Decimal(task.answer)

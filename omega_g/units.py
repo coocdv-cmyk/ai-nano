@@ -26,9 +26,12 @@ ZERO: Dims = tuple(Fraction(0) for _ in BASE)
 Number = Union[int, float, Fraction]
 
 # Graders parse model-written units and formulas. Without bounds, "m^999999999" makes Fraction exponentiation run
-# for minutes (a reward-hacking denial of service), so exponents and expression size are capped.
+# for minutes (a reward-hacking denial of service). Capping each exponent is not enough — "((km^12)^12)^12" stays
+# within it — so every Unit and Quantity *result* is bounded too: each dimension within ±MAX_EXPONENT with a small
+# denominator, and the exact scale factor within MAX_FACTOR_BITS.
 MAX_EXPONENT = 12
 MAX_DENOMINATOR = 12
+MAX_FACTOR_BITS = 4096
 MAX_EXPR_CHARS = 2000
 
 
@@ -44,10 +47,21 @@ def _f(x: str | int) -> Fraction:
     return Fraction(x)
 
 
+def _check_dims(dims: Dims) -> None:
+    for d in dims:
+        if abs(d) > MAX_EXPONENT or d.denominator > MAX_DENOMINATOR:
+            raise DimensionError(f"dimension exponent {d} outside the allowed range")
+
+
 @dataclass(frozen=True)
 class Unit:
     factor: Fraction  # SI value of one of this unit
     dims: Dims
+
+    def __post_init__(self) -> None:
+        _check_dims(self.dims)
+        if max(self.factor.numerator.bit_length(), self.factor.denominator.bit_length()) > MAX_FACTOR_BITS:
+            raise DimensionError("unit scale factor too large")
 
     def __mul__(self, other: "Unit") -> "Unit":
         return Unit(self.factor * other.factor, tuple(a + b for a, b in zip(self.dims, other.dims)))
@@ -213,6 +227,9 @@ class Quantity:
 
     si: float
     dims: Dims
+
+    def __post_init__(self) -> None:
+        _check_dims(self.dims)
 
     @classmethod
     def of(cls, value: Number, unit: str | Unit) -> "Quantity":

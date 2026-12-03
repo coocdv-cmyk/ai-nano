@@ -13,7 +13,8 @@ from omega_g.units import DimensionError, Quantity, check_formula, evaluate, par
 
 
 @pytest.mark.parametrize("unit", ["m^999999999", "m^-999999999", "m^1/999999999", "kg**123456789012345",
-                                  "m" * 500])
+                                  "m" * 500, "((((km^12)^12)^12)^12)", "(km^12)^12", "((m^1/12)^1/12)",
+                                  "*".join(["m"] * 13), "(((km/m)^12)^12)^12"])
 def test_hostile_units_are_rejected_quickly(unit):
     t0 = time.perf_counter()
     with pytest.raises(DimensionError):
@@ -62,3 +63,17 @@ def test_npv_and_ledger_grader_survive_extreme_exponents():
     task = next(t for t in gen_ledger(8, seed=1) if t.answer_kind == "money")
     assert verify_ledger(task, "1e999") is False
     assert verify_ledger(task, "9" * 5000) is False
+
+
+def test_oversized_exponents_are_invalid_not_truncated():
+    from omega_g.numbers import extract_numbers
+
+    toks = extract_numbers("1e9999 and 5e3 and 1e" + "9" * 10000)
+    assert [t.valid for t in toks] == [False, True, False]
+    assert toks[1].value == 5000
+    npv = NumberProvenanceVerifier()
+    # "1e9999" must not be read as the sourced "1e999" followed by a stray 9.
+    res = npv.check("value 1e9999", ["tool> 1e999", "tool> 9"])
+    assert not res.ok and res.total == 1
+    task = next(t for t in gen_ledger(8, seed=1) if t.answer_kind == "money")
+    assert verify_ledger(task, f"{task.answer}e9999") is False
