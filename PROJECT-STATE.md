@@ -248,6 +248,7 @@ State lives in `./.omega/` (override with `--home` or `OMEGA_HOME`). Tools are c
 
 | Question | Document |
 |---|---|
+| **What exactly will we do to reach the goal, end to end?** | `RESEARCH/OMEGA-G-MASTER-INSTRUCTIONS.md` (deep weight edits, speed, triangulation, stepwise reports, critic loop, budget, gates) |
 | What exists and what is broken? | `PHASE-0-REPOSITORY-AUDIT.md` (historical, 2026-11-18) |
 | How does the system work now? | `ARCHITECTURE.md`, `RESEARCH/EXP-M-ARCHITECTURE.md` |
 | What is the master vision and the seven programs? | `فهم الخطة`, `OMEGA-NANO-PROJECT-MISSION.md` |
