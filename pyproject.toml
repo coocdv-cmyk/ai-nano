@@ -16,7 +16,8 @@ forge = ["numpy>=1.24"]
 omega = "omega_nano.cli:main"
 
 [tool.setuptools]
-packages = ["omega_nano", "omega_nano.tools", "omega_nano.core", "omega_nano.brain", "omega_g"]
+packages = ["omega_nano", "omega_nano.tools", "omega_nano.core", "omega_nano.brain", "omega_g", "omega_g.research",
+            "omega_g.audit"]
 
 [tool.pytest.ini_options]
 # Bare `python -m pytest` runs the ACTIVE suite only. The frozen constructive suites (tests/test_constructive.py,
