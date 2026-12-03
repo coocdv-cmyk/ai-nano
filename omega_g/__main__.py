@@ -62,7 +62,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--url", default="http://127.0.0.1:18080")
     p.add_argument("--n", type=int, default=12)
     p.add_argument("--seed", type=int, default=1)
-    p.add_argument("--n-predict", type=int, default=64)
+    p.add_argument("--n-predict", type=int, default=256)
     p.add_argument("--out")
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
