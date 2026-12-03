@@ -1,0 +1,11 @@
+{
+  "artifact": "LFM3-1.7B-Q4_K_M.gguf",
+  "source_repo": "LiquidAI/LFM3-1.7B-GGUF",
+  "base_model": "LiquidAI/LFM3-1.7B",
+  "license": "lfm1.0 (LFM Open License v1.0, based on Apache-2.0; NOT identical to Apache-2.0)",
+  "local_path": "artifacts/models/LFM3-1.7B-Q4_K_M.gguf",
+  "size_bytes": 1099627808,
+  "sha256": "3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4",
+  "downloaded_on": "2026-12-03",
+  "downloaded_by": "machine B"
+}
