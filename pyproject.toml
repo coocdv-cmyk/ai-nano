@@ -10,12 +10,22 @@ fast = ["numpy>=1.24", "numba>=0.58"]
 core = ["torch>=2.1", "numpy>=1.24", "numba>=0.58"]
 brain = ["sympy>=1.12", "mpmath>=1.3"]
 dev = ["pytest>=7"]
+forge = ["numpy>=1.24"]
 
 [project.scripts]
 omega = "omega_nano.cli:main"
 
 [tool.setuptools]
-packages = ["omega_nano", "omega_nano.tools", "omega_nano.core", "omega_nano.brain"]
+packages = ["omega_nano", "omega_nano.tools", "omega_nano.core", "omega_nano.brain", "omega_g"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+# Bare `python -m pytest` runs the ACTIVE suite only. The frozen constructive suites (tests/test_constructive.py,
+# tests/test_exp_h.py ... tests/test_exp_l.py) rewrite recorded results under constructive/ and pin pre-EXP-M hashes;
+# run them only by explicit path, never as part of a routine check (PROJECT-STATE §4 defect 11, EXP-O-PLAN §3.2-P3).
+testpaths = [
+    "tests/test_agent_v1.py", "tests/test_brain.py", "tests/test_core.py", "tests/test_engine.py",
+    "tests/test_llm.py", "tests/test_memory.py", "tests/test_reasoner.py", "tests/test_recovery.py",
+    "tests/test_security.py", "tests/test_state.py", "tests/test_tools.py", "tests/test_exp_n_benchmark.py",
+    "tests/test_exp_n1_repair.py", "tests/test_exp_n3.py", "tests/test_exp_n4.py", "tests/test_exp_n5.py",
+    "tests/omega_g",
+]

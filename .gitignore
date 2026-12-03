@@ -51,3 +51,8 @@ logs/
 # NOTE: research assets are deliberately NOT ignored:
 # constructive/exp_{h,i,j}/**, results/latest.json, experiment snapshots,
 # historical manifests/SHA-256 records, reports, tests and benchmarks.
+
+# --- EXP-O: model weights and large local outputs (manifests only are committed) ---
+*.gguf
+*.safetensors
+/artifacts/
