@@ -1,5 +1,24 @@
 # Project State — resume here
 
+> **2026-12-03 — EXP-O started.** `research/exp-n` is fully merged into `master` (PR #5, `4dfff01`). The current
+> programme is **EXP-O / OMEGA-G**: retrain Gemma 4 E2B with OMEGA's verifiers as data filter and RL reward, then
+> compress and serve it on an 8 GB CPU laptop at zero cost. Plan: `RESEARCH/EXP-O-PLAN.md`; task board:
+> `RESEARCH/EXP-O-BACKLOG.md`; agent entry point: `AGENTS.md`. **No Gemma number has been measured yet.** What exists
+> is the CPU-side forge `omega_g/` (NPV, units/physics, ledger, rewards, leak check, schema, mutation forge, merging,
+> doctor, llama.cpp bench client) with 38 passing tests on machine A. See §0 below.
+>
+> ## 0. EXP-O status (2026-12-03, machine A = i7-7820HQ, Windows, Microsoft Store Python 3.10.11)
+>
+> | Item | State | Evidence |
+> |---|---|---|
+> | `omega_g/` forge modules | **built, unit-tested** (no model involved) | `python -m pytest tests/omega_g -q` → 38 passed |
+> | Bare `python -m pytest -q` | now runs the **active suite only** (`pyproject.toml` `testpaths`) | 225 collected; 219 passed, 5 failed, 1 skipped on machine A |
+> | The 5 failures | **environment**, not code: verifier subprocess cannot import pytest (P1, 4 tests) and git-ignored N2 checkpoint (P2, 1 test) | `python -m omega_g doctor`; `RESEARCH/EXP-O-PLAN.md` §3.2 |
+> | GitHub CI | red on `ubuntu-latest / 3.10` on **every run since 2026-11-18**; cause unknown (logs need sign-in) | backlog O0-7 |
+> | Gemma 4 E2B baseline | **not measured** — needs llama.cpp + GGUF download (owner approval) | backlog O1-1…O1-6 |
+>
+> The historical summary below (2026-11-19) remains accurate for EXP-N.
+
 Last updated: 2026-11-19 (`EXP-N` N0 frozen and baselined; N1 repair engine built, gated on N0, and probed on a
 same-family held-out set; N2 verified corpus built and MTP speculation trained/measured — **quantitative gates failed,
 speculation is lossless but slower**; N3 learned bilingual encoder passed all four gates on a fresh held-out set, see
@@ -122,7 +141,11 @@ outside the nine operators is refused rather than fixed.
 | 8 | No CI gate | **fixed (M0)** — `.github/workflows/ci.yml` |
 | 9 | Zero git commits | **fixed** — `master` + `research/exp-k|l|m|n` |
 | 10 | Corpus included `site-packages` copyleft code | **fixed (M0)** — allowlist + SHA-256 manifest |
-| 11 | `tests/test_exp_i/j/k/l.py` integrity pins predate `EXP-M`'s sanctioned `omega_nano/` changes, so `pytest tests` reports **8 failures** on every post-`EXP-M` branch (reproduced on a clean `21b93b4` worktree) | **open — owner decision**; the active suite is green (186 passed, 1 skipped). See `RESEARCH/EXP-N-PLAN.md` §8.1 |
+| 11 | `tests/test_exp_i/j/k/l.py` integrity pins predate `EXP-M`'s sanctioned `omega_nano/` changes, so `pytest tests` reports **8 failures** on every post-`EXP-M` branch (reproduced on a clean `21b93b4` worktree) | **mitigated (EXP-O)** — bare `pytest` now runs the active suite only (`testpaths`); the pins themselves still need an owner decision. See `RESEARCH/EXP-N-PLAN.md` §8.1 |
+| 12 | Verifier subprocess sets `PYTHONNOUSERSITE=1`; on an interpreter whose pytest lives in the user site (Microsoft Store Python) every `run_pytest` returns `failed=999` (`No module named pytest`) — indistinguishable from a real failure | **open** — workaround: project venv; detection: `python -m omega_g doctor`; code fix tracked as backlog O0-3 |
+| 13 | `tests/test_exp_n5.py` needs `EXPERIMENTS/EXP-012-n2-mtp/runs/mtp-v1/mtp-self.pt`, which `.gitignore` excludes → HTTP 400 on any fresh clone | **open** — backlog O0-4 |
+| 14 | `_safe_env` drops `SystemDrive`; on Windows a subprocess may create a literal `%SystemDrive%/ProgramData/...` tree in its working directory | **open** — harmless inside temp workspaces; `omega_g.envcheck` runs from a temp dir |
+| 15 | GitHub CI fails on `ubuntu-latest / 3.10` on every run since 2026-11-18 (other matrix jobs are cancelled by fail-fast) | **open** — root cause unknown; backlog O0-7 |
 
 ---
 
@@ -141,12 +164,13 @@ outside the nine operators is refused rather than fixed.
 
 ## 6. Where the work lives
 
-| Branch | Head | Content |
+| Branch | Head (2026-12-03) | Content |
 |---|---|---|
-| `master` | `03149eb` | EXP-L L3–L7 merged, `فهم الخطة` master charter |
-| `research/exp-l` | `b403ff0` | semantic drift, composition verification, retrieval, calibration, natural-input bridge, economics, audit |
+| `master` | `4dfff01` | everything through EXP-N (N0–N5) + the EXP-O plan (PR #4, PR #5) |
+| `research/exp-o` | see `git log` | **active**: EXP-O forge (`omega_g/`), backlog, agent docs |
+| `research/exp-n` | `3acd1f0` | N0–N5, RIEMANN-2026 dossier, EXP-H snapshots (merged) |
 | `research/exp-m` | `21b93b4` | `M0` integration + fixes, `M1` core v2, `M2` native engine, `M3` brain, `M4` V1 matrix + `HANDOFF.md` |
-| `research/exp-n` | `21b93b4` + uncommitted | `EXP-N` plan, N0 sealed benchmark, N1 repair engine, EXP-010/011 records |
+| `research/exp-l` | `b403ff0` | semantic drift, composition verification, retrieval, calibration, natural-input bridge, economics, audit |
 
 `constructive/` (EXP-H…L) is frozen historical research. `omega_nano/` is the product line.
 
@@ -154,8 +178,12 @@ outside the nine operators is refused rather than fixed.
 
 ## 7. The next single action
 
-> **Commit N0+N1 on `research/exp-n` (owner approval required), then start `EXP-N` N2**: export the verified N1
-> trajectories into a `(spec, trace, verified_code)` frame corpus and train the MTP heads.
+> **(EXP-O, 2026-12-03)** On each machine: create the project venv and get `python -m omega_g doctor` to
+> `ready_for_O0_gate: true` (backlog O0-2). Then, with owner approval for the downloads, install llama.cpp and
+> Gemma 4 E2B Q4_K_M and record the Tier E baseline (O1-1…O1-3). In parallel on CPU: seal OMEGA-LEDGER-v1 and
+> OMEGA-PHYS-v1 (O2-7) and build HALLU-TRAP (O2-3).
+>
+> *Historical (EXP-N, 2026-11-19):* commit N0+N1 on `research/exp-n`, then start N2 — done.
 
 `N0` is complete and measured: the suite is frozen (`manifest a16e73d3…`), the oracle is `6/6 · 12/12 · 18/18`, and the
 product baseline is `0/6 code`, `0/12 reasoning`, `0.6667` strict recall@5 (`1.0` at topic level). `N1` moved the code
@@ -182,6 +210,9 @@ python -m pytest tests/test_agent_v1.py tests/test_brain.py tests/test_core.py t
   tests/test_security.py tests/test_state.py tests/test_tools.py tests/test_exp_n_benchmark.py \
   tests/test_exp_n1_repair.py tests/test_exp_n3.py tests/test_exp_n4.py tests/test_exp_n5.py -q
   # expect 186 passed, 1 skipped
+
+# EXP-O (2026-12-03): `python -m pytest -q` now runs exactly the active suite above + tests/omega_g
+#   (pyproject `testpaths`). Readiness of the machine: `python -m omega_g doctor`.
 
 # WARNING: do NOT run bare `pytest tests`. It collects the frozen constructive EXP-I..L suites, which
 #   (a) rewrite recorded result files under constructive/ (violating the immutability rule), and

@@ -1,5 +1,25 @@
 # Changelog
 
+## omega_g 0.1.0 — 2026-12-03 (`research/exp-o`, EXP-O O0 + forge components)
+
+### Added
+- `omega_g/` — CPU-only EXP-O forge, no model involved: `stats` (exact intervals, McNemar, sample size, error
+  reduction), `numbers` + `npv` (bilingual Number Provenance Verifier), `units` + `physics_tasks` (dimensional
+  analysis, unit conversion, formula checking, OMEGA-PHYS generator), `ledger` + `ledger_tasks` (double-entry engine
+  with invariants, OMEGA-LEDGER generator, EN/AR), `rewards` (pre-registered GRPO rewards; `infra_error` excluded),
+  `leakcheck` (13-gram + renaming-proof AST fingerprints), `schema` (verified example schema, JSONL shards, SHA-256
+  manifests), `mutation` (Mutation Forge), `merge` (linear, task arithmetic, TIES, DARE), `envcheck` + CLI
+  `python -m omega_g doctor`, `bench_llamacpp` (llama-server timing client).
+- `tests/omega_g/` — 38 tests.
+- `AGENTS.md`, `CLAUDE.md` — entry point for coding agents on any machine; `RESEARCH/EXP-O-BACKLOG.md` task board.
+- `RESEARCH/EXP-O-PLAN.md` v1.1 — ideas I14–I20 (physics/units, merging, elicitation controls, DPO, process-level
+  NPV, skill library, curriculum), OMEGA-PHYS-v1, defects P12–P13, implementation status §12.
+
+### Changed
+- `pyproject.toml`: bare `python -m pytest` runs the active suite + `tests/omega_g` only (`testpaths`); `omega_g`
+  packaged; `forge` extra. CI runs `tests/omega_g`. `.gitignore`: `*.gguf`, `*.safetensors`, `/artifacts/`.
+- `PROJECT-STATE.md`: EXP-O status (§0), defects 12–15, branches, next action.
+
 ## 0.3.0-dev — 2026-11-18 (`research/exp-m` M0 Foundation & Hygiene)
 
 ### Added
