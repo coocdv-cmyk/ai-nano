@@ -15,7 +15,7 @@
 > |---|---|---|
 > | `omega_g/` forge modules | **built, unit-tested** (no model involved) | `python -m pytest tests/omega_g -q` → 117 passed |
 > | Bare `python -m pytest -q` | now runs the **active suite only** (`pyproject.toml` `testpaths`) | 290 collected; 284 passed, 5 failed, 1 skipped on machine A |
-> | Active suite on **machine B** (2026-12-03) | green after HALLU-TRAP, forge orchestrator, Tier S harness, report and research-QA modules | **303 passed, 1 skipped in 115.92 s** |
+> | Active suite on **machine B** (2026-12-03) | green after HALLU-TRAP, forge, Tier S harness, report, research-QA and runtime tool layer | **307 passed, 1 skipped in 119.27 s** |
 > | The 5 failures | **environment**, not code: verifier subprocess cannot import pytest (P1, 4 tests) and git-ignored N2 checkpoint (P2, 1 test) | `python -m omega_g doctor`; `RESEARCH/EXP-O-PLAN.md` §3.2 |
 > | GitHub CI | red on `ubuntu-latest / 3.10` on **every run since 2026-11-18**; cause unknown (logs need sign-in) | backlog O0-7 |
 > | Gemma 4 E2B baseline | **Tier E**: 8.35–8.55 tok/s decode, 52.8–64.8 tok/s prefill, 2694–2715 MB RSS; Vulkan 7.016 tok/s (negative). **Tier S B (tools=off, k=1, n=150)**: LEDGER 21/150 = 14.0% [8.88%,20.60%], PHYS 2/150 = 1.33% [0.16%,4.73%], 0 empty answers with `--n-predict 256`. **Tier P not measured.** | `EXPERIMENTS/EXP-017-e2b-baseline/results.json`, `runs/tier-s-B-tools-off/results.json` |
