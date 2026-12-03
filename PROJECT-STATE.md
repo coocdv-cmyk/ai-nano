@@ -3,21 +3,22 @@
 > **2026-12-03 — EXP-O started.** `research/exp-n` is fully merged into `master` (PR #5, `4dfff01`). The current
 > programme is **EXP-O / OMEGA-G**: retrain Gemma 4 E2B with OMEGA's verifiers as data filter and RL reward, then
 > compress and serve it on an 8 GB CPU laptop at zero cost. Plan: `RESEARCH/EXP-O-PLAN.md`; task board:
-> `RESEARCH/EXP-O-BACKLOG.md`; agent entry point: `AGENTS.md`. **Tier E speed of stock E2B is now measured on
-> machine B** (8.35–8.55 tok/s decode, 2695 MB peak RSS at 4K, Vulkan slower — EXP-017); **no quality/accuracy
-> number on Gemma has been measured yet**, and no OMEGA-G checkpoint exists. The CPU-side forge `omega_g/` now has
-> 114 passing forge tests on machine B (incl. HALLU-TRAP, forge orchestrator and Tier S harness). See §0 below.
+> `RESEARCH/EXP-O-BACKLOG.md`; agent entry point: `AGENTS.md`. **Tier E speed of stock E2B is measured on
+> machine B** (8.35–8.55 tok/s decode, 2695 MB peak RSS at 4K, Vulkan slower — EXP-017); **Tier S baseline B is
+> measured too**: LEDGER 21/150 = 14.0% [8.9%,20.6%], PHYS 2/150 = 1.33% [0.2%,4.7%], tools=off/k=1,
+> `--n-predict 256`. No OMEGA-G checkpoint exists yet. The CPU-side forge `omega_g/` has 117 passing tests on
+> machine B. Full plan v1.1: `RESEARCH/OMEGA-G-MASTER-INSTRUCTIONS.md`. See §0 below.
 >
 > ## 0. EXP-O status (2026-12-03, machine A = i7-7820HQ, Windows, Microsoft Store Python 3.10.11)
 >
 > | Item | State | Evidence |
 > |---|---|---|
-> | `omega_g/` forge modules | **built, unit-tested** (no model involved) | `python -m pytest tests/omega_g -q` → 103 passed |
+> | `omega_g/` forge modules | **built, unit-tested** (no model involved) | `python -m pytest tests/omega_g -q` → 117 passed |
 > | Bare `python -m pytest -q` | now runs the **active suite only** (`pyproject.toml` `testpaths`) | 290 collected; 284 passed, 5 failed, 1 skipped on machine A |
-> | Active suite on **machine B** (2026-12-03) | green after HALLU-TRAP, forge orchestrator, restored `test_og_forge.py` and Tier S harness | **300 passed, 1 skipped in 58.46 s** |
+> | Active suite on **machine B** (2026-12-03) | green after HALLU-TRAP, forge orchestrator, Tier S harness, report and research-QA modules | **303 passed, 1 skipped in 115.92 s** |
 > | The 5 failures | **environment**, not code: verifier subprocess cannot import pytest (P1, 4 tests) and git-ignored N2 checkpoint (P2, 1 test) | `python -m omega_g doctor`; `RESEARCH/EXP-O-PLAN.md` §3.2 |
 > | GitHub CI | red on `ubuntu-latest / 3.10` on **every run since 2026-11-18**; cause unknown (logs need sign-in) | backlog O0-7 |
-> | Gemma 4 E2B baseline | **Tier E measured on machine B** (stock Q4_K_M, 5 configs): 8.35–8.55 tok/s decode, 52.8–64.8 tok/s prefill, 2694–2715 MB RSS at 4K/8K; Vulkan 7.016 tok/s — negative result. **Tier S/P quality not measured.** | `EXPERIMENTS/EXP-017-e2b-baseline/results.json` |
+> | Gemma 4 E2B baseline | **Tier E**: 8.35–8.55 tok/s decode, 52.8–64.8 tok/s prefill, 2694–2715 MB RSS; Vulkan 7.016 tok/s (negative). **Tier S B (tools=off, k=1, n=150)**: LEDGER 21/150 = 14.0% [8.88%,20.60%], PHYS 2/150 = 1.33% [0.16%,4.73%], 0 empty answers with `--n-predict 256`. **Tier P not measured.** | `EXPERIMENTS/EXP-017-e2b-baseline/results.json`, `runs/tier-s-B-tools-off/results.json` |
 > | OMEGA-AUDIT (product target) | Grounded Research Engine + audit engines + AE/SA/EG packs **built, unit-tested** (no model) | `RESEARCH/EXP-O-AUDIT-PLAN.md`; `tests/omega_g/test_og_research.py`, `test_og_audit.py` |
 >
 > The historical summary below (2026-11-19) remains accurate for EXP-N.
@@ -91,8 +92,10 @@ Always attach the qualifier. Never quote a bare number.
 
 | Number | Exact meaning | Machine | Source |
 |---|---|---|---|
-| **8.547 tok/s** | stock Gemma 4 E2B-it Q4_K_M, llama.cpp b12939 CPU, 4 threads, ctx 4096, KV f16, 3-prompt decode median, 2715 MB peak RSS; **speed only, no quality measured** | machine B (i5-1135G7, Py 3.13.15), 4.85 GB RAM available | EXP-017 |
+| **8.547 tok/s** | stock Gemma 4 E2B-it Q4_K_M, llama.cpp b12939 CPU, 4 threads, ctx 4096, KV f16, 3-prompt decode median, 2715 MB peak RSS; **speed only** | machine B (i5-1135G7, Py 3.13.15), 4.85 GB RAM available | EXP-017 |
 | **7.016 tok/s** | same model on Vulkan / Intel HD 630 — **slower than CPU, negative result** | machine B | EXP-017 |
+| **21/150 = 14.0% [8.88%,20.60%]** | stock E2B Tier S `B` on OMEGA-LEDGER, tools=off, verify=off, k=1, seed 1,000,001, `--n-predict 256`, `--reasoning off`, 0 empty answers | machine B, 5.2 GB RAM available | EXP-017 `runs/tier-s-B-tools-off/results.json` |
+| **2/150 = 1.33% [0.16%,4.73%]** | same baseline on OMEGA-PHYS (unit-checked answers); stock model is very weak at unit-bearing arithmetic | machine B | EXP-017 `runs/tier-s-B-tools-off/results.json` |
 | **1.7482 bpb** | `v2_2.00M_5min`: 2,002,204 params, fp32, held-out val, 1.13 MB trained, 306.26 s CPU | i7-7820HQ | EXP-005 showdown |
 | **1.8370 bpb** | `zlib-9` on the identical split | i7-7820HQ | EXP-005 showdown |
 | **2.7841 bpb** | `v0_3.34M_5min` on the identical split (same 300 s budget) | i7-7820HQ | EXP-005 showdown |
@@ -183,10 +186,11 @@ outside the nine operators is refused rather than fixed.
 
 ## 7. The next single action
 
-> **(EXP-O, 2026-12-03, machine B done)** llama.cpp `b12939` and Gemma 4 E2B Q4_K_M are installed with SHA-256
-> manifests; Tier E baseline recorded (`EXP-017`, 5 configs); HALLU-TRAP v0.1 built (`omega_g/hallu.py`, 6 tests).
-> Next: Q8_0 reference download (O1-2), Tier S baseline with `tools=off|on` (O1-4), seal LEDGER/PHYS v2 and
-> HALLU-TRAP (O2-7), and the forge orchestrator (O3-2). On machine A the venv repair (O0-2) is still open.
+> **(EXP-O, 2026-12-03, machine B)** Tier E and Tier S `B` (tools=off) are measured; license + NOTICE + sandbox ADR
+> done; O2 first shard HALLU-TRAP-v1 sealed; `report.py` and research-QA bench built; Kaggle SFT/GRPO notebooks ready
+> (not run). Next: `tools=on` baseline after the O8 runtime, remaining O2 shards (LEDGER/PHYS/N0-v2/SEC-CODE-v1),
+> then O3 data mix and Kaggle SFT/GRPO once the owner's accounts are ready. On machine A the venv repair (O0-2) is
+> still open. Plan v1.1: `RESEARCH/OMEGA-G-MASTER-INSTRUCTIONS.md`.
 >
 > *Historical (EXP-N, 2026-11-19):* commit N0+N1 on `research/exp-n`, then start N2 — done.
 
