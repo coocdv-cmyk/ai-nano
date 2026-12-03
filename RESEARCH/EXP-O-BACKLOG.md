@@ -23,8 +23,8 @@ Last updated: 2026-12-03 (machine A).
 | O0-6 | P11: frozen suites must write to `tmp_path`, not into `constructive/` | todo | frozen code — needs owner approval |
 | O0-7 | CI red on `ubuntu-latest / 3.10` since 2026-11-18 (every run) | todo | logs need a signed-in GitHub session; same CI test list passes on machine A (165 passed, 1 skipped) |
 | O0-8 | Read and classify `omega_nano/brain/evolver.py` (curriculum candidate) | todo | |
-| O0-9 | Project licence (proposal: Apache-2.0 + NOTICE for Gemma) | **OWNER** | gates any weight publication |
-| O0-10 | Sandbox policy for model-written code (WSL2/Docker available?) | **OWNER** | machine A: WSL installed, no distro; no Docker |
+| O0-9 | Project licence (proposal: Apache-2.0 + NOTICE for Gemma) | done | owner approved; `LICENSE` (Apache-2.0 full text) + `NOTICE` (Gemma/llama.cpp attribution) committed |
+| O0-10 | Sandbox policy for model-written code (WSL2/Docker available?) | done | `DECISIONS/ADR-0002-model-code-sandbox.md`: WSL2/Docker else Windows Job Object + temp folder, no secrets |
 | O0-11 | `PROJECT-STATE.md`, `AGENTS.md`, `CLAUDE.md` refreshed for EXP-O | done | this commit |
 
 ## O1 — Baseline measurement (EXP-017)
@@ -34,7 +34,7 @@ Last updated: 2026-12-03 (machine A).
 | O1-1 | Install llama.cpp (official release, AVX2 + Vulkan builds) | done (machine B) | `b12939`, SHA-256 manifests in `EXPERIMENTS/EXP-017-e2b-baseline/llama_manifest.json`; binaries in git-ignored `artifacts/llama.cpp/` |
 | O1-2 | Download Gemma 4 E2B-it GGUF Q4_K_M (3,106,738,272 B) and Q8_0 (reference, 5,048,352,864 B) | done (machine B) | SHA-256 Q4_K_M `740185b2…4b8` (`manifest.json`), Q8_0 `605d3c26…fdd32d053` (`manifest_q8.json`); both in git-ignored `artifacts/models/`, sources verified Apache-2.0 |
 | O1-3 | Tier E on machine A: threads 3/4, KV f16/q8_0, ctx 4K/8K, Vulkan vs CPU | done (machine B) | 5 configs measured with reproducible `run_exp.py`; `EXPERIMENTS/EXP-017-e2b-baseline/results.json`; fastest CPU decode 8.547 tok/s, Vulkan slower at 7.016 tok/s (negative result) |
-| O1-4 | Tier S baseline B (LEDGER, PHYS, N0-v1) with `tools=off` and `tools=on` | doing (machine B) | pilot n=6/family done with `omega_g tier-s` + `--reasoning off`: LEDGER 2/6 [4.3%,77.7%], PHYS 0/6 [0%,45.9%]; **not a gate**. Defect recorded: without `--reasoning off`, all answers are empty. Full n>=150 sealed run and `tools=on` still todo |
+| O1-4 | Tier S baseline B (LEDGER, PHYS, N0-v1) with `tools=off` and `tools=on` | doing (machine B) | **Full n=150/family run IN PROGRESS** with `run_tier_s.py`, `--n-predict 256`, `--reasoning off`, seed 1,000,001, Wilson CI; first report pending. Pilot n=6 recorded (LEDGER 2/6, PHYS 0/6). `tools=on` pending O8 runtime |
 | O1-5 | Tier P on Kaggle (EvalPlus, LCB date-filtered, GSM8K, GSM-Symbolic, MATH-500, BFCL, ArabicMMLU, MMLU-Pro subset incl. physics) | todo | pin versions in the EXP-017 README |
 | O1-6 | Reference "bigger model" (26B-A4B) on Kaggle under §6.3 protocol | todo | |
 
@@ -50,7 +50,7 @@ Last updated: 2026-12-03 (machine A).
 | O2-4 | N0-v2-code via Mutation Forge on libraries excluded from training | todo | engine done: `omega_g/mutation.py` |
 | O2-5 | AGENT-TRAJ harness (multi-turn tool episodes, step budget) | todo | reuse `omega_nano` tools + `run_pytest` |
 | O2-6 | AR-CODE paired EN/AR coding tasks | todo | |
-| O2-7 | Seal v2 suites: `-text` + LF in `.gitattributes`, `manifest.json` SHA-256, oracle 100%, reverse check (bug fails / fix passes) | todo | `omega_g/schema.write_manifest` exists; seeds ≥ 1,000,000 reserved for sealed builds |
+| O2-7 | Seal v2 suites: `-text` + LF in `.gitattributes`, `manifest.json` SHA-256, oracle 100%, reverse check (bug fails / fix passes) | doing (machine B) | first shard **HALLU-TRAP-v1 sealed**: 150 tasks, seed 1,000,002, SHA-256 `85673682…78`, oracle 150/150, reverse 150/150, 0 leak hits (`EXPERIMENTS/EXP-018-benchmarks-v2/`). LEDGER/PHYS/N0-v2 shards still todo |
 
 ## O3 — Forge (EXP-019)
 
@@ -66,8 +66,8 @@ Last updated: 2026-12-03 (machine A).
 
 | ID | Task | Status | Evidence / notes |
 |---|---|---|---|
-| O4-1 | Unsloth QLoRA SFT notebook for Gemma 4 E2B | todo | start from Unsloth's official Gemma 4 notebooks |
-| O5-1 | GRPO notebook wired to `omega_g.rewards` + verifiers | todo | reward weights are frozen in `RewardConfig` |
+| O4-1 | Unsloth QLoRA SFT notebook for Gemma 4 E2B | notebook ready (not run) | `EXPERIMENTS/EXP-020-sft/notebook.ipynb`: assistant-only loss masking, 50/50 data mix, dual-mode, 20% replay; needs Kaggle/HF account |
+| O5-1 | GRPO notebook wired to `omega_g.rewards` + verifiers | notebook ready (not run) | `EXPERIMENTS/EXP-021-grpo/notebook.ipynb`: starts from TIES/DARE-merged LoRA, curriculum, SecurityVerifier reward, random-reward control |
 | O5-2 | **Random-reward control run** (same budget, shuffled rewards) | todo | proves gains come from the verifier signal (EXP-O-PLAN §5-I16) |
 | O5-3 | DPO on verified pairs (correct vs failed attempt on the same task) | todo | EXP-O-PLAN §5-I17 |
 | O6-1 | Wake-Sleep rounds with forgetting guard | todo | |
@@ -81,12 +81,12 @@ Last updated: 2026-12-03 (machine A).
 | A0-3 | Jurisdiction packs AE/SA/EG with per-fact status and sources | done v0.1 | `omega_g/jurisdictions.py`; UAE VAT rate deliberately `to_verify` |
 | A1-1 | Tool contracts for the audit program's own engines (JSON in/out, errors, permissions) | todo | needs the engine list from the owner; design the adapter interface meanwhile |
 | A2-1 | Synthetic trial-balance generator (EN/AR account names, ambiguous accounts, planted errors) | todo | feeds CLASSIFY and FS-BUILD |
-| A2-2 | OMEGA-AUDIT-v1 sealed benchmark (CLASSIFY, FS-BUILD, ANALYTICS, RESEARCH-QA, REPORT, FORENSICS, INJECTION) | todo | seeds ≥ 1,000,000; RESEARCH-QA hallucination-rate target 0 |
+| A2-2 | OMEGA-AUDIT-v1 sealed benchmark (CLASSIFY, FS-BUILD, ANALYTICS, RESEARCH-QA, REPORT, FORENSICS, INJECTION) | doing (machine B) | RESEARCH-QA mini benchmark v0.1 ready: `omega_g/research_qa_bench.py` + CLI `research-qa`, 6/6 verdict checks (confirmed/conflict/insufficient); full 150/jurisdiction sealed set pending |
 | A3-1 | Self-hosted SearXNG + `SearxngProvider` live test | todo | zero cost; enable JSON output |
 | A3-2 | Verify every UAE `to_verify` fact live (VAT rate, framework, weekend, currency) and re-read full pages of secondary facts | todo | update `jurisdictions.py` with URL + date |
 | A3-3 | Offline UAE regulation pack (official pages, licence-checked) for `StaticSearchProvider` | todo | |
 | A3-4 | Semantic entailment check by the model on top of `supports` (can only reject, never admit) | todo | |
-| A4-1 | Report templates EN/AR (audit findings, financial analysis, management letter) with `[n]`/`[T#]` citations | todo | every number from tools; gate before output |
+| A4-1 | Report templates EN/AR (audit findings, financial analysis, management letter) with `[n]`/`[T#]` citations | done v0.1 (machine B) | `omega_g/report.py`: outline → per-claim grounding+NPV gate → assembly; 2 tests; templates EN/AR still todo |
 | A5-1 | Audit trajectories in the forge (classification-with-research, FS build, analysis, cited report, abstention, injection resistance) | todo | |
 | A6-1 | DPO pairs from auditor corrections (`ClassificationMemory` → pairs) | todo | |
 | A7-1 | Hash-chained decision log (defect #5) + auditor approve/reject loop | todo | mandatory for audit use |
