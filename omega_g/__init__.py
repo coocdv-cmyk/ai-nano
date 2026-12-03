@@ -18,6 +18,7 @@ Every module here is CPU-only, deterministic and testable without a GPU or a mod
 - ``forge``        orchestrator: generators -> verifier logs -> schema -> leak check -> shards + manifest
 - ``envcheck``     machine readiness report (verifier interpreter, llama.cpp, RAM, disk)
 - ``bench_llamacpp`` llama-server timing client for the O1 baseline
+- ``bench_tier_s`` Tier S quality harness: stock model vs OMEGA verifiers (tools=off, verify=off, k=1)
 
 See ``RESEARCH/EXP-O-PLAN.md`` for the programme and ``RESEARCH/EXP-O-BACKLOG.md`` for task status.
 """

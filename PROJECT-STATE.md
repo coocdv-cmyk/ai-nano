@@ -6,7 +6,7 @@
 > `RESEARCH/EXP-O-BACKLOG.md`; agent entry point: `AGENTS.md`. **Tier E speed of stock E2B is now measured on
 > machine B** (8.35–8.55 tok/s decode, 2695 MB peak RSS at 4K, Vulkan slower — EXP-017); **no quality/accuracy
 > number on Gemma has been measured yet**, and no OMEGA-G checkpoint exists. The CPU-side forge `omega_g/` now has
-> 112 passing forge tests on machine B (incl. HALLU-TRAP and the forge orchestrator). See §0 below.
+> 114 passing forge tests on machine B (incl. HALLU-TRAP, forge orchestrator and Tier S harness). See §0 below.
 >
 > ## 0. EXP-O status (2026-12-03, machine A = i7-7820HQ, Windows, Microsoft Store Python 3.10.11)
 >
@@ -14,7 +14,7 @@
 > |---|---|---|
 > | `omega_g/` forge modules | **built, unit-tested** (no model involved) | `python -m pytest tests/omega_g -q` → 103 passed |
 > | Bare `python -m pytest -q` | now runs the **active suite only** (`pyproject.toml` `testpaths`) | 290 collected; 284 passed, 5 failed, 1 skipped on machine A |
-> | Active suite on **machine B** (2026-12-03) | green after HALLU-TRAP, forge orchestrator and the restored original `test_og_forge.py` | **298 passed, 1 skipped in 55.08 s** |
+> | Active suite on **machine B** (2026-12-03) | green after HALLU-TRAP, forge orchestrator, restored `test_og_forge.py` and Tier S harness | **300 passed, 1 skipped in 58.46 s** |
 > | The 5 failures | **environment**, not code: verifier subprocess cannot import pytest (P1, 4 tests) and git-ignored N2 checkpoint (P2, 1 test) | `python -m omega_g doctor`; `RESEARCH/EXP-O-PLAN.md` §3.2 |
 > | GitHub CI | red on `ubuntu-latest / 3.10` on **every run since 2026-11-18**; cause unknown (logs need sign-in) | backlog O0-7 |
 > | Gemma 4 E2B baseline | **Tier E measured on machine B** (stock Q4_K_M, 5 configs): 8.35–8.55 tok/s decode, 52.8–64.8 tok/s prefill, 2694–2715 MB RSS at 4K/8K; Vulkan 7.016 tok/s — negative result. **Tier S/P quality not measured.** | `EXPERIMENTS/EXP-017-e2b-baseline/results.json` |

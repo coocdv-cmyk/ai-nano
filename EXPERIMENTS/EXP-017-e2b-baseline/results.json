@@ -53,5 +53,16 @@
     "No quality/accuracy number was measured here. These are server-side timing numbers only; tok/s is not task-completion speed (EXP-O-PLAN §5-I8).",
     "Google's published E2B numbers (MMLU-Pro 60.0, AIME 37.5, LCB 44.0) are quoted from the official model card, not measured by us."
   ],
-  "next": ["O1-4 Tier S baseline on LEDGER / PHYS / N0-v1 with tools=off and tools=on", "O1-5 Tier P on Kaggle with date-filtered public benchmarks"]
+  "tier_s_pilot": {
+    "status": "PILOT ONLY - n=6 per family, not the O1-4 gate (which needs n>=150 per sealed suite)",
+    "command": "python -m omega_g tier-s --url http://127.0.0.1:18091 --n 6 --seed 1 --n-predict 48 --out runs/tier-s-pilot-stock-n6-reasonoff/results.json",
+    "server_flag_required": "--reasoning off",
+    "defect_found": "Without --reasoning off, Gemma 4 E2B emits thought tokens until max_tokens and message.content is empty; 12/12 pilot answers were empty. With --reasoning off all 12 returned numeric answers.",
+    "raw": "runs/tier-s-pilot-stock-n6-reasonoff/results.json",
+    "condition": "tools=off, verify=off, k=1, temperature=0, n_predict=48",
+    "ledger": {"k": 2, "n": 6, "rate": 0.333333, "ci95": [0.043272, 0.777222]},
+    "physics": {"k": 0, "n": 6, "rate": 0.0, "ci95": [0.0, 0.459258]},
+    "honest_reading": "Stock E2B is weak at unit-bearing arithmetic without tools (0/6 physics). A 6-item pilot cannot establish the baseline B; the full n>=150 sealed run is still required."
+  },
+  "next": ["O1-4 full Tier S baseline (n>=150 per family) with tools=off and tools=on", "O1-5 Tier P on Kaggle with date-filtered public benchmarks"]
 }

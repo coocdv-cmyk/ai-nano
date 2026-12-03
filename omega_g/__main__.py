@@ -10,6 +10,7 @@ Commands:
   leakcheck --sealed DIR --file JSONL   leak hits of a JSONL file against a sealed suite
   bench-llamacpp --url URL [--n-predict N] [--prompts FILE]
   forge --n N --seed S --out DIR [--sealed DIR]   verified training shards + SHA-256 manifest
+  tier-s --url URL [--n N] [--seed S] [--n-predict N] [--out FILE]   stock-model Tier S baseline
 """
 
 from __future__ import annotations
@@ -57,6 +58,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--out", required=True)
     p.add_argument("--sealed")
+    p = sub.add_parser("tier-s")
+    p.add_argument("--url", default="http://127.0.0.1:18080")
+    p.add_argument("--n", type=int, default=12)
+    p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--n-predict", type=int, default=64)
+    p.add_argument("--out")
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")  # Arabic task text on a cp1252 Windows console
@@ -102,6 +109,15 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps({"line": i + 1, "ngram_hits": rep.ngram_hits, "examples": rep.examples}))
         print(json.dumps({"sealed_files": idx.files, "dirty_rows": dirty}))
         return 0 if dirty == 0 else 1
+    if args.cmd == "tier-s":
+        from .bench_tier_s import run
+        rep = run(args.url, args.n, args.seed, args.n_predict)
+        text = json.dumps(rep, indent=2, ensure_ascii=False)
+        if args.out:
+            Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.out).write_text(text + "\n", encoding="utf-8")
+        print(text)
+        return 0
     if args.cmd == "forge":
         from .forge import write
         print(json.dumps(write(args.n, args.seed, args.out, args.sealed), indent=2, ensure_ascii=False))
